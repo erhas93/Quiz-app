@@ -1,0 +1,250 @@
+{
+  "name": "Hinweise: Kleine Fehler, große Folgen",
+  "emoji": "💥",
+  "mode": "hints",
+  "questions": [
+    {
+      "q": "Welche Verwechslung kostete die NASA 1999 die Raumsonde Mars Climate Orbiter?",
+      "a": [
+        "Zwei Funkkanäle",
+        "Zwei Maßeinheiten",
+        "Zwei Landeplätze",
+        "Zwei Zeitzonen"
+      ],
+      "r": 1,
+      "type": "mc",
+      "hints": [
+        "Schon während des Flugs waren einzelne Kurskorrekturen seltsam ausgefallen.",
+        "Zwei beteiligte Teams arbeiteten mit unterschiedlichen Zahlenwerten.",
+        "Die einen rechneten in Newton, die anderen in Pfund."
+      ],
+      "fact": "Die Software am Boden lieferte Schubwerte in Pfund (Pound-force), die Navigation rechnete mit Newton. Die Sonde kam dem Mars dadurch viel zu nah und ging verloren. Unstimmigkeiten waren vorher aufgefallen, wurden aber nicht konsequent verfolgt – die NASA suchte den Fehler deshalb ausdrücklich auch in den eigenen Abläufen."
+    },
+    {
+      "q": "Woran scheiterte das schwedische Kriegsschiff Vasa 1628 bei seiner Jungfernfahrt?",
+      "a": [
+        "Es lief auf ein Riff",
+        "Es geriet in Brand",
+        "Es war morsch gebaut",
+        "Es war zu kopflastig"
+      ],
+      "r": 3,
+      "type": "mc",
+      "hints": [
+        "Es kam keine zwei Kilometer weit, das Wetter war dabei harmlos.",
+        "Ein Test im Hafen war vorher abgebrochen worden, trotzdem lief das Schiff aus.",
+        "Zwei Kanonendecks übereinander und eine einzige Windböe genügten."
+      ],
+      "fact": "Die Vasa kam nur rund 1.300 Meter weit. Vorher hatte man einen Stabilitätstest mit 30 hin und her rennenden Männern abgebrochen, weil das Schiff bedenklich schwankte – gefahren ist man trotzdem, denn der König drängte. In der Management-Literatur steht das „Vasa-Syndrom“ heute für Projekte, bei denen niemand die schlechte Nachricht nach oben meldet."
+    },
+    {
+      "q": "Welches Medikament entdeckte Alexander Fleming 1928, weil er vor dem Urlaub sein Labor nicht aufgeräumt hatte?",
+      "answer": "Penicillin",
+      "alt": [
+        "Penizillin",
+        "Penicilin",
+        "Penizilin",
+        "Penecillin"
+      ],
+      "type": "open",
+      "hints": [
+        "Fleming bekam dafür 1945 zusammen mit zwei Kollegen den Nobelpreis.",
+        "Nach den Ferien fand er Schimmel in einer Schale mit Bakterien.",
+        "Es war das erste weit verbreitete Antibiotikum."
+      ],
+      "fact": "Ein Schimmelpilz hatte eine Bakterienkultur verunreinigt, und rund um den Pilz waren die Bakterien abgestorben. Zum brauchbaren Medikament machten das Penicillin erst Howard Florey, Ernst Chain und ihr Team in Oxford. Wie viel Zufall und wie viel wacher Blick steckt also in großen Entdeckungen?"
+    },
+    {
+      "q": "Warum fehlten im Herbst 2020 in England zeitweise fast 16.000 Corona-Fälle in der Statistik?",
+      "a": [
+        "Eine Tabelle war voll",
+        "Ein Server war abgebrannt",
+        "Ein Passwort war weg",
+        "Ein Labor hatte zu"
+      ],
+      "r": 0,
+      "type": "mc",
+      "hints": [
+        "Die Betroffenen selbst hatten ihr Testergebnis bekommen, ihre Kontaktpersonen wurden aber zu spät gewarnt.",
+        "Eine Fehlermeldung gab es nicht, die Daten verschwanden still.",
+        "Schuld war ein veraltetes Dateiformat eines bekannten Büroprogramms."
+      ],
+      "fact": "Die Daten liefen über ein altes Excel-Format, das nur gut 65.000 Zeilen pro Blatt fasst. Was darüber hinausging, fiel ohne Fehlermeldung weg. Die Infizierten selbst bekamen ihr Ergebnis, ihre Kontaktpersonen wurden aber zu spät gewarnt."
+    },
+    {
+      "q": "Welches Tier ließ Mao in China ab 1958 massenhaft töten und verschlimmerte damit eine Hungersnot?",
+      "a": [
+        "Maulwürfe",
+        "Hamster",
+        "Spatzen",
+        "Igel"
+      ],
+      "r": 2,
+      "type": "mc",
+      "hints": [
+        "Man glaubte, es fresse dem Volk das Getreide weg.",
+        "Danach vermehrten sich Heuschrecken und andere Insekten ungestört.",
+        "Die Menschen schlugen auf Töpfe und Trommeln, damit die Tiere nirgends landen konnten."
+      ],
+      "fact": "In der „Kampagne gegen die vier Plagen“ galten Spatzen als Getreidediebe. Sie fraßen aber auch Insekten, und ohne sie breiteten sich Schädlinge aus. 1960 strich man die Spatzen von der Liste. Sie waren nur einer von mehreren Gründen für die Hungersnot mit vielen Millionen Toten – die Hauptursache war die Politik des „Großen Sprungs nach vorn“."
+    },
+    {
+      "q": "Wie viele Sekunden nach dem Start versagte 1996 die Steuerung der ersten Ariane-5-Rakete wegen eines Softwarefehlers?",
+      "answer": 37,
+      "type": "estimate",
+      "tol": 5,
+      "hints": [
+        "Der Programmteil war vom Vorgänger übernommen und beim Flug eigentlich überflüssig.",
+        "Es dauerte weniger als eine Minute.",
+        "Es war etwas mehr als eine halbe Minute."
+      ],
+      "fact": "Eine Zahl war zu groß für den Speicherplatz, den man ihr gegeben hatte – ein sogenannter Überlauf (Integer Overflow). Der Programmteil stammte von der langsameren Ariane 4 und wurde nach dem Abheben gar nicht mehr gebraucht. Weil das Ersatzsystem dieselbe Software nutzte, fiel es ebenfalls aus. Gezählt wird ab dem Zünden des Haupttriebwerks."
+    },
+    {
+      "q": "Welches Tier holte Australien 1935 gegen Schädlinge ins Land und wird es seitdem nicht mehr los?",
+      "a": [
+        "Aga-Kröte",
+        "Rotfuchs",
+        "Wildkaninchen",
+        "Dromedar"
+      ],
+      "r": 0,
+      "type": "mc",
+      "hints": [
+        "Aus gut 100 Tieren wurden nach Schätzungen über 200 Millionen.",
+        "Es sollte Käfer auf Zuckerrohrfeldern fressen, tat das aber kaum.",
+        "Es ist giftig, deshalb sterben Raubtiere, die es fressen."
+      ],
+      "fact": "102 Aga-Kröten (Cane Toads) kamen aus Hawaii, heute schätzt man über 200 Millionen. Die Käfer auf dem Zuckerrohr, die sie fressen sollten, ließen sie weitgehend in Ruhe. Auch Fuchs, Kaninchen und Dromedar wurden eingeführt und machen Australien bis heute Probleme."
+    },
+    {
+      "q": "Welches Unternehmen lehnte es im Jahr 2000 ab, Netflix für 50 Millionen Dollar zu kaufen?",
+      "a": [
+        "Kodak",
+        "Nokia",
+        "Yahoo",
+        "Blockbuster"
+      ],
+      "r": 3,
+      "type": "mc",
+      "hints": [
+        "Damals war es Marktführer, zehn Jahre später meldete es Insolvenz an.",
+        "Mit Strafgebühren verdiente es zeitweise Hunderte Millionen Dollar im Jahr.",
+        "Es betrieb Tausende Videotheken."
+      ],
+      "fact": "Die Netflix-Gründer erzählen, Blockbuster-Chef John Antioco habe sich das Lachen verkneifen müssen. Zehn Jahre später war Blockbuster insolvent. Ein späterer Blockbuster-Chef widerspricht der einfachen Geschichte und macht vor allem Finanzprobleme verantwortlich. War die Absage damals dumm – oder erst im Rückblick?"
+    },
+    {
+      "q": "Was vertauschte ein Börsenhändler 2005 in Tokio und verursachte damit über 200 Millionen Dollar Verlust?",
+      "a": [
+        "Kauf und Verkauf",
+        "Yen und Dollar",
+        "Stückzahl und Preis",
+        "Datum und Uhrzeit"
+      ],
+      "r": 2,
+      "type": "mc",
+      "hints": [
+        "Der Computer zeigte eine Warnung, die der Händler ignorierte.",
+        "Eigentlich wollte er nur eine einzige Aktie verkaufen.",
+        "Am Ende bot er mehr Aktien an, als es von der Firma überhaupt gab."
+      ],
+      "fact": "Der Mitarbeiter von Mizuho Securities wollte eine Aktie für 610.000 Yen verkaufen und bot stattdessen 610.000 Aktien für je einen Yen an – rund 41-mal mehr, als es von der Firma überhaupt gab. Eine Warnung am Bildschirm ignorierte er, weil solche Meldungen ständig erschienen. Löschen ließ sich der Auftrag wegen eines Fehlers im Börsensystem auch nicht mehr."
+    },
+    {
+      "q": "Welcher Boxenpatzer warf George Russell 2020 in Sakhir zurück, als er auf dem Weg zu seinem ersten Formel-1-Sieg war?",
+      "a": [
+        "Rad nicht befestigt",
+        "Reifen vertauscht",
+        "Wagenheber defekt",
+        "Zu früh losgeschickt"
+      ],
+      "r": 1,
+      "type": "mc",
+      "hints": [
+        "Er fuhr nur dieses eine Rennen als Ersatzmann für Mercedes.",
+        "Auslöser war ein Funkproblem in der Garage, eine Runde später musste er noch einmal an die Box.",
+        "Auf seinem Auto landete etwas, das für den Teamkollegen Bottas bestimmt war."
+      ],
+      "fact": "Russell vertrat bei Mercedes den an Corona erkrankten Lewis Hamilton. Wegen einer Funkstörung standen die falschen Reifen bereit, und er fuhr mit den Vorderreifen von Valtteri Bottas los. Er kämpfte sich noch auf Platz zwei zurück, dann stoppte ihn ein schleichender Plattfuß. Am Ende wurde er Neunter."
+    },
+    {
+      "q": "Was geschah mit den originalen Magnetbändern der ersten Mondlandung?",
+      "a": [
+        "Sie sind verbrannt",
+        "Sie wurden gestohlen",
+        "Sie sind verrottet",
+        "Sie wurden überspielt"
+      ],
+      "r": 3,
+      "type": "mc",
+      "hints": [
+        "Eine jahrelange Suche der NASA endete 2009 ohne Fund.",
+        "Magnetbänder waren damals knapp.",
+        "Vermutlich landeten Satellitendaten darauf."
+      ],
+      "fact": "Die NASA suchte drei Jahre lang und kam 2009 zu dem Schluss, dass die Bänder gelöscht und wiederverwendet wurden, weil neue knapp waren. Verloren ist nur die Aufzeichnung in bester Qualität: Die Fernsehbilder blieben bei mehreren Sendern erhalten und wurden restauriert. Woran erkennt man eigentlich rechtzeitig, was später einmal wertvoll ist?"
+    },
+    {
+      "q": "Auf welchem berühmten Schiff fehlte im Ausguck das Fernglas – angeblich, weil ein abkommandierter Offizier einen Schlüssel eingesteckt hatte?",
+      "answer": "Titanic",
+      "alt": [
+        "RMS Titanic",
+        "die Titanic"
+      ],
+      "type": "open",
+      "hints": [
+        "Der Schlüssel wurde 2007 für 90.000 Pfund versteigert.",
+        "Ein Mann aus dem Ausguck sagte später aus, mit Fernglas hätte er das Hindernis früher gesehen.",
+        "Das Hindernis war ein Eisberg."
+      ],
+      "fact": "Der Offizier David Blair wurde kurz vor der Abfahrt ausgetauscht, sein Schlüssel brachte 2007 bei einer Auktion 90.000 Pfund. Die schöne Geschichte wackelt aber: Auf dem Anhänger steht „Crow’s Nest Telephone Key“, er gehörte also wohl zum Telefon. Ob ein Fernglas in jener Nacht geholfen hätte, ist ebenfalls umstritten."
+    },
+    {
+      "q": "Durch welche Kleinigkeit gelangte Franz Ferdinand 1914 in Sarajevo direkt vor seinen Attentäter?",
+      "a": [
+        "Falsch abgebogen",
+        "Motor ausgefallen",
+        "Reifen geplatzt",
+        "Straße gesperrt"
+      ],
+      "r": 0,
+      "type": "mc",
+      "hints": [
+        "Am selben Vormittag war bereits ein Bombenanschlag auf ihn gescheitert.",
+        "Der Plan war geändert worden, aber jemand hatte den Fahrer nicht informiert.",
+        "Der Wagen hielt an, um zurückzusetzen."
+      ],
+      "fact": "Nach einem ersten, gescheiterten Anschlag hatte man die Route geändert, dem Fahrer aber nichts davon gesagt. Beim Halten und Zurücksetzen stand der Wagen genau vor Gavrilo Princip. Die Schüsse lösten die Krise aus, die in den Ersten Weltkrieg führte. Ob er sonst auch gekommen wäre, streiten Historiker bis heute."
+    },
+    {
+      "q": "Welches Bauteil führte 1986 zum Unglück der Raumfähre Challenger?",
+      "a": [
+        "Ein Hitzeschild",
+        "Ein Bordcomputer",
+        "Ein Dichtungsring",
+        "Ein Steuerruder"
+      ],
+      "r": 2,
+      "type": "mc",
+      "hints": [
+        "Ingenieure hatten am Vorabend vor dem Start gewarnt.",
+        "In der Nacht war es für Florida ungewöhnlich kalt gewesen.",
+        "Der Physiker Richard Feynman zeigte das Problem im Fernsehen mit einem Glas Eiswasser."
+      ],
+      "fact": "Der Gummiring (O-Ring) in einer Feststoffrakete war durch die Kälte zu steif, um abzudichten. Ingenieure des Herstellers hatten am Abend zuvor vor dem Start gewarnt, wurden aber überstimmt. Alle sieben Menschen an Bord starben. Der Fall wird bis heute gelehrt, wenn es um Verantwortung und Gruppendruck geht."
+    },
+    {
+      "q": "Wie viele Jahre später als beim ersten Spatenstich angekündigt eröffnete der Berliner Flughafen BER?",
+      "answer": 9,
+      "type": "estimate",
+      "tol": 1,
+      "hints": [
+        "Vier Wochen vor einem der Termine wurde die Eröffnung wegen der Brandschutzanlage abgesagt.",
+        "Eröffnet wurde schließlich mitten in der Corona-Pandemie.",
+        "Es war etwas weniger als ein Jahrzehnt."
+      ],
+      "fact": "Beim Baubeginn 2006 war der 30. Oktober 2011 geplant, eröffnet wurde am 31. Oktober 2020. Vier Wochen vor dem Termin 2012 stoppte die Brandschutzanlage alles, danach fand man Zehntausende Mängel. Kein einzelner Fehler war riesig – aber ab wann wird aus vielen kleinen ein großer?"
+    }
+  ]
+}

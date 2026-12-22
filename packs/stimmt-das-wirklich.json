@@ -1,0 +1,189 @@
+{
+  "name": "Stimmt das wirklich?",
+  "emoji": "🤔",
+  "questions": [
+    {
+      "q": "Welches Bauwerk kann man vom Mond aus mit bloßem Auge erkennen?",
+      "a": [
+        "Die Chinesische Mauer",
+        "Die Pyramiden von Gizeh",
+        "Keines davon",
+        "Die Palmeninsel in Dubai"
+      ],
+      "r": 2,
+      "type": "mc",
+      "cat": "Weltall",
+      "fact": "Der Mond ist im Schnitt 384.000 Kilometer entfernt, von dort sieht man nur Kontinente, Meere und Wolken. Der Satz über die Chinesische Mauer (Great Wall of China) ist sogar älter als die Raumfahrt. Selbst aus der Erdumlaufbahn ist sie kaum auszumachen, weil sie schmal ist und die Farbe der Umgebung hat."
+    },
+    {
+      "q": "Wie viel Prozent unseres Gehirns nutzen wir im Laufe eines Tages?",
+      "answer": 100,
+      "type": "estimate",
+      "tol": 5,
+      "cat": "Körper",
+      "fact": "Dass wir nur zehn Prozent nutzen, ist eine Legende. Hirnscans zeigen Aktivität in allen Bereichen, sogar im Schlaf. Das Gehirn verbraucht etwa ein Fünftel unserer Energie – ein so teures Organ zu 90 Prozent brachliegen zu lassen, hätte sich in der Evolution kaum gelohnt. Warum gefällt uns der Gedanke trotzdem so gut?"
+    },
+    {
+      "q": "Welches Recht hat man, wenn einem einwandfreie Ware aus dem Laden zu Hause nicht gefällt?",
+      "a": [
+        "Gar keines",
+        "14 Tage Rückgabe",
+        "Umtausch mit Kassenbon",
+        "Gutschein statt Geld"
+      ],
+      "r": 0,
+      "type": "mc",
+      "cat": "Alltag & Recht",
+      "fact": "Der Umtausch einwandfreier Ware ist im Laden reine Kulanz, solange der Händler ihn nicht selbst zugesagt hat. Das 14-tägige Widerrufsrecht gilt vor allem für Käufe im Internet, am Telefon oder an der Haustür. Bei fehlerhafter Ware hat man dagegen immer Rechte, auch ohne Kassenbon, wenn man den Kauf anders belegen kann."
+    },
+    {
+      "q": "Wie lange können sich Goldfische nachweislich an Gelerntes erinnern?",
+      "a": [
+        "Etwa drei Sekunden",
+        "Etwa eine Stunde",
+        "Etwa einen Tag",
+        "Mehrere Monate"
+      ],
+      "r": 3,
+      "type": "mc",
+      "cat": "Tiere",
+      "fact": "In Versuchen lernten Goldfische, zu bestimmten Zeiten oder auf ein Signal hin nach Futter zu suchen, und wussten es noch lange später. Der Mythos vom Drei-Sekunden-Gedächtnis beruhigt vielleicht vor allem Menschen, die Fische in kleinen Gläsern halten."
+    },
+    {
+      "q": "Woher stammt der Glückskeks nach heutigem Forschungsstand ursprünglich?",
+      "a": [
+        "Aus China",
+        "Aus Japan",
+        "Aus den USA",
+        "Aus Thailand"
+      ],
+      "r": 1,
+      "type": "mc",
+      "cat": "Essen & Trinken",
+      "fact": "Bei Kyoto backte man schon im 19. Jahrhundert gefaltete Kekse mit Zettelchen, die Tsujiura Senbei. Einwanderer brachten die Idee nach Kalifornien, dort landete sie in chinesischen Restaurants. In China selbst ist der Glückskeks (Fortune Cookie) kaum bekannt."
+    },
+    {
+      "q": "Welcher Name steht oft für das Monster, gehört im Roman von Mary Shelley aber dem Mann, der es erschafft?",
+      "answer": "Frankenstein",
+      "alt": [
+        "Victor Frankenstein",
+        "Viktor Frankenstein",
+        "Dr. Frankenstein",
+        "Doktor Frankenstein"
+      ],
+      "type": "open",
+      "cat": "Bücher & Film",
+      "fact": "Das Wesen selbst hat im Roman von 1818 keinen Namen. Victor Frankenstein ist auch kein Doktor, sondern Student. Mary Shelley war beim Schreiben erst 18 Jahre alt. Wer im Buch das eigentliche Monster ist, das Geschöpf oder sein Schöpfer, der es im Stich lässt, wird bis heute diskutiert."
+    },
+    {
+      "q": "Welche ist die größte Wüste der Erde?",
+      "a": [
+        "Die Sahara",
+        "Die Wüste Gobi",
+        "Die Arabische Wüste",
+        "Die Antarktis"
+      ],
+      "r": 3,
+      "type": "mc",
+      "cat": "Erde",
+      "fact": "Eine Wüste ist durch Trockenheit bestimmt, nicht durch Hitze oder Sand. In der Antarktis fällt im Landesinneren weniger Niederschlag als in weiten Teilen der Sahara. Mit rund 14 Millionen Quadratkilometern ist sie deutlich größer. Die Sahara ist die größte heiße Wüste."
+    },
+    {
+      "q": "Wodurch entsteht Muskelkater vor allem?",
+      "a": [
+        "Durch Milchsäure",
+        "Durch Wassermangel",
+        "Durch feine Risse",
+        "Durch Salzverlust"
+      ],
+      "r": 2,
+      "type": "mc",
+      "cat": "Körper",
+      "fact": "Lange galt übersäuertes Gewebe als Ursache. Milchsäure (Laktat) ist aber schon kurz nach dem Training wieder abgebaut, der Schmerz kommt erst ein bis zwei Tage später. Schuld sind winzige Schäden in den Muskelfasern, die der Körper repariert. Besonders oft trifft es einen nach abbremsenden Bewegungen wie dem Bergabgehen."
+    },
+    {
+      "q": "Wie groß war Napoleon in Zentimetern?",
+      "answer": 168,
+      "type": "estimate",
+      "tol": 5,
+      "cat": "Geschichte",
+      "fact": "Mit etwa 168 Zentimetern lag Napoleon im Durchschnitt seiner Zeit. Der französische Zoll war länger als der englische, deshalb wurde seine Größe falsch umgerechnet. Dazu kamen Spottbilder britischer Karikaturisten. Ausgerechnet nach ihm ist nun der „Napoleon-Komplex“ benannt."
+    },
+    {
+      "q": "Welches dieser Tiere ist weltweit für die meisten Todesfälle beim Menschen verantwortlich?",
+      "a": [
+        "Die Stechmücke",
+        "Die Giftschlange",
+        "Das Krokodil",
+        "Der Haushund"
+      ],
+      "r": 0,
+      "type": "mc",
+      "cat": "Tiere",
+      "fact": "Stechmücken übertragen Krankheiten wie Malaria und Dengue, daran sterben jedes Jahr Hunderttausende. Durch Haie kommen weltweit meist unter zehn Menschen im Jahr um. Heute ließen sich ganze Mückenarten mit Gentechnik auslöschen – dürfte man das?"
+    },
+    {
+      "q": "Welche Farbe hat der Flugschreiber, die sogenannte Blackbox?",
+      "a": [
+        "Schwarz",
+        "Orange",
+        "Silber",
+        "Weiß"
+      ],
+      "r": 1,
+      "type": "mc",
+      "cat": "Technik",
+      "fact": "Das leuchtende Orange hilft beim Suchen nach einem Absturz. Warum das Gerät „Black Box“ heißt, ist nicht sicher geklärt. Es übersteht enormen Druck und Temperaturen von über 1.000 Grad und sendet unter Wasser wochenlang Signale."
+    },
+    {
+      "q": "Welches Gemüse galt wegen angeblich riesiger Eisenwerte lange als Kraftnahrung?",
+      "answer": "Spinat",
+      "alt": [
+        "der Spinat",
+        "Blattspinat"
+      ],
+      "type": "open",
+      "cat": "Essen & Trinken",
+      "fact": "Frischer Spinat enthält nur etwa 3 Milligramm Eisen pro 100 Gramm, Linsen haben getrocknet mehr als doppelt so viel. Oft heißt es, ein verrutschtes Komma sei schuld gewesen. Der Kriminologe Mike Sutton fand dafür aber keinen Beleg: Auch die Erklärung des Mythos ist wohl ein Mythos."
+    },
+    {
+      "q": "Was stimmt über Albert Einsteins Schulzeit?",
+      "a": [
+        "Er fiel in Mathe durch",
+        "Er blieb zweimal sitzen",
+        "Er lernte nie Geometrie",
+        "Er war sehr gut in Mathe"
+      ],
+      "r": 3,
+      "type": "mc",
+      "cat": "Geschichte",
+      "fact": "In seinem Schweizer Maturitätszeugnis von 1896 steht in Algebra und Geometrie eine 6. In der Schweiz ist das die beste Note, in Deutschland die schlechteste, was zur Legende beigetragen haben könnte. Er selbst sagte, er habe schon vor dem 15. Lebensjahr Differential- und Integralrechnung beherrscht."
+    },
+    {
+      "q": "Wann ersetzt die Bundesbank einen versehentlich zerrissenen Geldschein ohne weiteren Nachweis?",
+      "a": [
+        "Beide Nummern sind lesbar",
+        "Mehr als die Hälfte ist da",
+        "Er ist komplett vorhanden",
+        "Der Silberstreifen ist ganz"
+      ],
+      "r": 1,
+      "type": "mc",
+      "cat": "Alltag & Recht",
+      "fact": "Die Grenze verhindert, dass jemand aus einem Schein zwei macht. Fehlt mehr, muss man belegen, dass der Rest vernichtet wurde. Im Analysezentrum in Mainz setzen Fachleute auch verbrannte, verschimmelte oder geschredderte Scheine wieder zusammen, in der Regel kostenlos."
+    },
+    {
+      "q": "Welches berühmte Zitat kommt im Film „Casablanca“ so gar nicht vor?",
+      "a": [
+        "Ich seh dir in die Augen, Kleines",
+        "Uns bleibt immer Paris",
+        "Spiel’s noch einmal, Sam",
+        "Verhaften Sie die üblichen Verdächtigen"
+      ],
+      "r": 2,
+      "type": "mc",
+      "cat": "Bücher & Film",
+      "fact": "Im Original sagt Ilsa nur „Play it, Sam“. Bekannt wurde die falsche Fassung auch durch Woody Allens „Play It Again, Sam“. Die erste deutsche Synchronfassung von 1952 war stark gekürzt: Nazis kamen darin nicht vor, aus dem Widerstandskämpfer wurde ein Atomphysiker. „Ich seh dir in die Augen, Kleines“ stammt erst aus der Neufassung von 1975."
+    }
+  ]
+}
