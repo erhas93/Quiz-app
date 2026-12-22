@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-22T13:43:53.668Z",
+  "generated": "2026-12-22T18:25:04.218Z",
   "packs": [
     {
       "id": "allgemeinwissen-vi",
@@ -44,6 +44,28 @@
       },
       "hash": "24a1367be3",
       "updated": "2026-11-19T20:13:37+01:00",
+      "warnings": 0
+    },
+    {
+      "id": "duell-querbeet-kids",
+      "name": "Duell: Querbeet (Kids)",
+      "emoji": "🎒",
+      "count": 15,
+      "mode": "duel",
+      "cats": [
+        "Länder & Reisen",
+        "Mein Körper",
+        "Sport",
+        "Geschichte",
+        "Technik & Internet"
+      ],
+      "types": {
+        "mc": 12,
+        "estimate": 2,
+        "open": 1
+      },
+      "hash": "230a3d0da5",
+      "updated": null,
       "warnings": 0
     },
     {
@@ -184,6 +206,22 @@
       "warnings": 0
     },
     {
+      "id": "hinweise-tierwelt-kids",
+      "name": "Hinweise: Tierwelt (Kids)",
+      "emoji": "🐾",
+      "count": 15,
+      "mode": "hints",
+      "cats": null,
+      "types": {
+        "mc": 11,
+        "estimate": 2,
+        "open": 2
+      },
+      "hash": "24ec7408d9",
+      "updated": null,
+      "warnings": 0
+    },
+    {
       "id": "technischer-test-demo",
       "name": "Technischer Test (Demo)",
       "emoji": "🔧",
@@ -194,7 +232,7 @@
         "open": 1
       },
       "hash": "126b72a394",
-      "updated": "2026-07-14T13:03:08+02:00",
+      "updated": "2026-11-14T11:55:12+01:00",
       "warnings": 0
     },
     {
@@ -211,6 +249,20 @@
       "hash": "586a8f1bdc",
       "updated": "2026-11-19T20:22:46+01:00",
       "warnings": 4
+    },
+    {
+      "id": "weltall-kids",
+      "name": "Weltall (Kids)",
+      "emoji": "🚀",
+      "count": 15,
+      "types": {
+        "mc": 11,
+        "estimate": 2,
+        "open": 2
+      },
+      "hash": "9926d8b055",
+      "updated": null,
+      "warnings": 0
     }
   ]
 }

@@ -1,0 +1,189 @@
+{
+  "name": "Weltall (Kids)",
+  "emoji": "🚀",
+  "questions": [
+    {
+      "q": "Welcher Planet kreist am nächsten um die Sonne?",
+      "a": [
+        "Venus",
+        "Mars",
+        "Merkur",
+        "Uranus"
+      ],
+      "r": 2,
+      "type": "mc",
+      "cat": "Planeten",
+      "fact": "Der Merkur (Mercury) braucht für eine Runde um die Sonne nur 88 Tage. Trotz der Nähe ist er nicht der heißeste Planet: Das ist die Venus, weil ihre dichte Lufthülle die Wärme festhält."
+    },
+    {
+      "q": "Welches Tier umkreiste 1957 als erstes die Erde?",
+      "a": [
+        "Die Hündin Laika",
+        "Der Schimpanse Ham",
+        "Die Katze Félicette",
+        "Der Affe Albert II"
+      ],
+      "r": 0,
+      "type": "mc",
+      "cat": "Raumfahrt",
+      "fact": "Laika war eine Straßenhündin aus Moskau und flog mit dem sowjetischen Satelliten Sputnik 2. Eine Rückkehr war damals nicht möglich, deshalb wird ihr Flug heute kritisch gesehen. Die anderen drei Tiere gab es wirklich: Auch sie flogen ins All, umkreisten aber nicht die Erde."
+    },
+    {
+      "q": "Wie viele Minuten braucht das Licht ungefähr von der Sonne bis zur Erde?",
+      "answer": 8,
+      "type": "estimate",
+      "tol": 1,
+      "cat": "Sterne & Mehr",
+      "fact": "Das Licht ist rund 300.000 Kilometer pro Sekunde schnell und braucht für die 150 Millionen Kilometer gut 8 Minuten. Du siehst die Sonne also immer so, wie sie vor 8 Minuten war."
+    },
+    {
+      "q": "Warum sieht der Mars rot aus?",
+      "a": [
+        "Dort fließt heiße Lava",
+        "Dort wachsen rote Algen",
+        "Seine Luft glüht rötlich",
+        "Sein Staub enthält Rost"
+      ],
+      "r": 3,
+      "type": "mc",
+      "cat": "Planeten",
+      "fact": "Im Marsboden steckt viel Eisen, das zu Eisenoxid wurde, also zu Rost. Deshalb nennt man den Mars auch den „Roten Planeten“ (Red Planet). Seine Sonnenuntergänge sind dagegen bläulich."
+    },
+    {
+      "q": "Wie oft sehen Astronauten auf der Raumstation ISS an einem Tag die Sonne aufgehen?",
+      "a": [
+        "Nur 1-mal",
+        "Rund 16-mal",
+        "Rund 4-mal",
+        "Rund 50-mal"
+      ],
+      "r": 1,
+      "type": "mc",
+      "cat": "Raumfahrt",
+      "fact": "Die Internationale Raumstation (International Space Station) rast mit etwa 28.000 Kilometern pro Stunde um die Erde. Eine Runde dauert nur rund 90 Minuten. Damit es trotzdem einen Tagesablauf gibt, richten sich alle an Bord nach einer festen Uhrzeit."
+    },
+    {
+      "q": "Welcher Himmelskörper zählt seit 2006 nicht mehr zu den Planeten?",
+      "answer": "Pluto",
+      "alt": [
+        "Zwergplanet Pluto",
+        "der Pluto"
+      ],
+      "type": "open",
+      "cat": "Planeten",
+      "fact": "Pluto ist seitdem ein Zwergplanet (Dwarf Planet), weil in seiner Nachbarschaft noch viele andere Brocken kreisen. Seinen Namen schlug 1930 die elfjährige Venetia Burney aus England vor."
+    },
+    {
+      "q": "Was ist eine Sternschnuppe wirklich?",
+      "a": [
+        "Ein verglühendes Staubkorn",
+        "Ein herabfallender Stern",
+        "Ein abstürzender Satellit",
+        "Ein explodierender Planet"
+      ],
+      "r": 0,
+      "type": "mc",
+      "cat": "Sterne & Mehr",
+      "fact": "Die Körnchen sind oft kleiner als eine Erbse, treffen aber mit riesigem Tempo auf die Lufthülle der Erde und leuchten dabei auf. Besonders viele gibt es jedes Jahr um den 12. August: die Perseiden."
+    },
+    {
+      "q": "Warum schweben Astronauten in der Raumstation ISS?",
+      "a": [
+        "Dort oben gibt es keine Schwerkraft",
+        "Die Luft ist dort sehr viel dünner",
+        "Sie fallen ständig um die Erde herum",
+        "Die Station dreht sich sehr schnell"
+      ],
+      "r": 2,
+      "type": "mc",
+      "cat": "Raumfahrt",
+      "fact": "In 400 Kilometern Höhe ist die Schwerkraft noch fast so stark wie am Boden. Station und Astronauten fallen aber gemeinsam auf die Erde zu und sind dabei so schnell, dass sie immer an ihr vorbeifallen. Ein ähnliches Gefühl hast du kurz im Freifallturm."
+    },
+    {
+      "q": "Wie viele Tage braucht der Mond ungefähr für eine Runde um die Erde?",
+      "answer": 27,
+      "type": "estimate",
+      "tol": 3,
+      "cat": "Mond",
+      "fact": "Es sind gut 27 Tage. In derselben Zeit dreht er sich genau einmal um sich selbst, deshalb sehen wir immer dieselbe Seite. Von Vollmond zu Vollmond dauert es mit 29,5 Tagen etwas länger, weil die Erde inzwischen weitergewandert ist."
+    },
+    {
+      "q": "Bei welchem Planeten dauert eine Drehung um sich selbst länger als eine Runde um die Sonne?",
+      "a": [
+        "Jupiter",
+        "Mars",
+        "Neptun",
+        "Venus"
+      ],
+      "r": 3,
+      "type": "mc",
+      "cat": "Planeten",
+      "fact": "Die Venus dreht sich in 243 Erdentagen einmal um sich selbst, umrundet die Sonne aber schon in 225 Tagen. Außerdem dreht sie sich andersherum als die Erde: Die Sonne geht dort im Westen auf."
+    },
+    {
+      "q": "Warum sind die Fußspuren von Astronauten auf dem Mond noch immer zu sehen?",
+      "a": [
+        "Der Boden ist dort hart gefroren",
+        "Es gibt dort weder Wind noch Regen",
+        "Sie wurden mit Lack geschützt",
+        "Der Mond dreht sich nicht mehr"
+      ],
+      "r": 1,
+      "type": "mc",
+      "cat": "Mond",
+      "fact": "Der Mond hat keine richtige Lufthülle und deshalb kein Wetter, das Spuren verwischt. Sie könnten noch Millionen Jahre bleiben. Insgesamt haben bisher zwölf Menschen den Mond betreten."
+    },
+    {
+      "q": "Welches Weltraumteleskop startete an Weihnachten 2021 ins All?",
+      "a": [
+        "James Webb",
+        "Hubble",
+        "Kepler",
+        "Spitzer"
+      ],
+      "r": 0,
+      "type": "mc",
+      "cat": "Raumfahrt",
+      "fact": "Das James-Webb-Weltraumteleskop (James Webb Space Telescope) ist etwa 1,5 Millionen Kilometer von der Erde entfernt. Sein goldbeschichteter Spiegel musste sich nach dem Start im All entfalten, weil er für die Rakete zu groß war."
+    },
+    {
+      "q": "Was ist der Große Rote Fleck auf dem Jupiter?",
+      "a": [
+        "Ein erloschener Vulkan",
+        "Ein großer See aus Lava",
+        "Ein sehr tiefer Krater",
+        "Ein riesiger Wirbelsturm"
+      ],
+      "r": 3,
+      "type": "mc",
+      "cat": "Planeten",
+      "fact": "Der Sturm (Great Red Spot) tobt seit mindestens 150 Jahren und ist größer als die ganze Erde. Seit einiger Zeit schrumpft er aber. Auf dem Jupiter könntest du nicht stehen, denn er besteht fast nur aus Gas."
+    },
+    {
+      "q": "Wie heißt ein Ort im All, der alles so stark anzieht, dass nicht einmal Licht entkommt?",
+      "answer": "Schwarzes Loch",
+      "alt": [
+        "schwarze Löcher",
+        "ein schwarzes Loch",
+        "das schwarze Loch",
+        "Black Hole"
+      ],
+      "type": "open",
+      "cat": "Sterne & Mehr",
+      "fact": "Ein Schwarzes Loch (Black Hole) kann entstehen, wenn ein sehr großer Stern am Ende seines Lebens zusammenfällt. 2019 zeigten Forscher das erste Bild davon: einen leuchtenden Ring um einen dunklen Schatten."
+    },
+    {
+      "q": "Wer war 1978 der erste Deutsche im Weltall?",
+      "a": [
+        "Ulf Merbold",
+        "Sigmund Jähn",
+        "Alexander Gerst",
+        "Matthias Maurer"
+      ],
+      "r": 1,
+      "type": "mc",
+      "cat": "Raumfahrt",
+      "fact": "Sigmund Jähn kam aus der DDR und flog mit einer sowjetischen Sojus-Rakete. An Bord hatte er auch das Sandmännchen, das im All eine Puppe namens Mascha heiratete. Alexander Gerst war später der erste deutsche Kommandant der ISS."
+    }
+  ]
+}

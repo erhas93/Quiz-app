@@ -1,0 +1,206 @@
+{
+  "name": "Duell: Querbeet (Kids)",
+  "emoji": "🎒",
+  "mode": "duel",
+  "questions": [
+    {
+      "q": "Welches Land sieht auf der Landkarte wie ein Stiefel aus?",
+      "a": [
+        "Spanien",
+        "Italien",
+        "Norwegen",
+        "Kroatien"
+      ],
+      "r": 1,
+      "type": "mc",
+      "cat": "Länder & Reisen",
+      "diff": 1,
+      "fact": "Der „Stiefel“ scheint die Insel Sizilien wie einen Ball wegzukicken. Mitten in Italien liegen sogar zwei eigene kleine Länder: San Marino und die Vatikanstadt."
+    },
+    {
+      "q": "Welches ist das kleinste Land der Welt?",
+      "a": [
+        "Monaco",
+        "San Marino",
+        "Liechtenstein",
+        "Vatikanstadt"
+      ],
+      "r": 3,
+      "type": "mc",
+      "cat": "Länder & Reisen",
+      "diff": 2,
+      "fact": "Die Vatikanstadt (Vatican City) ist nur rund 0,44 Quadratkilometer groß, das sind etwa 60 Fußballfelder. Sie liegt mitten in Rom, und ihr Staatsoberhaupt ist der Papst."
+    },
+    {
+      "q": "Wie viele Länder grenzen direkt an Deutschland?",
+      "answer": 9,
+      "type": "estimate",
+      "tol": 0,
+      "cat": "Länder & Reisen",
+      "diff": 3,
+      "fact": "Es sind Dänemark, Polen, Tschechien, Österreich, die Schweiz, Frankreich, Luxemburg, Belgien und die Niederlande. In Europa hat nur Russland mehr Nachbarländer."
+    },
+    {
+      "q": "Welches ist das größte Organ des Menschen?",
+      "a": [
+        "Die Haut",
+        "Die Leber",
+        "Die Lunge",
+        "Das Gehirn"
+      ],
+      "r": 0,
+      "type": "mc",
+      "cat": "Mein Körper",
+      "diff": 1,
+      "fact": "Bei einem Erwachsenen ist die Haut fast zwei Quadratmeter groß, etwa wie ein Bett. Sie erneuert sich ungefähr jeden Monat, und ein Teil vom Hausstaub sind alte Hautschüppchen."
+    },
+    {
+      "q": "Wo im Körper sitzt der kleinste Knochen?",
+      "a": [
+        "In der Nase",
+        "Im kleinen Zeh",
+        "Im Ohr",
+        "Im Handgelenk"
+      ],
+      "r": 2,
+      "type": "mc",
+      "cat": "Mein Körper",
+      "diff": 2,
+      "fact": "Der Steigbügel (Stapes) im Mittelohr ist nur etwa 3 Millimeter groß. Er leitet zusammen mit Hammer und Amboss den Schall weiter, damit du hören kannst."
+    },
+    {
+      "q": "Aus wie vielen Zähnen besteht ein vollständiges Milchgebiss?",
+      "answer": 20,
+      "type": "estimate",
+      "tol": 1,
+      "cat": "Mein Körper",
+      "diff": 3,
+      "fact": "Kleine Kinder haben 20 Milchzähne, meist sind sie mit etwa drei Jahren alle da. Erwachsene haben mit allen Weisheitszähnen 32 Zähne. Der Zahnschmelz ist das härteste Material im ganzen Körper."
+    },
+    {
+      "q": "Wie viele Ringe hat das Zeichen der Olympischen Spiele?",
+      "a": [
+        "Vier",
+        "Fünf",
+        "Sechs",
+        "Sieben"
+      ],
+      "r": 1,
+      "type": "mc",
+      "cat": "Sport",
+      "diff": 1,
+      "fact": "Die fünf Ringe stehen für die fünf Erdteile, aus denen die Sportler kommen. Entworfen hat sie Pierre de Coubertin im Jahr 1913. Mit Weiß als Hintergrund kam damals in jeder Flagge der Welt mindestens eine der Farben vor."
+    },
+    {
+      "q": "Wie heißt es beim Bowling, wenn du mit dem ersten Wurf alle zehn Pins umwirfst?",
+      "answer": "Strike",
+      "alt": [
+        "ein Strike",
+        "Streik",
+        "Straik"
+      ],
+      "type": "open",
+      "cat": "Sport",
+      "diff": 2,
+      "fact": "Fallen alle Pins erst mit dem zweiten Wurf, ist es ein „Spare“. Zwölf Strikes hintereinander ergeben das perfekte Spiel mit 300 Punkten. Drei Strikes in Folge heißen „Turkey“, also Truthahn."
+    },
+    {
+      "q": "Welche Sportart war 2024 in Paris zum ersten Mal bei Olympia dabei?",
+      "a": [
+        "Skateboard",
+        "Surfen",
+        "Klettern",
+        "Breaking"
+      ],
+      "r": 3,
+      "type": "mc",
+      "cat": "Sport",
+      "diff": 3,
+      "fact": "Beim Breaking, auch Breakdance genannt, treten zwei Tänzer in sogenannten „Battles“ gegeneinander an. Skateboard, Surfen und Klettern waren schon bei den Spielen von Tokio 2021 neu dabei."
+    },
+    {
+      "q": "Wozu ließen die alten Ägypter die Pyramiden von Gizeh bauen?",
+      "a": [
+        "Als Kornspeicher",
+        "Als Festungen",
+        "Als Grabmäler",
+        "Als Marktplätze"
+      ],
+      "r": 2,
+      "type": "mc",
+      "cat": "Geschichte",
+      "diff": 1,
+      "fact": "In den Pyramiden wurden Könige bestattet, die Pharaonen. Die Cheops-Pyramide (Great Pyramid of Giza) besteht aus über zwei Millionen Steinblöcken und war rund 3.800 Jahre lang das höchste Bauwerk der Welt."
+    },
+    {
+      "q": "Was trugen echte Wikinger im Kampf sehr wahrscheinlich nicht?",
+      "a": [
+        "Helme mit Hörnern",
+        "Schilde aus Holz",
+        "Äxte aus Eisen",
+        "Hemden aus Ketten"
+      ],
+      "r": 0,
+      "type": "mc",
+      "cat": "Geschichte",
+      "diff": 2,
+      "fact": "Bis heute wurde kein einziger Wikingerhelm mit Hörnern gefunden. Bekannt wurde das Bild erst im 19. Jahrhundert, unter anderem durch Kostüme in einer Oper. Im Kampf wären Hörner auch ziemlich unpraktisch gewesen."
+    },
+    {
+      "q": "Welche antike Stadt wurde im Jahr 79 vom Vulkan Vesuv verschüttet?",
+      "a": [
+        "Karthago",
+        "Troja",
+        "Pompeji",
+        "Athen"
+      ],
+      "r": 2,
+      "type": "mc",
+      "cat": "Geschichte",
+      "diff": 3,
+      "fact": "Die Asche begrub Pompeji (Pompeii) meterhoch und bewahrte dadurch Häuser, Wandbilder und sogar Brote. Heute kann man durch die alten Straßen spazieren. Der Vesuv gilt immer noch als aktiver Vulkan."
+    },
+    {
+      "q": "Zu welcher Firma gehört YouTube?",
+      "a": [
+        "Microsoft",
+        "Apple",
+        "Amazon",
+        "Google"
+      ],
+      "r": 3,
+      "type": "mc",
+      "cat": "Technik & Internet",
+      "diff": 1,
+      "fact": "Google kaufte YouTube 2006, nur gut ein Jahr nach der Gründung. Das allererste Video heißt „Me at the zoo“, dauert 19 Sekunden und zeigt einen der Gründer vor den Elefanten im Zoo von San Diego."
+    },
+    {
+      "q": "Aus wie vielen Bit besteht ein Byte?",
+      "a": [
+        "4",
+        "8",
+        "10",
+        "16"
+      ],
+      "r": 1,
+      "type": "mc",
+      "cat": "Technik & Internet",
+      "diff": 2,
+      "fact": "Ein Bit ist die kleinste Informationseinheit am Computer: 0 oder 1. Mit 8 Bit kann man 256 verschiedene Werte darstellen. Ein einziges Handyfoto besteht aus mehreren Millionen Byte."
+    },
+    {
+      "q": "Wonach ist die Funktechnik Bluetooth benannt?",
+      "a": [
+        "Nach einem König",
+        "Nach einem Schiff",
+        "Nach einem Planeten",
+        "Nach einem Hund"
+      ],
+      "r": 0,
+      "type": "mc",
+      "cat": "Technik & Internet",
+      "diff": 3,
+      "fact": "Der dänische König Harald Blauzahn (Harald Bluetooth) vereinte vor über 1.000 Jahren verfeindete Stämme. Genauso sollte Bluetooth verschiedene Geräte verbinden. Das Zeichen besteht aus seinen Anfangsbuchstaben in alter Runenschrift."
+    }
+  ]
+}

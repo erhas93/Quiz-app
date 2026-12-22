@@ -1,0 +1,254 @@
+{
+  "name": "Hinweise: Tierwelt (Kids)",
+  "emoji": "🐾",
+  "mode": "hints",
+  "questions": [
+    {
+      "q": "Welches dieser Säugetiere bringt keine lebenden Jungen zur Welt, sondern legt Eier?",
+      "a": [
+        "Biber",
+        "Schnabeltier",
+        "Fischotter",
+        "Bisamratte"
+      ],
+      "r": 1,
+      "type": "mc",
+      "hints": [
+        "Es lebt an Flüssen und Bächen und kann sehr gut tauchen.",
+        "Als Forscher in England das erste Exemplar untersuchten, vermuteten sie einen Scherz.",
+        "Sein Maul sieht aus wie das einer Ente."
+      ],
+      "fact": "Das Schnabeltier (Platypus) gehört mit den Ameisenigeln zu den einzigen Säugetieren, die Eier legen. Die Jungen trinken danach trotzdem Milch. Männchen haben sogar einen Giftsporn an den Hinterbeinen."
+    },
+    {
+      "q": "Welcher Vogel kann sogar rückwärts fliegen?",
+      "a": [
+        "Mauersegler",
+        "Rauchschwalbe",
+        "Zaunkönig",
+        "Kolibri"
+      ],
+      "r": 3,
+      "type": "mc",
+      "hints": [
+        "Er ist klein und verbraucht beim Fliegen sehr viel Energie.",
+        "Seine Flügel schlagen so schnell, dass man ein Summen hört.",
+        "Er lebt nur in Amerika und trinkt Nektar aus Blüten."
+      ],
+      "fact": "Kolibris (Hummingbirds) schlagen bis zu 80-mal pro Sekunde mit den Flügeln und können in der Luft stehen bleiben. Die kleinste Art, die Bienenelfe, wiegt weniger als eine 1-Cent-Münze."
+    },
+    {
+      "q": "Wie viele Monate ist eine Elefantenkuh trächtig, bis ihr Junges geboren wird?",
+      "answer": 22,
+      "type": "estimate",
+      "tol": 2,
+      "hints": [
+        "Kein anderes Säugetier braucht länger.",
+        "Beim Menschen sind es neun Monate – hier ist es mehr als doppelt so lang.",
+        "Es sind fast zwei ganze Jahre."
+      ],
+      "fact": "Mit rund 22 Monaten ist es die längste Tragzeit aller Säugetiere. Ein neugeborenes Elefantenkalb wiegt etwa 100 Kilogramm und kann schon nach kurzer Zeit stehen."
+    },
+    {
+      "q": "Welches Tier bleibt sein Leben lang in seiner Kindergestalt?",
+      "a": [
+        "Axolotl",
+        "Feuersalamander",
+        "Laubfrosch",
+        "Erdkröte"
+      ],
+      "r": 0,
+      "type": "mc",
+      "hints": [
+        "Es gehört zu den Amphibien, also zu den Lurchen.",
+        "In freier Natur lebt es nur noch in einem kleinen Gebiet in Mexiko.",
+        "Seine Kiemen sehen aus wie Federbüschel am Kopf."
+      ],
+      "fact": "Der Axolotl behält wie eine Larve seine Kiemen und lebt immer im Wasser. Verlorene Beine wachsen ihm vollständig nach, deshalb interessiert sich auch die Medizin für ihn. In der Natur ist er vom Aussterben bedroht."
+    },
+    {
+      "q": "Was tun Seeotter, damit sie beim Schlafen nicht wegtreiben?",
+      "a": [
+        "Sie beißen sich an Felsen fest",
+        "Sie graben sich in den Sand ein",
+        "Sie wickeln sich in Seetang ein",
+        "Sie klemmen sich zwischen Steine"
+      ],
+      "r": 2,
+      "type": "mc",
+      "hints": [
+        "Oft ruhen mehrere Tiere dicht nebeneinander.",
+        "Sie liegen dabei auf dem Rücken an der Wasseroberfläche.",
+        "Ihr „Sicherheitsgurt“ wächst vom Meeresboden nach oben."
+      ],
+      "fact": "Der lange Seetang (Kelp) ist am Meeresboden festgewachsen und hält die Seeotter (Sea Otters) wie ein Anker. Manchmal halten sich zwei Tiere auch an den Pfoten. Ihr Fell ist das dichteste im ganzen Tierreich."
+    },
+    {
+      "q": "Bei welchem Vogel trägt der Vater das Ei wochenlang auf seinen Füßen, bis das Küken schlüpft?",
+      "answer": "Kaiserpinguin",
+      "alt": [
+        "Pinguin",
+        "Pinguine",
+        "Kaiserpinguine",
+        "Kaiser-Pinguin",
+        "Königspinguin",
+        "Emperor Penguin"
+      ],
+      "type": "open",
+      "hints": [
+        "Der Vater frisst in dieser Zeit überhaupt nichts.",
+        "Das passiert mitten im Winter bei bis zu minus 50 Grad.",
+        "Der Vogel lebt in der Antarktis und kann nicht fliegen, aber toll tauchen."
+      ],
+      "fact": "Beim Kaiserpinguin (Emperor Penguin) wärmt der Vater das Ei rund zwei Monate lang unter einer Bauchfalte, während die Mutter im Meer frisst. Gegen die Kälte rücken Tausende Väter eng zusammen und wechseln sich außen ab. Auch der verwandte Königspinguin trägt sein Ei auf den Füßen."
+    },
+    {
+      "q": "Wozu sind die Streifen eines Zebras nach heutiger Forschung vor allem gut?",
+      "a": [
+        "Sie zeigen das Alter der Tiere",
+        "Sie halten lästige Fliegen fern",
+        "Sie speichern Wärme für nachts",
+        "Sie leuchten schwach im Dunkeln"
+      ],
+      "r": 1,
+      "type": "mc",
+      "hints": [
+        "Früher glaubten viele, die Streifen sollten vor allem Löwen verwirren.",
+        "Für einen Versuch bekamen Pferde gestreifte Decken.",
+        "Es geht um kleine Plagegeister, die Blut saugen."
+      ],
+      "fact": "Bremsen und andere Fliegen können auf Streifen schlecht landen. Für einen Versuch zogen Forscher sogar Pferden gestreifte Decken über, und es landeten deutlich weniger Fliegen. Jedes Zebra hat sein eigenes Muster, wie ein Fingerabdruck."
+    },
+    {
+      "q": "Wie verrät eine Honigbiene den anderen im Stock, wo es Futter gibt?",
+      "a": [
+        "Durch ein Lied",
+        "Durch eine Spur",
+        "Durch ein Licht",
+        "Durch einen Tanz"
+      ],
+      "r": 3,
+      "type": "mc",
+      "hints": [
+        "Für diese Entdeckung bekam der Forscher Karl von Frisch den Nobelpreis.",
+        "Die Biene gibt damit Richtung und Entfernung an.",
+        "Dabei wackelt sie mit dem Hinterleib und läuft eine Acht."
+      ],
+      "fact": "Beim Schwänzeltanz (Waggle Dance) zeigt die Richtung des Tanzes den Weg zu den Blüten, und die Dauer verrät die Entfernung. Für ein Glas Honig fliegen Bienen zusammen Zehntausende Kilometer."
+    },
+    {
+      "q": "Welches Tier macht würfelförmige Kothaufen?",
+      "a": [
+        "Wombat",
+        "Koala",
+        "Känguru",
+        "Beutelteufel"
+      ],
+      "r": 0,
+      "type": "mc",
+      "hints": [
+        "Es lebt in Australien und trägt seine Jungen im Beutel.",
+        "Es ist meist nachts unterwegs und frisst vor allem Gras.",
+        "Es gräbt lange Höhlen, und sein Beutel öffnet sich nach hinten."
+      ],
+      "fact": "Der Wombat formt die Würfel im letzten Stück seines Darms, dessen Wände unterschiedlich dehnbar sind. Er markiert damit sein Revier, und vermutlich rollen Würfel nicht so leicht weg. Die Forscher bekamen für die Erklärung 2019 den lustigen Ig-Nobelpreis."
+    },
+    {
+      "q": "Welches Säugetier kann richtig fliegen und nicht nur gleiten?",
+      "a": [
+        "Gleithörnchen",
+        "Riesengleiter",
+        "Fledermaus",
+        "Gleitbeutler"
+      ],
+      "r": 2,
+      "type": "mc",
+      "hints": [
+        "Es ist vor allem nachts unterwegs.",
+        "Tagsüber schläft es kopfüber.",
+        "Es findet seinen Weg mit Rufen, die wir Menschen nicht hören."
+      ],
+      "fact": "Fledermäuse (Bats) und die verwandten Flughunde sind die einzigen Säugetiere, die mit eigener Kraft fliegen. Eine heimische Zwergfledermaus wiegt nur etwa 5 Gramm und passt in eine Streichholzschachtel."
+    },
+    {
+      "q": "Wie viele Halswirbel hat eine Giraffe?",
+      "answer": 7,
+      "type": "estimate",
+      "tol": 0,
+      "hints": [
+        "Bei dem langen Hals verschätzen sich die meisten.",
+        "Eine Maus hat genauso viele.",
+        "Du hast auch genauso viele – es sind weniger als zehn."
+      ],
+      "fact": "Die Giraffe hat genauso viele Halswirbel wie du, aber jeder einzelne ist bis zu 25 Zentimeter lang. Fast alle Säugetiere haben sieben, sogar die Maus. Ausnahmen sind nur Faultiere und manche Seekühe."
+    },
+    {
+      "q": "Womit nimmt eine Schlange vor allem Gerüche auf?",
+      "a": [
+        "Mit der Haut",
+        "Mit der Zunge",
+        "Mit den Augen",
+        "Mit den Zähnen"
+      ],
+      "r": 1,
+      "type": "mc",
+      "hints": [
+        "Unterwegs macht sie das alle paar Sekunden.",
+        "Damit merkt sie sogar, aus welcher Richtung der Duft kommt.",
+        "Dieses Körperteil ist vorne gespalten."
+      ],
+      "fact": "Die Schlange sammelt mit der Zunge Duftteilchen aus der Luft und bringt sie zu einem Riechorgan im Gaumen, dem Jacobson-Organ. Weil die Zunge zwei Spitzen hat, erkennt sie sogar, aus welcher Richtung ein Geruch kommt."
+    },
+    {
+      "q": "Welches Reptil kann mit einem Auge nach vorn und gleichzeitig mit dem anderen nach hinten schauen?",
+      "answer": "Chamäleon",
+      "alt": [
+        "Chamaeleon",
+        "Chameleon",
+        "Kamäleon",
+        "Chamälion"
+      ],
+      "type": "open",
+      "hints": [
+        "Fast die Hälfte aller Arten lebt auf der Insel Madagaskar.",
+        "Seine Zunge kann länger sein als sein Körper und schnellt blitzartig heraus.",
+        "Es ist berühmt dafür, dass es seine Farbe wechseln kann."
+      ],
+      "fact": "Chamäleons (Chameleons) wechseln ihre Farbe weniger zum Tarnen als zum Zeigen ihrer Stimmung und zum Regeln der Körperwärme. Das kleinste Chamäleon der Welt passt auf eine Fingerkuppe."
+    },
+    {
+      "q": "Welches ist das schnellste Tier der Welt?",
+      "a": [
+        "Gepard",
+        "Schwertfisch",
+        "Mauersegler",
+        "Wanderfalke"
+      ],
+      "r": 3,
+      "type": "mc",
+      "hints": [
+        "Sein Höchsttempo hält es nur für kurze Zeit durch.",
+        "Es brütet nicht nur in der Natur, sondern auch an hohen Gebäuden.",
+        "Es stürzt sich von oben auf andere Vögel, um sie zu erbeuten."
+      ],
+      "fact": "Im Sturzflug erreicht der Wanderfalke (Peregrine Falcon) über 300 Kilometer pro Stunde, so viel wie ein schneller ICE. Der Gepard ist das schnellste Tier an Land und schafft rund 100 Kilometer pro Stunde."
+    },
+    {
+      "q": "Bei welchem Meerestier bringt das Männchen die Jungen zur Welt?",
+      "a": [
+        "Seepferdchen",
+        "Clownfisch",
+        "Kugelfisch",
+        "Seestern"
+      ],
+      "r": 0,
+      "type": "mc",
+      "hints": [
+        "Es lebt oft in flachem, warmem Wasser.",
+        "Es ist ein schlechter Schwimmer und hält sich gern an Seegras fest.",
+        "Es schwimmt aufrecht und hat einen Ringelschwanz."
+      ],
+      "fact": "Das Weibchen legt die Eier in eine Bruttasche am Bauch des Männchens. Nach einigen Wochen schlüpfen dort je nach Art bis zu 2.000 winzige Seepferdchen (Seahorses). Obwohl sie nicht so aussehen, sind Seepferdchen Fische."
+    }
+  ]
+}
