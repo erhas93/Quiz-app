@@ -68,7 +68,11 @@ export function checkPack(id, raw) {
       if (typeof q.answer !== "string" || !q.answer.trim()) errors.push(`${n}: Freitextfrage braucht "answer" als Text`);
       if (q.alt != null && (!Array.isArray(q.alt) || q.alt.some(x => typeof x !== "string" || !x.trim()))) errors.push(`${n}: "alt" (weitere richtige Antworten) muss eine Liste von Texten sein`);
     }
-    const key = norm(q.q + (Array.isArray(q.hints) ? " " + q.hints[0] : ""));   // Hinweis-Fragen: Frage + 1. Hinweis
+    if (q.img != null) {   // Bild zur Frage, z. B. "img/flags/jp.svg"
+      if (typeof q.img !== "string" || !/^img\/[a-z0-9/-]+\.(svg|png|webp)$/.test(q.img)) errors.push(`${n}: "img" muss ein Pfad wie img/flags/jp.svg sein`);
+      else if (!fs.existsSync(path.join(ROOT, q.img))) errors.push(`${n}: Bild ${q.img} gibt es nicht`);
+    }
+    const key = norm(q.q + (Array.isArray(q.hints) ? " " + q.hints[0] : "") + (q.img ? " " + q.img : ""));   // Hinweis-Fragen: Frage + 1. Hinweis
     if (key) { if (seen.has(key)) errors.push(`${n}: gleicher Fragetext wie Frage ${seen.get(key) + 1}`); else seen.set(key, i); }
   });
 
@@ -154,6 +158,7 @@ function similar(id) {
       const wo = words(text(o));
       const common = [...wq].filter(w => wo.has(w));
       const jac = common.length / (new Set([...wq, ...wo]).size || 1);
+      if (q.img && o.img && q.img !== o.img) continue;   // Bildfragen teilen sich den Text, das Bild unterscheidet sie
       const sameSol = solution(q) && solution(q) === solution(o);
       if (jac >= 0.45 || (sameSol && common.length)) hits.push({ jac, a: `${id} #${i + 1}: ${text(q).slice(0, 140)}`, b: `${r.id} #${j + 1}: ${text(o).slice(0, 140)}`, why: sameSol ? "gleiche Lösung" : `${Math.round(jac * 100)} % gleiche Wörter` });
     }

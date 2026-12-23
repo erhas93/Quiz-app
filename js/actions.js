@@ -4,7 +4,7 @@ import { db, ref, roomRef, roomPath, ROOM_ID, set, update, remove, runTransactio
 import { store, rerender } from "./store.js";
 import { DBG } from "./debug.js";
 import { loadPack } from "./packs.js";
-import { autoJudge, jokerOf, isHints, MAX_PLAYERS, activePlayers, computeResult, qCount, summary, moderatorOf, ranking, isDuel, duelOf, pickOf, isStartQ, opponentOf, nextPicker, DUEL_MAX, playOrder, freeCells, questionKey, statCorrect, isFavFor, answerOf, betsOn, betsLeft, isYearQ } from "./model.js";
+import { autoJudge, jokerOf, isHints, MAX_PLAYERS, activePlayers, computeResult, qCount, summary, moderatorOf, ranking, isDuel, duelOf, pickOf, isStartQ, opponentOf, nextPicker, DUEL_MAX, playOrder, freeCells, questionKey, statLabel, statCorrect, isFavFor, answerOf, betsOn, betsLeft, isYearQ } from "./model.js";
 
 // Alle Aktionen hängen an einem Kontext (Identität, Datenbank, Raum). Die App nutzt den Hauptkontext,
 // die Test-Bots je einen eigenen mit eigener Anmeldung – so laufen sie über exakt dieselben Wege.
@@ -324,7 +324,7 @@ export function createActions(ctx) {
     try {
       await runTransaction(r, cur => {
         const c = cur || {};
-        Object.assign(c, { q: String(q.q).slice(0, 90), type: q.type || "mc", cat: q.cat || null, diff: q.diff || null });
+        Object.assign(c, { q: statLabel(q), type: q.type || "mc", cat: q.cat || null, diff: q.diff || null });
         for (const x of rows) {
           inc(c, "n");
           if (x.ok) inc(c, "right");
@@ -367,7 +367,7 @@ export function createActions(ctx) {
     try {
       await set(ctx.roomRef(`players/${uid()}/unclear/q${qi}`), on ? null : true);
       const r = room?.meta?.test ? null : statRef(room, qi);
-      if (r) await runTransaction(r, cur => { const c = cur || { q: String(room.questions[qi]?.q || "").slice(0, 90) }; c.unclear = Math.max(0, (c.unclear || 0) + (on ? -1 : 1)); return c; });
+      if (r) await runTransaction(r, cur => { const c = cur || { q: statLabel(room.questions[qi]) }; c.unclear = Math.max(0, (c.unclear || 0) + (on ? -1 : 1)); return c; });
       DBG.log("Unverständlich", { qi, on: !on });
     } catch (e) { fail("Markierung nicht gespeichert", e); }
   }
@@ -385,7 +385,7 @@ export function createActions(ctx) {
     try {
       await set(ctx.roomRef(isMod ? `feedback/${qi}` : `players/${uid()}/fb/q${qi}`), next);
       if (r) await runTransaction(r, cur => {
-        const c = cur || { q: String(room.questions[qi]?.q || "").slice(0, 90) };
+        const c = cur || { q: statLabel(room.questions[qi]) };
         c[field] = c[field] || {};
         if (prev) c[field][prev] = Math.max(0, (c[field][prev] || 0) - 1);
         if (next) c[field][next] = (c[field][next] || 0) + 1;

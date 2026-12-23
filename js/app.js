@@ -6,7 +6,7 @@ import { syncPresence, watchVisibility } from "./presence.js";
 import { DBG } from "./debug.js";
 import * as A from "./actions.js";
 import { loadPackList } from "./packs.js";
-import { meIn, allAnswered, resultFor, esc, isStale, moderatorAway, timerLeft, isFree, hostUid, hostSuccessor, unjudgedCount, waitingForNext, nextOf, isOpenType, activePlayers, isSoloFree, autoJudge, answerOf, judgmentOf, isDuel, duelOf, freeCells, PICK_SEC, DRAW_MS, PICKED_MS, HOST_AWAY_MS, isYearQ, isHints, HINT_MAX, hintWaiting, hintReqOf } from "./model.js";
+import { questionImg, meIn, allAnswered, resultFor, esc, isStale, moderatorAway, timerLeft, isFree, hostUid, hostSuccessor, unjudgedCount, waitingForNext, nextOf, isOpenType, activePlayers, isSoloFree, autoJudge, answerOf, judgmentOf, isDuel, duelOf, freeCells, PICK_SEC, DRAW_MS, PICKED_MS, HOST_AWAY_MS, isYearQ, isHints, HINT_MAX, hintWaiting, hintReqOf } from "./model.js";
 import { duelBoardView, drawFrame } from "./views/duel.js";
 import { introView, howtoSheet, markCombo } from "./views/howto.js";
 import { testSetupView } from "./views/overview.js";
@@ -66,6 +66,16 @@ function hideSplash() {
 }
 setTimeout(hideSplash, 6000);
 
+// Alle Bilder der Runde schon zu Spielbeginn laden
+const picCache = new Map();
+function preloadPics(room) {
+  if (room?.meta?.status !== "running") return;
+  for (const q of Object.values(room.questions || {})) {
+    const src = questionImg(q);
+    if (src && !picCache.has(src)) { const im = new Image(); im.src = src; picCache.set(src, im); }
+  }
+}
+
 function render(s) {
   // Fokus und Cursor eines Eingabefelds über das Neuzeichnen retten
   const ae = document.activeElement;
@@ -78,7 +88,14 @@ function render(s) {
   // Unverändertes HTML nicht neu setzen: sonst gehen Taps verloren, die genau während eines Updates passieren
   if (html === lastHtml) { afterRender(s, v.key); return; }
   lastHtml = html;
+  // Fragebild über das Neuzeichnen behalten, sonst flackert es bei jeder Aktualisierung
+  const pics = [...document.querySelectorAll("#app .q-pic img")];
   $("app").innerHTML = html;
+  for (const im of document.querySelectorAll("#app .q-pic img")) {
+    const i = pics.findIndex(p => p.getAttribute("src") === im.getAttribute("src"));
+    if (i >= 0) im.replaceWith(pics.splice(i, 1)[0]);
+  }
+  preloadPics(s.room);
   if (s.local.factAnim) { s.local.factAnim = false; lastHtml = ""; }
 
   if (v.key === lastView) { const sc = document.querySelector("#app .body"); if (sc) sc.scrollTop = scrollTop; }

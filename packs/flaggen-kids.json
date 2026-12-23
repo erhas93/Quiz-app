@@ -1,0 +1,194 @@
+{
+  "name": "Flaggen erkennen (Kids)",
+  "emoji": "🚩",
+  "questions": [
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/se.svg",
+      "a": [
+        "Finnland",
+        "Schweden",
+        "Dänemark",
+        "Norwegen"
+      ],
+      "r": 1,
+      "fact": "Das liegende Kreuz heißt Skandinavisches Kreuz (Nordic Cross). Alle vier Länder haben es auf ihrer Flagge, nur in anderen Farben. Blau und Gelb findest du auch im Logo eines schwedischen Möbelhauses."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/jp.svg",
+      "type": "open",
+      "answer": "Japan",
+      "alt": [
+        "Nippon",
+        "Nihon"
+      ],
+      "fact": "Der rote Kreis ist die Sonne. Japan nennt sich selbst Nippon oder Nihon, das bedeutet etwa „Ursprung der Sonne“. Deshalb heißt es auch „Land der aufgehenden Sonne“ (Land of the Rising Sun)."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/kr.svg",
+      "a": [
+        "China",
+        "Vietnam",
+        "Thailand",
+        "Südkorea"
+      ],
+      "r": 3,
+      "fact": "Der Kreis in der Mitte zeigt zwei Gegensätze, die zusammengehören: Yin und Yang. Die schwarzen Striche in den Ecken stehen für Himmel, Erde, Wasser und Feuer. Die Flagge von Südkorea (South Korea) heißt Taegukgi."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Wie viele Sterne sind auf der Flagge von Brasilien?",
+      "img": "img/flags/br.svg",
+      "type": "estimate",
+      "answer": 27,
+      "tol": 4,
+      "fact": "Es sind 27: einer für jeden der 26 Bundesstaaten und einer für den Hauptstadtbezirk. Sie zeigen den Himmel über Rio de Janeiro am 15. November 1889, als Brasilien (Brazil) eine Republik wurde."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/tr.svg",
+      "a": [
+        "Türkei",
+        "Marokko",
+        "Pakistan",
+        "Ägypten"
+      ],
+      "r": 0,
+      "fact": "Halbmond und Stern stehen auf mehreren Flaggen. Die von Tunesien ist fast gleich, dort liegen beide aber in einem weißen Kreis. Marokko hat einen grünen Stern auf Rot, Pakistan Mond und Stern auf Grün."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/za.svg",
+      "a": [
+        "Kenia",
+        "Ghana",
+        "Südafrika",
+        "Nigeria"
+      ],
+      "r": 2,
+      "fact": "Die Flagge von Südafrika (South Africa) gibt es seit 1994. Damals endete die Apartheid, also die Zeit, in der schwarze Menschen dort viel weniger Rechte hatten. Das liegende Y wird oft als Zusammenkommen verschiedener Wege gedeutet."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/be.svg",
+      "a": [
+        "Deutschland",
+        "Belgien",
+        "Rumänien",
+        "Frankreich"
+      ],
+      "r": 1,
+      "fact": "Belgien (Belgium) hat dieselben Farben wie Deutschland, aber mit senkrechten Streifen und in anderer Reihenfolge. Rumänien sieht ähnlich aus, dort ist der erste Streifen blau statt schwarz."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Das ist der Union Jack. Welcher Landesteil kommt darauf nicht vor?",
+      "img": "img/flags/gb.svg",
+      "a": [
+        "England",
+        "Schottland",
+        "Nordirland",
+        "Wales"
+      ],
+      "r": 3,
+      "fact": "Der Union Jack besteht aus drei übereinandergelegten Kreuzen: für England, Schottland und Irland. Wales gehörte bei der ersten Fassung von 1606 schon zu England und bekam deshalb kein eigenes Zeichen. Dabei hat Wales eine der auffälligsten Flaggen überhaupt: mit einem roten Drachen."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/np.svg",
+      "a": [
+        "Nepal",
+        "Bhutan",
+        "Indien",
+        "Sri Lanka"
+      ],
+      "r": 0,
+      "fact": "Nepal hat als einziges Land der Welt eine Flagge, die kein Viereck ist. Die zwei Spitzen erinnern an die Berge des Himalaya, dort steht auch der Mount Everest. Mond und Sonne sollen zeigen, dass das Land so lange bestehen möge wie sie."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/ca.svg",
+      "type": "open",
+      "answer": "Kanada",
+      "alt": [
+        "Canada"
+      ],
+      "fact": "Das Blatt stammt vom Ahorn (Maple), aus dessen Saft Ahornsirup gemacht wird. Die Flagge ist jünger, als viele denken: Kanada (Canada) hat sie erst seit 1965."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/au.svg",
+      "a": [
+        "Neuseeland",
+        "Großbritannien",
+        "Australien",
+        "Fidschi"
+      ],
+      "r": 2,
+      "fact": "Australien (Australia) und Neuseeland (New Zealand) werden ständig verwechselt. Der Trick: Neuseeland hat nur vier Sterne, und die sind rot. Beide zeigen das Kreuz des Südens (Southern Cross), ein Sternbild am Südhimmel."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/jm.svg",
+      "a": [
+        "Kuba",
+        "Bahamas",
+        "Haiti",
+        "Jamaika"
+      ],
+      "r": 3,
+      "fact": "Jamaika (Jamaica) hat als einziges Land eine Flagge ganz ohne Rot, Weiß und Blau. Aus Jamaika kommt Usain Bolt, der schnellste Mann der Welt über 100 Meter."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/ke.svg",
+      "a": [
+        "Kenia",
+        "Äthiopien",
+        "Tansania",
+        "Uganda"
+      ],
+      "r": 0,
+      "fact": "In der Mitte siehst du einen Schild und zwei Speere der Massai. Sie stehen dafür, dass das Land seine Freiheit verteidigt. In Kenia (Kenya) kannst du auf Safari Löwen, Elefanten und Giraffen sehen."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/cy.svg",
+      "a": [
+        "Malta",
+        "Zypern",
+        "Griechenland",
+        "Kroatien"
+      ],
+      "r": 1,
+      "fact": "Der orange Umriss ist die Insel selbst. Nur Zypern (Cyprus) und der Kosovo zeigen ihre eigene Landkarte auf der Flagge. Die Farbe erinnert an Kupfer, das dort schon vor Tausenden Jahren abgebaut wurde. Die Olivenzweige stehen für Frieden."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/al.svg",
+      "a": [
+        "Montenegro",
+        "Serbien",
+        "Albanien",
+        "Österreich"
+      ],
+      "r": 2,
+      "fact": "Der schwarze Adler hat zwei Köpfe. Viele Albaner nennen ihr Land Shqipëria, was gern als „Land der Adler“ übersetzt wird. Manche Fußballer formen beim Torjubel den Doppeladler mit ihren Händen. Auch Montenegro und Serbien haben einen Doppeladler auf der Flagge."
+    }
+  ]
+}

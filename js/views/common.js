@@ -1,7 +1,7 @@
 // Gemeinsame Bausteine der Ansichten (Design A · Kompakt)
 import { serverNow } from "../firebase.js";
 import { an, animKey } from "./anim.js";
-import { isHints, hintLevel, hintPoints, HINT_MAX, esc, activePlayers, spectatorsOf, scoreOf, answersFor, qCount, isOpenType, timerLeft, speedLead, fmtMs, jokerOf, resultFor, ranking, isDuel, playOrder, isStartQ, pickOf, DUEL_TURNS, DIFF_LABEL, pointsOf, fmtNum, isYearQ } from "../model.js";
+import { questionImg, isHints, hintLevel, hintPoints, HINT_MAX, esc, activePlayers, spectatorsOf, scoreOf, answersFor, qCount, isOpenType, timerLeft, speedLead, fmtMs, jokerOf, resultFor, ranking, isDuel, playOrder, isStartQ, pickOf, DUEL_TURNS, DIFF_LABEL, pointsOf, fmtNum, isYearQ } from "../model.js";
 
 export const L = i => String.fromCharCode(65 + i);
 
@@ -183,16 +183,20 @@ function ptsHtml(room, uid) {
 }
 
 // ── Frage, Hintergrund, Ergebnis ──
+// Bild zur Frage in einem Kasten mit fester Höhe, damit beim Laden nichts verrutscht. Der Alternativtext verrät nichts.
+// row: Bild links neben dem Text (platzsparend; auf niedrigen Bildschirmen immer, siehe app.css)
+export const withPic = (q, text, row = false) => questionImg(q)
+  ? `<div class="q-withpic${row ? " row" : ""}"><div class="q-pic"><img src="${esc(q.img)}" alt="Bild zur Frage" decoding="sync" draggable="false"></div>${text}</div>` : text;
 // Die Karte hat oben rechts von Anfang an den Fakten-Knopf (blass, solange es noch nichts zu lesen gibt),
 // damit beim Auflösen nichts verrutscht. factState: "off" | "on" | null (kein Fakt vorhanden)
-export function questionCard(q, { room = null, factOn = false } = {}) {
+export function questionCard(q, { room = null, factOn = false, picRow = false } = {}) {
   let type = q.type === "estimate" ? `<span class="q-type">Schätzfrage</span>` : q.type === "open" ? `<span class="q-type">Freitext</span>` : "";
   if (q.diff) type += `<span class="q-type diff d${q.diff}">${DIFF_LABEL[q.diff] || ""} · ${pointsOf(q)} P</span>`;
   const hasFact = !!(q.fact || q.erklaerung);
   const K = room ? animKey(room) : "x";
   const fb = hasFact ? `<button class="q-fact${factOn ? " on an-bulb" : ""}"${factOn ? an(K + ":bulb", 500) + ` data-act="toggleFact" aria-label="Fakten zur Frage anzeigen"` : ` disabled aria-label="Fakten erst nach dem Auflösen"`}>${ICON.bulb(16)}<span>Fakten</span></button>` : "";
   const cat = q.cat || type || fb ? `<div class="q-cat"><span class="q-cat-l">${q.cat ? esc(q.cat) : ""}${type}</span>${fb}</div>` : "";
-  return `<div class="q-card an-qin"${an(K + ":q")}>${cat}<div class="q-text">${esc(q.q)}</div></div>`;
+  return `<div class="q-card an-qin"${an(K + ":q")}>${cat}${withPic(q, `<div class="q-text">${esc(q.q)}</div>`, picRow)}</div>`;
 }
 
 // „Unverständlich“-Knopf unter der Frage (Spieler und Moderator), zeigt auch, wie viele markiert haben
@@ -249,7 +253,7 @@ export function factPanel(q, open, { title = "Hintergrund", animate = false } = 
       <div class="sheet-grip"></div>
       <div class="fact-head"><div class="fact-h">${ICON.bulb(16)} ${esc(title)}</div><button class="btn btn-ghost btn-sm" data-act="toggleFact">Schließen</button></div>
       <div class="fact-scroll">
-        <div class="fact-q">${esc(q.q)}</div>
+        ${withPic(q, `<div class="fact-q">${esc(q.q)}</div>`, true)}
         ${sol ? `<div class="fact-sol"><b>Richtig:</b> ${sol}</div>` : ""}
         <div class="fact-text">${esc(fact)}</div>
       </div>

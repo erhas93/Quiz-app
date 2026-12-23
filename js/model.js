@@ -411,11 +411,15 @@ export function isFavFor(room, qi, uid) {
 
 // ── Statistik ──────────────────────────────────────────────────────────────
 // Feste Kennung je Frage aus dem Fragetext (FNV-1a), damit Werte auch bei geänderter Reihenfolge passen
+// Bild zur Frage (z. B. eine Flagge): nur Dateien aus dem eigenen img-Ordner
+export const questionImg = q => typeof q?.img === "string" && /^img\/[a-z0-9/-]+\.(svg|png|webp)$/.test(q.img) ? q.img : null;
+// Kurzer Fragetext für die Statistik; bei Bildfragen steht der Bildname dabei, weil der Text oft gleich ist
+export const statLabel = q => (String(q?.q || "").slice(0, 90 - (questionImg(q) ? 12 : 0)) + (questionImg(q) ? ` [${q.img.split("/").pop().replace(/\.\w+$/, "").slice(0, 8)}]` : ""));
 export function questionKey(q, hintPack = false) {
   let h = 0x811c9dc5;
   // Hinweis-Fragen teilen sich oft den Fragetext („Gesucht ist eine Jahreszahl.“) → 1. Hinweis gehört dazu
   // (nur in reinen Hinweis-Packs – bei klassischen Packs mit Hinweisen bleibt die Kennung wie bisher)
-  const s = String((q?.q || "") + (hintPack && Array.isArray(q?.hints) ? " " + q.hints[0] : "")).toLowerCase().replace(/\s+/g, " ").trim();
+  const s = String((q?.q || "") + (hintPack && Array.isArray(q?.hints) ? " " + q.hints[0] : "") + (questionImg(q) ? " " + q.img : "")).toLowerCase().replace(/\s+/g, " ").trim();
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
   return "q" + h.toString(36);
 }

@@ -91,6 +91,12 @@ button{cursor:pointer}
 .q-card{padding:14px 16px;border-radius:var(--r-lg);background:var(--bg2);border:1px solid var(--line);flex-shrink:0}
 .q-cat{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c3);margin-bottom:6px;display:flex;gap:8px;align-items:center}
 .q-type{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--text2)}
+.q-pic{height:clamp(84px,17vh,150px);margin:2px 0 10px;display:flex;justify-content:center;pointer-events:none;-webkit-touch-callout:none;user-select:none}
+.q-pic img{height:100%;width:auto;border-radius:6px;filter:drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.q-withpic.row{display:flex;align-items:center;gap:14px}
+.q-withpic.row .q-pic{height:78px;min-width:60px;margin:2px 0;flex:none}
+.q-withpic.row .fact-q{margin:0}
+@media(max-height:700px){.q-withpic{display:flex;align-items:center;gap:14px}.q-withpic .q-pic{height:78px;min-width:60px;margin:2px 0;flex:none}}
 .q-text{font-size:var(--q-fs);font-weight:700;line-height:1.35}
 .q-card.compact .q-text{font-size:calc(var(--q-fs) - 3px);font-weight:600;color:var(--text2)}
 .answers{display:flex;flex-direction:column;gap:calc(var(--gap) - 2px);flex-shrink:0}
