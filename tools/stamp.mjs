@@ -37,7 +37,9 @@ const block = `<!-- stamp:start -->
 <!-- stamp:end -->`;
 if (html.includes("<!-- stamp:start -->")) html = html.replace(/<!-- stamp:start -->[\s\S]*?<!-- stamp:end -->/, block);
 else html = html.replace(/<link rel="stylesheet" href="css\/app\.css[^"]*">/, block);
-html = html.replace(/<script type="module" src="js\/app\.js[^"]*"><\/script>/, `<script type="module" src="${map["./js/app.js"]}"></script>`);
+html = html.replace(/<script type="module" src="(?:\.\/)?js\/app\.js[^"]*"><\/script>/, `<script type="module" src="${map["./js/app.js"]}"></script>`);
+// Sicherung: ohne passende Kennung am Startskript bekäme ein Gerät ein altes app.js aus dem Zwischenspeicher
+if (!html.includes(`<script type="module" src="${map["./js/app.js"]}"></script>`)) { console.error("FEHLER: app.js in index.html nicht gestempelt"); process.exit(1); }
 writeFileSync(join(root, "index.html"), html);
 writeFileSync(join(root, "version.json"), JSON.stringify({ version, build }) + "\n");
 console.log("stamp", version, build, files.length, "Module");

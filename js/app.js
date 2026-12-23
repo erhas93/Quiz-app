@@ -87,6 +87,7 @@ document.addEventListener("click", e => {
   el.className = "pic-full"; im.src = src; im.alt = "Bild zur Frage"; el.append(im);
   document.body.append(el);
   zoomed = { el, src };
+  DBG.log("Bild groß", src);
 }, true);
 
 function render(s) {
@@ -626,6 +627,7 @@ document.addEventListener("keydown", e => {
       if (store.local.picker) { setLocal({ picker: null }); return true; }
       if (store.local.stats) { setLocal({ stats: null }); return true; }
       if (!ROOM_ID && store.local.testSetup) { setLocal({ testSetup: null }); return true; }
+      if (zoomed) { closeZoom(); return true; }
       if (store.local.factOpen != null && store.local.factOpen === store.room?.game?.qIndex) { toggleFact(); return true; }
       const dbg = $("dbg-panel"); if (dbg && dbg.style.display !== "none") { DBG.toggle(); return true; }
       if (store.local.error) { setLocal({ error: null }); return true; }
