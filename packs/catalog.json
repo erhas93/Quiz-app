@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T19:37:59.667Z",
+  "generated": "2026-12-23T19:50:25.519Z",
   "packs": [
     {
       "id": "allgemeinwissen-vi",
@@ -124,6 +124,48 @@
       },
       "hash": "bee7fa615a",
       "updated": "2026-12-23T20:37:29+01:00",
+      "warnings": 0
+    },
+    {
+      "id": "flaggen-europa-kids",
+      "name": "Flaggen: Europa (Kids)",
+      "emoji": "🏰",
+      "count": 15,
+      "types": {
+        "mc": 12,
+        "estimate": 1,
+        "open": 2
+      },
+      "hash": "d781712a30",
+      "updated": null,
+      "warnings": 0
+    },
+    {
+      "id": "flaggen-symbole-kids",
+      "name": "Flaggen: Tiere und Symbole (Kids)",
+      "emoji": "🦁",
+      "count": 15,
+      "types": {
+        "mc": 12,
+        "estimate": 1,
+        "open": 2
+      },
+      "hash": "25fcf5e57f",
+      "updated": null,
+      "warnings": 0
+    },
+    {
+      "id": "flaggen-weltreise-kids",
+      "name": "Flaggen: Weltreise (Kids)",
+      "emoji": "🌍",
+      "count": 15,
+      "types": {
+        "mc": 12,
+        "estimate": 1,
+        "open": 2
+      },
+      "hash": "20d43be4e7",
+      "updated": null,
       "warnings": 0
     },
     {
@@ -276,7 +318,7 @@
         "open": 1
       },
       "hash": "126b72a394",
-      "updated": "2026-07-14T13:03:08+02:00",
+      "updated": "2026-11-14T11:55:12+01:00",
       "warnings": 0
     },
     {

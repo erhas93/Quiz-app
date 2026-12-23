@@ -1,0 +1,194 @@
+{
+  "name": "Flaggen: Europa (Kids)",
+  "emoji": "🏰",
+  "questions": [
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/es.svg",
+      "a": [
+        "Portugal",
+        "Nordmazedonien",
+        "Spanien",
+        "Andorra"
+      ],
+      "r": 2,
+      "fact": "Neben dem Wappen von Spanien (Spain) stehen zwei Säulen. Sie erinnern an die Meerenge von Gibraltar. In der Antike glaubten viele, dass dort die bekannte Welt aufhört."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/it.svg",
+      "type": "open",
+      "answer": "Italien",
+      "alt": [
+        "Italy",
+        "Italia"
+      ],
+      "fact": "Dieselben Farben hat auch die Pizza Margherita: grünes Basilikum, weißer Mozzarella, rote Tomaten. Eine beliebte Geschichte sagt, sie sei 1889 für die italienische Königin Margherita gebacken worden. Ob das genau so stimmt, ist umstritten."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "So heißen die Farben dieser Flagge offiziell: Schwarz, Rot und …?",
+      "img": "img/flags/de.svg",
+      "a": [
+        "Gold",
+        "Gelb",
+        "Orange",
+        "Ocker"
+      ],
+      "r": 0,
+      "fact": "Im Grundgesetz steht: Die Bundesflagge ist schwarz-rot-gold. Aus Stoff oder auf dem Bildschirm sieht das Gold gelb aus. Die Farben wurden im 19. Jahrhundert zum Zeichen für ein vereintes Deutschland."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/dk.svg",
+      "a": [
+        "Norwegen",
+        "Island",
+        "Lettland",
+        "Dänemark"
+      ],
+      "r": 3,
+      "fact": "Die Flagge von Dänemark (Denmark) heißt Dannebrog und gehört zu den ältesten der Welt, die noch benutzt werden. Einer Sage nach fiel sie 1219 mitten in einer Schlacht vom Himmel."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Welche Organisation nutzt diese Flagge mit vertauschten Farben als Zeichen?",
+      "img": "img/flags/ch.svg",
+      "a": [
+        "Die Feuerwehr",
+        "Das Rote Kreuz",
+        "Greenpeace",
+        "Unicef"
+      ],
+      "r": 1,
+      "fact": "Der Gründer des Roten Kreuzes (Red Cross), Henry Dunant, kam aus der Schweiz (Switzerland). Fällt dir die Form auf? Nur die Schweiz und der Vatikan haben eine quadratische Flagge."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Wie viele Felder hat das rot-weiße Schachbrett auf der Flagge von Kroatien?",
+      "img": "img/flags/hr.svg",
+      "type": "estimate",
+      "answer": 25,
+      "tol": 2,
+      "fact": "Es sind 5 mal 5, also 25 Felder: 13 rote und 12 weiße. Auch die Trikots der Fußballer von Kroatien (Croatia) haben dieses Muster. Deshalb erkennt man sie sofort."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/nl.svg",
+      "a": [
+        "Niederlande",
+        "Frankreich",
+        "Slowenien",
+        "Russland"
+      ],
+      "r": 0,
+      "fact": "Früher war der obere Streifen orange. Die Königsfamilie der Niederlande (Netherlands) heißt nämlich Oranien. Darum spielen die Sportler dort noch heute in Orange."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/fr.svg",
+      "type": "open",
+      "answer": "Frankreich",
+      "alt": [
+        "France"
+      ],
+      "fact": "Die Flagge heißt Trikolore, also „die Dreifarbige“. Blau und Rot sind die Farben der Stadt Paris, Weiß stand für den König. Zusammengefügt wurden sie in der Französischen Revolution."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/pl.svg",
+      "a": [
+        "Österreich",
+        "Tschechien",
+        "Polen",
+        "Litauen"
+      ],
+      "r": 2,
+      "fact": "Weiß und Rot kommen vom alten Wappen: ein weißer Adler auf rotem Grund. Tschechien hatte früher ganz ähnliche Farben. Damit man die Flagge nicht mit der von Polen (Poland) verwechselt, kam dort ein blaues Dreieck dazu."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Was sollen die zwei Farben auf der Flagge der Ukraine zeigen?",
+      "img": "img/flags/ua.svg",
+      "a": [
+        "Meer über Strand",
+        "Himmel über Weizen",
+        "Berge über Wüste",
+        "Nacht über Tag"
+      ],
+      "r": 1,
+      "fact": "So wird die Flagge der Ukraine meistens erklärt. Auf den riesigen Feldern dort wächst so viel Getreide, dass das Land auch „Kornkammer Europas“ heißt."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/pt.svg",
+      "a": [
+        "Bulgarien",
+        "Italien",
+        "Ungarn",
+        "Portugal"
+      ],
+      "r": 3,
+      "fact": "Hinter dem Wappen siehst du eine goldene Himmelskugel. Mit solchen Geräten bestimmten Seefahrer den Stand der Sterne. Sie erinnert an die Entdecker aus Portugal, zum Beispiel Vasco da Gama."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/ie.svg",
+      "a": [
+        "Elfenbeinküste",
+        "Irland",
+        "Italien",
+        "Bulgarien"
+      ],
+      "r": 1,
+      "fact": "Achtung, Verwechslungsgefahr: Die Elfenbeinküste in Afrika hat dieselben Farben, nur beginnt sie mit Orange. In Irland (Ireland) stehen Grün und Orange für zwei Gruppen im Land und das Weiß für den Frieden zwischen ihnen."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/fi.svg",
+      "a": [
+        "Finnland",
+        "Griechenland",
+        "Estland",
+        "Island"
+      ],
+      "r": 0,
+      "fact": "Das Blau steht für die vielen Seen, das Weiß für den Schnee. Finnland (Finland) hat mehr als 180.000 Seen. Dort soll auch der Weihnachtsmann wohnen: in der Stadt Rovaniemi."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/at.svg",
+      "a": [
+        "Lettland",
+        "Polen",
+        "Schweiz",
+        "Österreich"
+      ],
+      "r": 3,
+      "fact": "Einer Sage nach war das weiße Gewand von Herzog Leopold nach einer Schlacht ganz rot. Nur unter dem Gürtel blieb ein weißer Streifen. Das ist wohl erfunden, aber die Farben von Österreich (Austria) sind wirklich sehr alt."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/gr.svg",
+      "a": [
+        "Uruguay",
+        "Zypern",
+        "Griechenland",
+        "Estland"
+      ],
+      "r": 2,
+      "fact": "Die Flagge hat neun Streifen. Oft heißt es, sie stehen für die neun Silben des Mottos „Freiheit oder Tod“ auf Griechisch. Das Kreuz steht für den christlichen Glauben, der in Griechenland (Greece) sehr verbreitet ist."
+    }
+  ]
+}

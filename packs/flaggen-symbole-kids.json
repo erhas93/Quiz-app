@@ -1,0 +1,201 @@
+{
+  "name": "Flaggen: Tiere und Symbole (Kids)",
+  "emoji": "🦁",
+  "questions": [
+    {
+      "cat": "Flaggen",
+      "q": "Welcher Baum ist auf der Flagge des Libanon zu sehen?",
+      "img": "img/flags/lb.svg",
+      "a": [
+        "Eine Tanne",
+        "Eine Zeder",
+        "Eine Eiche",
+        "Eine Palme"
+      ],
+      "r": 1,
+      "fact": "Zedern können über 1.000 Jahre alt werden. Schon vor Tausenden Jahren bauten die Phönizier aus ihrem Holz Schiffe. Heute gibt es im Libanon (Lebanon) nur noch wenige alte Zedernwälder, sie sind geschützt."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Welches Tier hält auf der Flagge von Sri Lanka ein Schwert?",
+      "img": "img/flags/lk.svg",
+      "type": "open",
+      "answer": "Löwe",
+      "alt": [
+        "Loewe",
+        "Ein Löwe",
+        "Der Löwe",
+        "Löwen",
+        "Lion"
+      ],
+      "fact": "Der Löwe war das Zeichen alter Könige auf der Insel. Wilde Löwen leben in Sri Lanka allerdings gar nicht, dafür Leoparden und Elefanten."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Was hat der Adler auf der Flagge von Mexiko im Schnabel?",
+      "img": "img/flags/mx.svg",
+      "a": [
+        "Einen Fisch",
+        "Einen Zweig",
+        "Eine Maus",
+        "Eine Schlange"
+      ],
+      "r": 3,
+      "fact": "Nach einer Legende sollten die Azteken ihre Stadt dort bauen, wo ein Adler auf einem Kaktus sitzt und eine Schlange frisst. So entstand Tenochtitlan. Heute steht dort Mexiko-Stadt (Mexico City)."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Welcher Vogel steht in der Mitte der Flagge von Uganda?",
+      "img": "img/flags/ug.svg",
+      "a": [
+        "Ein Kronenkranich",
+        "Ein Flamingo",
+        "Ein Strauß",
+        "Ein Pfau"
+      ],
+      "r": 0,
+      "fact": "Der Kronenkranich (Crowned Crane) trägt eine goldene Federkrone auf dem Kopf. Er steht auf einem Bein, das andere ist angehoben: Das soll zeigen, dass das Land vorwärtsgeht."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Wie viele Speichen hat das blaue Rad auf der Flagge von Indien?",
+      "img": "img/flags/in.svg",
+      "type": "estimate",
+      "answer": 24,
+      "tol": 3,
+      "fact": "Es sind 24 Speichen. Man kann sie sich wie die 24 Stunden eines Tages merken. Das Rad heißt Ashoka-Chakra und steht für Bewegung und Fortschritt. Ashoka war ein mächtiger Kaiser im alten Indien (India)."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/pg.svg",
+      "a": [
+        "Fidschi",
+        "Samoa",
+        "Papua-Neuguinea",
+        "Osttimor"
+      ],
+      "r": 2,
+      "fact": "Der gelbe Vogel ist ein Paradiesvogel. Entworfen hat die Flagge von Papua-Neuguinea (Papua New Guinea) eine 15-jährige Schülerin: Susan Karike. Vielleicht wird ja auch eine Zeichnung von dir mal berühmt."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Welches berühmte Bauwerk ist auf der Flagge von Kambodscha?",
+      "img": "img/flags/kh.svg",
+      "a": [
+        "Das Taj Mahal",
+        "Die Cheopspyramide",
+        "Die Verbotene Stadt",
+        "Angkor Wat"
+      ],
+      "r": 3,
+      "fact": "Angkor Wat ist eine riesige Tempelanlage und rund 900 Jahre alt. In manchen Tempeln der Umgebung wachsen Bäume mitten durch die Mauern. Nur sehr wenige Länder zeigen ein Gebäude auf ihrer Flagge."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/il.svg",
+      "a": [
+        "Finnland",
+        "Israel",
+        "Griechenland",
+        "Argentinien"
+      ],
+      "r": 1,
+      "fact": "In der Mitte ist der Davidstern, ein bekanntes Zeichen des Judentums. Die blauen Streifen erinnern an einen jüdischen Gebetsschal. Der Stern besteht aus zwei Dreiecken, die ineinanderliegen."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Welches Fabelwesen ist auf der Flagge von Bhutan?",
+      "img": "img/flags/bt.svg",
+      "type": "open",
+      "answer": "Drache",
+      "alt": [
+        "Ein Drache",
+        "Der Drache",
+        "Drachen",
+        "Donnerdrache",
+        "Dragon"
+      ],
+      "fact": "Die Menschen in Bhutan nennen ihr Land Druk Yul, das „Land des Donnerdrachens“. In seinen Krallen hält der Drache Juwelen. Bhutan liegt im Himalaya zwischen Indien und China."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Gott gehört die Waffe auf der Flagge von Barbados?",
+      "img": "img/flags/bb.svg",
+      "a": [
+        "Thor",
+        "Amor",
+        "Neptun",
+        "Anubis"
+      ],
+      "r": 2,
+      "fact": "Der Dreizack gehört dem Meeresgott Neptun, bei den Griechen heißt er Poseidon. Auf der Flagge fehlt der Stiel: Das zeigt, dass Barbados nicht mehr zu Großbritannien gehört. Die blauen Streifen sind Meer und Himmel, der gelbe ist der Sand."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/eg.svg",
+      "a": [
+        "Ägypten",
+        "Syrien",
+        "Jemen",
+        "Irak"
+      ],
+      "r": 0,
+      "fact": "Rot, Weiß und Schwarz haben alle vier Länder. Den goldenen Adler in der Mitte hat aber nur Ägypten (Egypt). Er wird nach Sultan Saladin benannt, der dort vor über 800 Jahren herrschte."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Auf der Flagge von Guatemala sitzt der Vogel Quetzal. Was heißt dort noch so?",
+      "img": "img/flags/gt.svg",
+      "a": [
+        "Die Hauptstadt",
+        "Der höchste Berg",
+        "Der Präsident",
+        "Das Geld"
+      ],
+      "r": 3,
+      "fact": "In Guatemala bezahlst du mit Quetzal. Der Vogel leuchtet grün und rot, und das Männchen hat Schwanzfedern, die länger sind als sein ganzer Körper. Bei den Maya waren sie sehr wertvoll."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/zw.svg",
+      "a": [
+        "Sambia",
+        "Simbabwe",
+        "Mosambik",
+        "Angola"
+      ],
+      "r": 1,
+      "fact": "Der Vogel sieht aus wie eine Statue, und das ist er auch: Solche Figuren aus Stein fand man in der alten Ruinenstadt Groß-Simbabwe (Great Zimbabwe). Nach dieser Stadt ist auch das Land benannt."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/kz.svg",
+      "a": [
+        "Usbekistan",
+        "Turkmenistan",
+        "Kasachstan",
+        "Mongolei"
+      ],
+      "r": 2,
+      "fact": "Unter der Sonne fliegt ein Steppenadler. In Kasachstan (Kazakhstan) jagen manche Menschen bis heute mit gezähmten Adlern. Das Land ist das größte der Welt ohne Zugang zu einem Ozean."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/ki.svg",
+      "a": [
+        "Kiribati",
+        "Malediven",
+        "Mauritius",
+        "Bahamas"
+      ],
+      "r": 0,
+      "fact": "Über Sonne und Meer fliegt ein Fregattvogel. Kiribati besteht aus vielen kleinen Inseln im Pazifik. Sie sind so weit verteilt, dass das Land auf der Nord-, Süd-, Ost- und Westhalbkugel der Erde liegt."
+    }
+  ]
+}

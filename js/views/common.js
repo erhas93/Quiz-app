@@ -186,7 +186,7 @@ function ptsHtml(room, uid) {
 // Bild zur Frage in einem Kasten mit fester Höhe, damit beim Laden nichts verrutscht. Der Alternativtext verrät nichts.
 // row: Bild links neben dem Text (platzsparend; auf niedrigen Bildschirmen immer, siehe app.css)
 export const withPic = (q, text, row = false) => questionImg(q)
-  ? `<div class="q-withpic${row ? " row" : ""}"><div class="q-pic"><img src="${esc(q.img)}" alt="Bild zur Frage" decoding="sync" draggable="false"></div>${text}</div>` : text;
+  ? `<div class="q-withpic${row ? " row" : ""}"><div class="q-pic" role="button" aria-label="Bild vergrößern"><img src="${esc(q.img)}" alt="Bild zur Frage" decoding="sync" draggable="false"><span class="pic-zoom" aria-hidden="true">🔍</span></div>${text}</div>` : text;
 // Die Karte hat oben rechts von Anfang an den Fakten-Knopf (blass, solange es noch nichts zu lesen gibt),
 // damit beim Auflösen nichts verrutscht. factState: "off" | "on" | null (kein Fakt vorhanden)
 export function questionCard(q, { room = null, factOn = false, picRow = false } = {}) {

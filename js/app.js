@@ -76,6 +76,19 @@ function preloadPics(room) {
   }
 }
 
+// Bild antippen: groß über allem zeigen, ein weiterer Tipp schließt es. Liegt außerhalb von #app und übersteht Aktualisierungen.
+let zoomed = null;
+function closeZoom() { zoomed?.el.remove(); zoomed = null; }
+document.addEventListener("click", e => {
+  if (zoomed) { e.preventDefault(); e.stopPropagation(); closeZoom(); return; }
+  const src = e.target.closest?.(".q-pic")?.querySelector("img")?.getAttribute("src");
+  if (!src) return;
+  const el = document.createElement("div"), im = new Image();
+  el.className = "pic-full"; im.src = src; im.alt = "Bild zur Frage"; el.append(im);
+  document.body.append(el);
+  zoomed = { el, src };
+}, true);
+
 function render(s) {
   // Fokus und Cursor eines Eingabefelds über das Neuzeichnen retten
   const ae = document.activeElement;
@@ -95,6 +108,7 @@ function render(s) {
     const i = pics.findIndex(p => p.getAttribute("src") === im.getAttribute("src"));
     if (i >= 0) im.replaceWith(pics.splice(i, 1)[0]);
   }
+  if (zoomed && ![...document.querySelectorAll("#app .q-pic img")].some(im => im.getAttribute("src") === zoomed.src)) closeZoom();   // neue Frage
   preloadPics(s.room);
   if (s.local.factAnim) { s.local.factAnim = false; lastHtml = ""; }
 

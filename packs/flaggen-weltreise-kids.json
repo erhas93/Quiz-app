@@ -1,0 +1,194 @@
+{
+  "name": "Flaggen: Weltreise (Kids)",
+  "emoji": "🌍",
+  "questions": [
+    {
+      "cat": "Flaggen",
+      "q": "Wofür stehen die 13 Streifen auf der Flagge der USA?",
+      "img": "img/flags/us.svg",
+      "a": [
+        "13 frühere Kolonien",
+        "13 große Städte",
+        "13 lange Flüsse",
+        "13 alte Präsidenten"
+      ],
+      "r": 0,
+      "fact": "Aus 13 britischen Kolonien wurden 1776 die ersten Staaten der USA. Heute sind es 50, für jeden gibt es einen Stern. Kam ein neuer Staat dazu, wurde die Flagge geändert, zuletzt 1960 wegen Hawaii."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/cn.svg",
+      "type": "open",
+      "answer": "China",
+      "alt": [
+        "Volksrepublik China",
+        "VR China"
+      ],
+      "fact": "Der große Stern steht für die Kommunistische Partei, die vier kleinen für die Menschen im Land. Eine Spitze jedes kleinen Sterns zeigt genau auf die Mitte des großen. Rot gilt in China als Glücksfarbe."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/cu.svg",
+      "a": [
+        "Puerto Rico",
+        "Panama",
+        "Kuba",
+        "Haiti"
+      ],
+      "r": 2,
+      "fact": "Puerto Rico hat fast dieselbe Flagge, aber Rot und Blau sind vertauscht. Kuba (Cuba) ist die größte Insel der Karibik und bekannt für seine bunten alten Autos."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/id.svg",
+      "a": [
+        "Malaysia",
+        "Indonesien",
+        "Japan",
+        "Singapur"
+      ],
+      "r": 1,
+      "fact": "Monaco in Europa hat fast genau dieselbe Flagge, nur ist sie etwas weniger breit. Indonesien (Indonesia) besteht aus mehr als 17.000 Inseln. Auf einigen leben Komodowarane, die größten Echsen der Welt."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/sc.svg",
+      "a": [
+        "Madagaskar",
+        "Komoren",
+        "Mauritius",
+        "Seychellen"
+      ],
+      "r": 3,
+      "fact": "Kaum eine andere Flagge ist so bunt wie die der Seychellen (Seychelles). Auf den Inseln im Indischen Ozean leben Riesenschildkröten, die über 100 Jahre alt werden können."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/th.svg",
+      "a": [
+        "Costa Rica",
+        "Laos",
+        "Thailand",
+        "Myanmar"
+      ],
+      "r": 2,
+      "fact": "Früher war auf der Flagge von Thailand ein weißer Elefant auf rotem Grund. Weiße Elefanten sind dort sehr selten und gelten als heilig. Costa Rica hat dieselben Streifen, nur sind Rot und Blau vertauscht."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Wie viele Zacken hat der Stern auf der Flagge von Malaysia?",
+      "img": "img/flags/my.svg",
+      "type": "estimate",
+      "answer": 14,
+      "tol": 2,
+      "fact": "Es sind 14 Zacken, und auch die Zahl der Streifen ist 14. Sie stehen für die 13 Bundesstaaten und die Bundesgebiete rund um die Hauptstadt. In Malaysia stehen die Petronas Towers, die höchsten Zwillingstürme der Welt."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/cl.svg",
+      "a": [
+        "Chile",
+        "Paraguay",
+        "Panama",
+        "Peru"
+      ],
+      "r": 0,
+      "fact": "Weiß steht für den Schnee der Anden, Blau für den Himmel. Chile ist über 4.000 Kilometer lang, aber meist unter 200 Kilometer breit. Die Flagge des US-Staats Texas sieht zum Verwechseln ähnlich aus."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/gh.svg",
+      "a": [
+        "Senegal",
+        "Kamerun",
+        "Mali",
+        "Ghana"
+      ],
+      "r": 3,
+      "fact": "Nach dem Stern in der Mitte heißt auch die Fußballmannschaft von Ghana: die Black Stars. Alle vier Länder haben Rot, Gelb und Grün auf der Flagge, aber nur Ghana hat einen schwarzen Stern. Aus Ghana kommt viel Kakao für unsere Schokolade."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Was macht man mit der Flagge der Philippinen, wenn Krieg herrscht?",
+      "img": "img/flags/ph.svg",
+      "a": [
+        "Man rollt sie ein",
+        "Man dreht sie um",
+        "Man färbt sie schwarz",
+        "Man näht sie zu"
+      ],
+      "r": 1,
+      "fact": "Im Frieden ist Blau oben, im Krieg Rot. Deshalb muss man beim Aufhängen gut aufpassen: Aus Versehen ist das schon bei großen Veranstaltungen passiert. Die Sonne hat acht Strahlen für die ersten acht Provinzen, die für die Freiheit kämpften."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/ar.svg",
+      "type": "open",
+      "answer": "Argentinien",
+      "alt": [
+        "Argentina"
+      ],
+      "fact": "Die Sonne mit dem Gesicht heißt Maisonne (Sol de Mayo). Auch die Trikots der Fußballer haben hellblaue und weiße Streifen. Mit ihnen wurde Lionel Messi 2022 Weltmeister."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/vn.svg",
+      "a": [
+        "Nordkorea",
+        "Laos",
+        "Vietnam",
+        "Mongolei"
+      ],
+      "r": 2,
+      "fact": "Die fünf Zacken stehen für fünf Gruppen, die zusammenhalten sollen, darunter Arbeiter und Bauern. In Vietnam ist die größte bekannte Höhle der Welt: In Son Doong wächst sogar ein kleiner Dschungel."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/so.svg",
+      "a": [
+        "Botswana",
+        "Ruanda",
+        "Kuwait",
+        "Somalia"
+      ],
+      "r": 3,
+      "fact": "Das helle Blau erinnert an die Flagge der Vereinten Nationen (United Nations), die dem Land auf dem Weg in die Unabhängigkeit halfen. Somalia hat die längste Küste auf dem afrikanischen Festland."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/co.svg",
+      "a": [
+        "Kolumbien",
+        "Bolivien",
+        "Peru",
+        "Paraguay"
+      ],
+      "r": 0,
+      "fact": "Der gelbe Streifen ist so breit wie die beiden anderen zusammen. Ecuador und Venezuela haben dieselben Farben, weil die drei Länder früher einmal zusammengehörten. Kolumbien (Colombia) ist nach Christoph Kolumbus benannt."
+    },
+    {
+      "cat": "Flaggen",
+      "q": "Zu welchem Land gehört diese Flagge?",
+      "img": "img/flags/qa.svg",
+      "a": [
+        "Bahrain",
+        "Katar",
+        "Kuwait",
+        "Oman"
+      ],
+      "r": 1,
+      "fact": "Das ist die schwerste Verwechslung: Bahrain hat auch einen Zackenrand, aber in hellem Rot und mit nur fünf weißen Spitzen. Katar (Qatar) hat neun. 2022 fand dort die Fußball-Weltmeisterschaft statt."
+    }
+  ]
+}
