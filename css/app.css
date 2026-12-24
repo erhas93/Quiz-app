@@ -587,12 +587,15 @@ button{cursor:pointer}
 .q-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .q-cat{min-height:0;justify-content:flex-start;flex-wrap:wrap;margin-bottom:4px}
 .rail{position:relative;width:46px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:-8px 0;padding:6px 0;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;outline-offset:-2px;--rv:var(--text3)}
-.rail i{width:26px;flex:1 1 13px;max-height:18px;min-height:10px;border-radius:5px;background:rgba(127,127,127,.24);transition:background .12s}
+.rail i{width:28px;flex:1 1 22px;max-height:32px;min-height:17px;border-radius:6px;background:rgba(127,127,127,.24);transition:background .12s}
 .rail i.on{background:var(--rv)}
-.rail.v1{--rv:var(--c2)}.rail.v2{--rv:#8ab17d}.rail.v3{--rv:var(--c3)}.rail.v4{--rv:var(--c4)}.rail.v5{--rv:var(--c5)}
+.rail.v1{--rv:var(--c2)}.rail.v2{--rv:var(--c3)}.rail.v3{--rv:var(--c5)}
 .rail-l{font-size:10px;line-height:1.2;color:var(--text3)}
 .rail-tip{display:none;position:absolute;right:46px;top:50%;transform:translateY(-50%);padding:6px 12px;border-radius:99px;background:var(--rv);color:#132028;font-size:14px;font-weight:800;white-space:nowrap;pointer-events:none;z-index:5;box-shadow:var(--shadow)}
 .rail.drag .rail-tip{display:block}
+.q-pic img{max-width:100%;object-fit:contain}
+.q-withpic.row .q-pic img{max-width:112px}
+@media(max-height:759px){.q-withpic .q-pic img{max-width:112px}}
 /* Hinweisfeld: ohne Hinweis nur eine Zeile */
 .hintbox{padding:7px 12px 9px;gap:4px}
 .hintbox.empty{padding:6px 12px}

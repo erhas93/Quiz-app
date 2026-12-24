@@ -1,0 +1,199 @@
+{
+  "name": "Verkehrszeichen: Deutschland",
+  "emoji": "🚧",
+  "questions": [
+    {
+      "cat": "Vorfahrt",
+      "q": "Wie lange hast du mit diesem Schild Vorfahrt?",
+      "img": "img/signs/de-pfeil.svg",
+      "a": [
+        "Bis zum Ende des Ortes",
+        "Bis zum nächsten Schild",
+        "Nur an der nächsten Kreuzung",
+        "Auf der ganzen Straße"
+      ],
+      "r": 2,
+      "fact": "Zeichen 301 gilt nur für die nächste Kreuzung oder Einmündung. Durchgehend Vorfahrt hast du erst mit der gelben Raute (Zeichen 306). Dafür darfst du dort außerorts nicht auf der Fahrbahn parken. Hand aufs Herz: Wer hätte die beiden unterschieden?"
+    },
+    {
+      "cat": "Seltene Schilder",
+      "q": "Was bedeutet dieser rot-weiße Ring an einer Straßenlaterne?",
+      "img": "img/signs/ring.svg",
+      "a": [
+        "Sie brennt nicht durchgehend",
+        "Sie wird bald abgebaut",
+        "Hier endet das Parkverbot",
+        "Hier gibt es Ladestrom"
+      ],
+      "r": 0,
+      "fact": "Zeichen 394, der Laternenring, steht seit 1937 in der Straßenverkehrs-Ordnung. Die Laterne geht nachts irgendwann aus. Wer darunter parkt, muss je nach Lage selbst für Licht am Auto sorgen, zum Beispiel mit dem Parklicht."
+    },
+    {
+      "cat": "Regeln",
+      "q": "Wen darfst du hier mit dem Auto nicht überholen?",
+      "img": "img/signs/de-einsp.svg",
+      "a": [
+        "Autos und Lastwagen",
+        "Fahrräder und Motorräder",
+        "Nur Motorräder",
+        "Nur Lastenräder"
+      ],
+      "r": 1,
+      "fact": "Zeichen 277.1 gibt es seit 2020. Es steht an Engstellen, an denen der nötige Abstand nicht möglich ist: Beim Überholen von Radfahrern sind innerorts mindestens 1,5 Meter und außerorts 2 Meter vorgeschrieben. Autos darfst du dort weiter überholen, wenn genug Platz ist."
+    },
+    {
+      "cat": "Bahnübergang",
+      "q": "Wie viele Meter vor dem Bahnübergang steht diese Bake mit drei Streifen in der Regel?",
+      "img": "img/signs/de-bake.svg",
+      "type": "estimate",
+      "answer": 240,
+      "tol": 25,
+      "fact": "Es sind etwa 240 Meter. Jeder Streifen steht für rund 80 Meter: Bei zwei Streifen sind es noch 160, bei einem 80. Ab hier darfst du bis hinter den Bahnübergang außerdem keine Kraftfahrzeuge mehr überholen."
+    },
+    {
+      "cat": "Geschichte",
+      "q": "Dieses Schild stammt von 1953. Wann durften Autos hier nicht fahren?",
+      "img": "img/signs/de-sonn.svg",
+      "a": [
+        "Nachts von 22 bis 6 Uhr",
+        "Bei Schnee und Eis",
+        "In den Schulferien",
+        "An Sonn- und Feiertagen"
+      ],
+      "r": 3,
+      "fact": "Der Trick ist die Zeichnung: War das Auto schwarz ausgefüllt, galt das Verbot immer. War es nur ein Umriss, galt es an Sonn- und Feiertagen. Wäre das heute noch verständlich, oder gehört so etwas als Text aufs Schild?"
+    },
+    {
+      "cat": "Regeln",
+      "q": "Was schreibt dieses Schild vor?",
+      "img": "img/signs/de-blau30.svg",
+      "a": [
+        "Höchstens 30 fahren",
+        "Mindestens 30 fahren",
+        "30 Meter Abstand halten",
+        "30 Minuten parken"
+      ],
+      "r": 1,
+      "fact": "Zeichen 275 ist die vorgeschriebene Mindestgeschwindigkeit. Wer nicht so schnell fahren kann oder darf, muss eine andere Strecke oder Spur nehmen. Nur bei schlechter Sicht, Glätte oder dichtem Verkehr darfst du langsamer sein."
+    },
+    {
+      "cat": "Autobahn",
+      "q": "Wann hilft dir dieses Schild weiter?",
+      "img": "img/signs/de-u22.svg",
+      "a": [
+        "Auf dem Weg zur U-Bahn",
+        "Bei einer Höhenkontrolle",
+        "Bei Stau auf der Autobahn",
+        "In einer Umweltzone"
+      ],
+      "r": 2,
+      "fact": "Das ist eine Bedarfsumleitung. Ist die Autobahn gesperrt oder verstopft, folgst du ab der Ausfahrt der U-Nummer und kommst an der nächsten Anschlussstelle wieder drauf. Ausgeschildert ist das immer, auch wenn gerade nichts los ist."
+    },
+    {
+      "cat": "Regeln",
+      "q": "Für wen gilt dieser Mindestabstand von 70 Metern?",
+      "img": "img/signs/de-abst70.svg",
+      "a": [
+        "Für Lkw über 3,5 Tonnen",
+        "Für alle Fahrzeuge",
+        "Für Lkw und Reisebusse",
+        "Für Autos mit Anhänger"
+      ],
+      "r": 0,
+      "fact": "Das Schild gilt für Kraftfahrzeuge über 3,5 Tonnen und für Zugmaschinen. Autos und Busse sind ausgenommen. Es steht oft vor Brücken, damit nicht zu viele schwere Fahrzeuge gleichzeitig darauf sind."
+    },
+    {
+      "cat": "Bahnübergang",
+      "q": "Wie heißt dieses Verkehrszeichen?",
+      "img": "img/signs/de-kreuz.svg",
+      "type": "open",
+      "answer": "Andreaskreuz",
+      "alt": [
+        "Andreas-Kreuz",
+        "Andreas Kreuz",
+        "Das Andreaskreuz"
+      ],
+      "fact": "Der Name geht auf den Apostel Andreas zurück, der der Legende nach an einem schrägen Kreuz starb. Dasselbe Kreuz ist auf der Flagge von Schottland. Am Bahnübergang heißt es: Der Zug hat immer Vorrang."
+    },
+    {
+      "cat": "Geschichte",
+      "q": "Im Januar 1985 galt in der Bundesrepublik erstmals die höchste Smog-Stufe mit Fahrverbot. Wo?",
+      "img": "img/signs/de-smog.svg",
+      "a": [
+        "In Hamburg",
+        "Im Rhein-Main-Gebiet",
+        "In München",
+        "Im Ruhrgebiet"
+      ],
+      "r": 3,
+      "fact": "Am 18. Januar 1985 standen im westlichen Ruhrgebiet private Autos still, Schulen blieben zu, Fabriken mussten drosseln. Bei Schwefeldioxid wurden über 770 Mikrogramm pro Kubikmeter gemessen. Wie wäre die Stimmung heute bei einem solchen Fahrverbot?"
+    },
+    {
+      "cat": "Vorfahrt",
+      "q": "Du fährst an diesem Schild vorbei auf die nächste Straße. Was gilt?",
+      "img": "img/signs/de-spiel.svg",
+      "a": [
+        "Es gilt rechts vor links",
+        "Du musst alle vorlassen",
+        "Du hast Vorfahrt",
+        "Du musst nur Busse vorlassen"
+      ],
+      "r": 1,
+      "fact": "Das ist die klassische Falle in der Fahrprüfung. Wer einen verkehrsberuhigten Bereich verlässt, muss sich so verhalten, als käme er aus einer Grundstücksausfahrt (§ 10 StVO). Rechts vor links gilt hier nicht, auch wenn du von rechts kommst."
+    },
+    {
+      "cat": "Markierungen",
+      "q": "Diese weißen Dreiecke auf der Fahrbahn stehen seit 2020 in der StVO und sind nach einem Tier benannt. Wie heißen sie?",
+      "img": "img/signs/de-zahn.svg",
+      "type": "open",
+      "answer": "Haifischzähne",
+      "alt": [
+        "Haifischzaehne",
+        "Haifischzahn",
+        "Haizähne",
+        "Haizaehne",
+        "Haifisch-Zähne"
+      ],
+      "fact": "Haifischzähne (Zeichen 342) schaffen keine eigene Regel. Sie machen nur eine Wartepflicht deutlicher, die ohnehin gilt, etwa bei rechts vor links oder an Radschnellwegen. Die Spitzen zeigen auf den, der warten muss. In den Niederlanden kennt man sie seit Langem."
+    },
+    {
+      "cat": "Autobahn",
+      "q": "Was verrät dir die gerade Nummer dieser Autobahn?",
+      "img": "img/signs/de-a48.svg",
+      "a": [
+        "Sie verläuft Nord–Süd",
+        "Sie endet an der Grenze",
+        "Sie verläuft West–Ost",
+        "Sie ist unter 100 km lang"
+      ],
+      "r": 2,
+      "fact": "Gerade Nummern verlaufen grob von West nach Ost, ungerade von Nord nach Süd. Dasselbe Prinzip gilt bei den Europastraßen. Einstellige Nummern stehen für die großen Fernverbindungen, dreistellige für kurze Zubringer."
+    },
+    {
+      "cat": "Geschichte",
+      "q": "Was bedeutete dieses Haltestellenschild mit zwei H?",
+      "img": "img/signs/de-hh.svg",
+      "a": [
+        "Zwei Bahnen halten hier",
+        "Hamburger Nahverkehr",
+        "Halt nur auf Handzeichen",
+        "Haltestelle am Hauptbahnhof"
+      ],
+      "r": 0,
+      "fact": "Zeichen 225 kennzeichnete eine Doppelhaltestelle für Straßenbahnen: Zwei Bahnen konnten hintereinander halten. Wer hinten einstieg, wusste also, dass vorne vielleicht schon die nächste Linie wartet. Das Zeichen gibt es in der StVO heute nicht mehr."
+    },
+    {
+      "cat": "Regeln",
+      "q": "Was musst du hier bei Rot tun, bevor du mit dem Rad rechts abbiegst?",
+      "img": "img/signs/de-gruen.svg",
+      "a": [
+        "Absteigen und schieben",
+        "Auf Grün warten",
+        "Klingeln und fahren",
+        "Kurz anhalten"
+      ],
+      "r": 3,
+      "fact": "Der Grünpfeil nur für den Radverkehr kam 2020 dazu. Er wirkt wie ein Stoppschild: erst anhalten, dann abbiegen, wenn frei ist. Den Grünpfeil selbst gab es zuerst in der DDR, ab 1978. Davor durfte man dort sogar an jeder Ampel bei Rot rechts abbiegen."
+    }
+  ]
+}

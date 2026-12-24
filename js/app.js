@@ -382,11 +382,11 @@ window.addEventListener("resize", () => requestAnimationFrame(() => fitScreen(st
 
 // ── Schwierigkeits-Regler: ziehen oder tippen ──
 let railDrag = null;
-const railLevel = (el, y) => { const d = [...el.querySelectorAll("i")], a = d[0].getBoundingClientRect().top, z = d[4].getBoundingClientRect().bottom; return Math.max(1, Math.min(5, 5 - Math.floor((y - a) / ((z - a) / 5)))); };
+const railLevel = (el, y) => { const d = [...el.querySelectorAll("i")], a = d[0].getBoundingClientRect().top, n = d.length, z = d[n - 1].getBoundingClientRect().bottom; return Math.max(1, Math.min(n, n - Math.floor((y - a) / ((z - a) / n)))); };
 function railShow(v, tip) {
   const el = document.querySelector("#app .rail"); if (!el) return;
   el.className = `rail v${v}${tip ? " drag" : ""}`;
-  el.querySelectorAll("i").forEach((d, i) => d.classList.toggle("on", 5 - i <= v));
+  el.querySelectorAll("i").forEach((d, i) => d.classList.toggle("on", 3 - i <= v));
   el.querySelector(".rail-tip").textContent = RATE_TXT[v];
 }
 function railSave(v) {
@@ -421,7 +421,7 @@ document.addEventListener("keydown", e => {
   if (!e.target.classList?.contains("rail") || !["ArrowUp", "ArrowDown"].includes(e.key)) return;
   e.preventDefault();
   const cur = myRating(store.room, store.room?.game?.qIndex, store.uid);
-  railSave(Math.max(1, Math.min(5, (cur || 3) + (e.key === "ArrowUp" ? 1 : -1))));
+  railSave(Math.max(1, Math.min(3, (cur || 2) + (e.key === "ArrowUp" ? 1 : -1))));
 });
 
 // ── Scroll-Hinweis: farbiger Verlauf + Pfeil am unteren Rand, solange unten noch etwas kommt ──

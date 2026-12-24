@@ -182,18 +182,18 @@ export function questionCard(q, { room = null, picRow = false, rate = "" } = {})
 export const factButton = q => q?.fact || q?.erklaerung
   ? `<button class="btn-sq factb" data-act="toggleFact" aria-label="Fakten zur Frage anzeigen">${ICON.bulb(20)}<span>Fakten</span></button>` : "";
 
-// Schwierigkeit bewerten: fünf Stufen von unten (sehr leicht) nach oben (super schwer), ziehen oder tippen, nochmal tippen = zurücknehmen.
+// Schwierigkeit bewerten: drei Stufen von unten (leicht) über passt nach oben (schwer), ziehen oder tippen, nochmal tippen = zurücknehmen.
 // Gespeichert werden die drei alten Kennungen weiter, damit die Statistik zusammenpasst.
-export const RATE = [null, "easy", "d2", "ok", "d4", "hard"];
-export const RATE_TXT = ["", "sehr leicht", "leicht", "passt", "schwer", "super schwer"];
+export const RATE = [null, "easy", "ok", "hard"];
+export const RATE_TXT = ["", "leicht", "passt", "schwer"];
 export function myRating(room, qi, uid) {
   const v = room?.players?.[uid]?.role === "moderator" ? room.feedback?.[qi] : room?.players?.[uid]?.fb?.["q" + qi];
   return Math.max(0, RATE.indexOf(v || "–"));
 }
 export function rateRail(room, qi, uid, live = null) {
   const v = live ?? myRating(room, qi, uid);
-  return `<div class="rail v${v}" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Schwierigkeit der Frage bewerten" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" aria-valuetext="${v ? RATE_TXT[v] : "nicht bewertet"}">
-    <span class="rail-l">schwer</span>${[5, 4, 3, 2, 1].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}<span class="rail-l">leicht</span><span class="rail-tip"></span></div>`;
+  return `<div class="rail v${v}" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Schwierigkeit der Frage bewerten" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${v}" aria-valuetext="${v ? RATE_TXT[v] : "nicht bewertet"}">
+    <span class="rail-l">schwer</span>${[3, 2, 1].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}<span class="rail-l">leicht</span><span class="rail-tip"></span></div>`;
 }
 // „Fehler“ und „unverständlich“ stehen im Menü ⋯
 export function reportItems(room, qi, uid) {

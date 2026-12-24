@@ -58,7 +58,7 @@ export function howToItems(room) {
   if (single) add(`<b>Nur ein Gerät:</b> ${mod} tippt eure Antworten ein – sagt sie einfach an.`, true);
   else if (free && n > 1) add(`<b>${host} steuert:</b> zeigt die Antworten, löst auf und schaltet weiter. Freitext bewertet ihr gegenseitig – jeder bekommt eine Antwort eines anderen zugeteilt.`, true);
   else if (!free) add(`<b>${mod} moderiert:</b> bewertet Freitext und schaltet weiter${isDuel(room) ? " – nach jeder Wahl gibt er die Frage frei" : ""}.`, true);
-  add(`<b>Schwierigkeit bewerten:</b> Der Regler rechts neben der Frage geht von unten (sehr leicht) bis oben (super schwer). Fehler und unverständliche Fragen meldest du im Menü <b>⋯</b>.`);
+  add(`<b>Schwierigkeit bewerten:</b> Der Regler rechts neben der Frage hat drei Stufen: unten leicht, Mitte passt, oben schwer. Fehler und unverständliche Fragen meldest du im Menü <b>⋯</b>.`);
   add(`Nach dem Auflösen findest du unten „Fakten“ mit Hintergrundwissen zur Frage.`);
   add(`Diese Anleitung findest du im Spiel jederzeit im Menü <b>⋯</b>.`, false, true);
   return items;

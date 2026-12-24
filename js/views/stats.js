@@ -62,7 +62,7 @@ export function statsView(s) {
     const isOpen = open === id;
     const rows = isOpen ? list.slice().sort((a, b) => (a.diff || 0) - (b.diff || 0) || (pct(a.right, a.n) ?? 0) - (pct(b.right, b.n) ?? 0)).map(e => {
       const q = pct(e.right, e.n);
-      const fbTxt = o => o ? Object.entries(o).filter(([, v]) => v > 0).map(([k, v]) => `${{ easy: "sehr leicht", d2: "leicht", ok: "passt", d4: "schwer", hard: "super schwer", bad: "Fehler" }[k] || k} ${v}`).join(", ") : "";
+      const fbTxt = o => o ? Object.entries(o).filter(([, v]) => v > 0).map(([k, v]) => `${{ easy: "leicht", d2: "eher leicht", ok: "passt", d4: "eher schwer", hard: "schwer", bad: "Fehler" }[k] || k} ${v}`).join(", ") : "";
       const fb = [fbTxt(e.fb) && `Moderator: ${fbTxt(e.fb)}`, fbTxt(e.pfb) && `Spieler: ${fbTxt(e.pfb)}`].filter(Boolean).join(" · ");
       return `<div class="sq"><div class="sq-q">${esc(e.q || "?")}</div><div class="sq-m">${e.diff ? `<span class="sq-d d${e.diff}">${DIFF[e.diff]}</span>` : ""}${e.cat ? `<span class="muted">${esc(e.cat)}</span>` : ""}<span class="r ${rate(q, e.diff)}">${e.right || 0}/${e.n || 0}</span>${e.unclear ? `<span class="sq-u">❓ ${e.unclear}× unverständlich</span>` : ""}${fb ? `<span class="muted">· ${esc(fb)}</span>` : ""}</div>${detail(e)}</div>`;
     }).join("") : "";

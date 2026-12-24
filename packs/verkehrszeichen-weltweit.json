@@ -1,0 +1,195 @@
+{
+  "name": "Verkehrszeichen: Rund um die Welt",
+  "emoji": "🛑",
+  "questions": [
+    {
+      "cat": "Nordeuropa",
+      "q": "Worauf weist dieses Zeichen in Skandinavien hin?",
+      "img": "img/signs/dk-kleeb.svg",
+      "a": [
+        "Ein Autobahnkreuz",
+        "Eine Sehenswürdigkeit",
+        "Einen Campingplatz",
+        "Ein Kleeblatt-Hotel"
+      ],
+      "r": 1,
+      "fact": "Mac-Nutzer kennen das Zeichen: Es ist die Befehlstaste (Command). Steve Jobs fand 1983, dass zu viele Apfel-Logos in den Menüs stehen. Die Grafikerin Susan Kare fand den Ersatz in einem Buch voller Symbole, darunter dieses Zeichen aus Schweden."
+    },
+    {
+      "cat": "Asien",
+      "q": "Was musst du an diesem Schild in Japan tun?",
+      "img": "img/signs/jp-horn.svg",
+      "a": [
+        "Fernlicht einschalten",
+        "Radio einschalten",
+        "Antenne einfahren",
+        "Hupen"
+      ],
+      "r": 3,
+      "fact": "Das Schild steht vor allem an unübersichtlichen Bergstraßen. Man hupt, damit der Gegenverkehr einen hört. Hupen ohne Grund ist in Japan sonst eher unüblich und kann sogar Strafe kosten."
+    },
+    {
+      "cat": "Nordeuropa",
+      "q": "Dieses Schild wird in Schweden gern als Souvenir gestohlen. Welches Tier ist darauf?",
+      "img": "img/signs/se-tier.svg",
+      "type": "open",
+      "answer": "Elch",
+      "alt": [
+        "Ein Elch",
+        "Elche",
+        "Moose"
+      ],
+      "fact": "Vor allem Urlauber schrauben das Schild ab. Inzwischen verkaufen Läden Nachbauten. Die Gefahr ist echt: Ein Elch wiegt mehrere hundert Kilo und hat lange Beine. Beim Aufprall landet der Körper oft auf der Windschutzscheibe."
+    },
+    {
+      "cat": "Großbritannien",
+      "q": "Bei uns heißt ein ähnliches Schild „Ende aller Streckenverbote“. Was gilt hier in Großbritannien?",
+      "img": "img/signs/uk-ende.svg",
+      "a": [
+        "Das allgemeine Tempolimit",
+        "Kein Tempolimit mehr",
+        "Halteverbot auf 500 Metern",
+        "Überholverbot für Lkw"
+      ],
+      "r": 0,
+      "fact": "Das Schild bedeutet: Es gilt wieder das landesweite Limit (National Speed Limit). Für Autos sind das 60 Meilen pro Stunde auf normalen Landstraßen und 70 auf Autobahnen, also etwa 97 und 113 km/h."
+    },
+    {
+      "cat": "Afrika",
+      "q": "Was ist an diesem Schild in Südafrika verboten?",
+      "img": "img/signs/za-stand.svg",
+      "a": [
+        "Picknick am Straßenrand",
+        "Grillen am Straßenrand",
+        "Straßenverkauf",
+        "Betteln an der Ampel"
+      ],
+      "r": 2,
+      "fact": "An vielen Kreuzungen und Landstraßen in Südafrika (South Africa) werden Obst, Snacks und Ladekabel verkauft. Das ist für viele Menschen das einzige Einkommen, an schnellen Straßen aber gefährlich. Verbieten oder besser regeln?"
+    },
+    {
+      "cat": "Nordamerika",
+      "q": "Dieses Schild steht in den USA. Wie viel km/h darfst du hier fahren?",
+      "img": "img/signs/us-tempo.svg",
+      "type": "estimate",
+      "answer": 80,
+      "tol": 4,
+      "fact": "Die Zahl steht für Meilen pro Stunde. Eine Meile sind rund 1,6 Kilometer, 50 Meilen pro Stunde also gut 80 km/h. Das höchste Tempolimit der USA gilt auf einem Stück Highway in Texas: 85 Meilen pro Stunde, etwa 137 km/h."
+    },
+    {
+      "cat": "Alpen",
+      "q": "Auf wen musst du an diesem Schild in der Schweiz hören?",
+      "img": "img/signs/ch-horn.svg",
+      "a": [
+        "Auf den Polizisten",
+        "Auf den Bergführer",
+        "Auf den Zollbeamten",
+        "Auf den Busfahrer"
+      ],
+      "r": 3,
+      "fact": "Das ist eine Bergpoststraße. Wird es beim Ausweichen eng, müssen Autofahrer den Anweisungen der Fahrer von Linienbussen folgen, auch wenn das Zurücksetzen bedeutet. Der Dreiklang der Postautos stammt aus Rossinis Oper „Wilhelm Tell“."
+    },
+    {
+      "cat": "Ozeanien",
+      "q": "Vor welchem Tier warnt dieses Schild in Australien?",
+      "img": "img/signs/au-vogel.svg",
+      "a": [
+        "Emu",
+        "Kasuar",
+        "Strauß",
+        "Truthahn"
+      ],
+      "r": 1,
+      "fact": "Den Kasuar (Cassowary) erkennst du am Horn auf dem Kopf. Er gilt als einer der gefährlichsten Vögel der Welt, denn an den Füßen hat er dolchartige Krallen. Für den Regenwald ist er wichtig, weil er große Früchte frisst und die Samen verteilt."
+    },
+    {
+      "cat": "Nordamerika",
+      "q": "Welche Farbe hatten Stoppschilder in den USA offiziell bis 1954?",
+      "img": "img/signs/us-stop.svg",
+      "a": [
+        "Blau",
+        "Weiß",
+        "Gelb",
+        "Grün"
+      ],
+      "r": 2,
+      "fact": "Rot wäre schon damals logisch gewesen, die rote Farbe bleichte in der Sonne aber zu schnell aus. Erst als es haltbare Beschichtungen gab, wurde das Schild rot. Achteckig war es schon seit den 1920er-Jahren, damit man es schon an der Form erkennt."
+    },
+    {
+      "cat": "Nordeuropa",
+      "q": "Welche Autos dürfen hier in Schweden nicht fahren?",
+      "img": "img/signs/se-reif.svg",
+      "a": [
+        "Autos mit Spikereifen",
+        "Autos mit Schneeketten",
+        "Autos mit Breitreifen",
+        "Autos mit Sommerreifen"
+      ],
+      "r": 0,
+      "fact": "Spikes helfen auf Eis, reißen auf trockenem Asphalt aber Partikel heraus und erzeugen Feinstaub. In Stockholm sind sie deshalb auf einzelnen Straßen verboten, zuerst auf der Hornsgatan ab 2010. In Deutschland sind Spikereifen fast überall ganz verboten."
+    },
+    {
+      "cat": "Asien",
+      "q": "In welchem Land steht dieses dreieckige Stoppschild?",
+      "img": "img/signs/jp-halt.svg",
+      "type": "open",
+      "answer": "Japan",
+      "alt": [
+        "Nippon"
+      ],
+      "fact": "Fast überall auf der Welt ist das Stoppschild achteckig, in Japan ist es ein rotes Dreieck. Die Schriftzeichen lesen sich „tomare“ und bedeuten „Halt“. Seit 2017 steht auf neuen Schildern zusätzlich „STOP“, auch mit Blick auf Touristen."
+    },
+    {
+      "cat": "Großbritannien",
+      "q": "Wobei hilft dieses Zeichen Autofahrern in Großbritannien?",
+      "img": "img/signs/uk-raute.svg",
+      "a": [
+        "Bei der Parkplatzsuche",
+        "Bei gesperrter Autobahn",
+        "Bei Gefahrguttransporten",
+        "Bei der Mautzahlung"
+      ],
+      "r": 1,
+      "fact": "Kreis, Dreieck, Quadrat und Raute markieren feste Umleitungen für gesperrte Autobahnen. Man folgt einfach seinem Symbol, bis man wieder auf der Strecke ist. In Deutschland nimmt man dafür blaue U-Schilder mit Nummern. Was merkt man sich leichter?"
+    },
+    {
+      "cat": "Nordeuropa",
+      "q": "Wo steht dieses Schild, das für die gesamte Inselgruppe gilt?",
+      "img": "img/signs/no-baer.svg",
+      "a": [
+        "Auf Island",
+        "Auf den Lofoten",
+        "Auf den Färöern",
+        "Auf Spitzbergen"
+      ],
+      "r": 3,
+      "fact": "Spitzbergen (Svalbard) gehört zu Norwegen. Unter dem Eisbären steht dort oft „Gjelder hele Svalbard“, also „Gilt in ganz Svalbard“. Außerhalb der Siedlungen muss man sich dort vor Eisbären schützen können."
+    },
+    {
+      "cat": "Nordeuropa",
+      "q": "Womit musst du nach diesem Schild auf Island rechnen?",
+      "img": "img/signs/is-fluss.svg",
+      "a": [
+        "Flüssen ohne Brücke",
+        "Heißen Quellen",
+        "Tiefen Schlaglöchern",
+        "Ebbe und Flut"
+      ],
+      "r": 0,
+      "fact": "„Óbrúaðar ár“ heißt „nicht überbrückte Flüsse“. Im Hochland führen viele Pisten mitten durchs Wasser. Mietwagen-Versicherungen zahlen dabei meist nicht. Wer unsicher ist, wartet auf ein anderes Fahrzeug und schaut, wo es durchfährt."
+    },
+    {
+      "cat": "Frankreich",
+      "q": "Was bedeutet die Zahl auf diesem Schild in Frankreich?",
+      "img": "img/signs/fr-park.svg",
+      "a": [
+        "Parkverbot ab 16.31 Uhr",
+        "Parken bis 16,31 Meter Länge",
+        "Parkverbot vom 16. bis 31.",
+        "Parken für 16,31 Euro am Tag"
+      ],
+      "r": 2,
+      "fact": "In manchen Orten wechselt das Parken alle zwei Wochen die Straßenseite. Vom 1. bis 15. ist die eine Seite gesperrt, vom 16. bis zum Monatsende die andere. So wird keine Seite dauerhaft zugeparkt. Einmal im Monat müssen alle umparken."
+    }
+  ]
+}

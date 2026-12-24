@@ -385,7 +385,7 @@ export function createActions(ctx) {
     } catch (e) { fail("Meldung nicht gespeichert", e); }
   }
 
-  // Schwierigkeit: easy / d2 / ok / d4 / hard = Stufen 1–5 des Reglers (umentscheiden und zurücknehmen möglich)
+  // Schwierigkeit: easy / ok / hard = Stufen 1–3 des Reglers; d2 und d4 stammen aus v4.20.0 (umentscheiden und zurücknehmen möglich)
   // Moderator: room.feedback/{qi} → Statistik „fb“; Spieler: players/{uid}/fb/q{qi} → Statistik „pfb“
   async function giveFeedback(kind) {
     const room = ctx.room(), qi = room?.game?.qIndex;

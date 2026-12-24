@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T19:58:17.549Z",
+  "generated": "2026-12-24T15:20:45.374Z",
   "packs": [
     {
       "id": "allgemeinwissen-vi",
@@ -318,7 +318,35 @@
         "open": 1
       },
       "hash": "126b72a394",
-      "updated": "2026-07-14T13:03:08+02:00",
+      "updated": "2026-11-14T11:55:12+01:00",
+      "warnings": 0
+    },
+    {
+      "id": "verkehrszeichen-deutschland",
+      "name": "Verkehrszeichen: Deutschland",
+      "emoji": "🚧",
+      "count": 15,
+      "types": {
+        "mc": 12,
+        "estimate": 1,
+        "open": 2
+      },
+      "hash": "841fd5f778",
+      "updated": null,
+      "warnings": 0
+    },
+    {
+      "id": "verkehrszeichen-weltweit",
+      "name": "Verkehrszeichen: Rund um die Welt",
+      "emoji": "🛑",
+      "count": 15,
+      "types": {
+        "mc": 12,
+        "estimate": 1,
+        "open": 2
+      },
+      "hash": "85656f2d7a",
+      "updated": null,
       "warnings": 0
     },
     {
