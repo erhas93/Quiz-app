@@ -654,3 +654,8 @@ button{cursor:pointer}
 .fit3 .hb-text{font-size:13.5px}
 .fit3 .prow{min-height:42px}.fit3 .judge{height:36px}
 .gh-sub.test{padding:0 5px;border-radius:5px;background:var(--c4);color:#132028;font-weight:800}
+/* Lange Wörter neben einem Bild trennen statt über den Regler laufen lassen */
+.q-text,.fact-q{min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:13 5 5}
+.q-withpic.row .q-text{flex:1;overflow-wrap:anywhere}
+@media(max-height:759px){.q-withpic .q-text{flex:1;overflow-wrap:anywhere}.q-withpic{gap:12px}.q-withpic .q-pic img{max-width:100px}}
+.roomy .q-withpic:not(.row) .q-pic img{max-width:100%}
