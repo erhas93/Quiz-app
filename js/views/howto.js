@@ -1,5 +1,6 @@
 // Kurzanleitung „So läuft's“: aus Modus, Raumart und Optionen zusammengestellt.
 // Beim Spielstart als eigene Phase (alle drücken „Verstanden“), im Spiel über „?“ als Blatt von unten.
+import { an } from "./anim.js";
 import { esc, activePlayers, moderatorOf, isFree, hostUid, isDuel, isHints, isSingle, betsOn, BET_MAX, BET_WIN, DUEL_MAX, qCount, PICK_SEC } from "../model.js";
 
 const nameOf = (room, uid) => esc(room?.players?.[uid]?.name || "?");
@@ -57,9 +58,9 @@ export function howToItems(room) {
   if (single) add(`<b>Nur ein Gerät:</b> ${mod} tippt eure Antworten ein – sagt sie einfach an.`, true);
   else if (free && n > 1) add(`<b>${host} steuert:</b> zeigt die Antworten, löst auf und schaltet weiter. Freitext bewertet ihr gegenseitig – jeder bekommt eine Antwort eines anderen zugeteilt.`, true);
   else if (!free) add(`<b>${mod} moderiert:</b> bewertet Freitext und schaltet weiter${isDuel(room) ? " – nach jeder Wahl gibt er die Frage frei" : ""}.`, true);
-  add(`Unter jeder Frage ${single ? `kann ${mod} sie` : "kannst du sie"} bewerten: zu leicht · passt · zu schwer · Fehler · unverständlich.`);
-  add(`Nach dem Auflösen leuchtet oben in der Frage „Fakten“ auf – dort steht Hintergrundwissen zur Frage.`);
-  add(`Diese Anleitung findest du im Spiel jederzeit oben unter <b>?</b>.`, false, true);
+  add(`<b>Schwierigkeit bewerten:</b> Der Regler rechts neben der Frage geht von unten (sehr leicht) bis oben (super schwer). Fehler und unverständliche Fragen meldest du im Menü <b>⋯</b>.`);
+  add(`Nach dem Auflösen findest du unten „Fakten“ mit Hintergrundwissen zur Frage.`);
+  add(`Diese Anleitung findest du im Spiel jederzeit im Menü <b>⋯</b>.`, false, true);
   return items;
 }
 
@@ -73,30 +74,41 @@ export const markCombo = room => { try { localStorage.setItem(comboKey(room), "1
 
 function listHtml(items, compact, intro = false) {
   const list = (compact ? items.filter(i => i.k) : items).filter(i => intro || !i.intro);
-  return `<ul class="howto-list">${list.map((i, k) => `<li class="an-ain" style="animation-delay:${80 + k * 60}ms">${i.t}</li>`).join("")}</ul>`;
+  return `<ul class="howto-list">${list.map(i => `<li>${i.t}</li>`).join("")}</ul>`;
 }
 
-// Startphase: ganzer Bildschirm, jeder bestätigt; Moderator/Host kann vorher starten
+// Kurz oder ausführlich wird je Partie einmal entschieden – sonst schrumpft die Liste, sobald man „Verstanden“ tippt
+let decided = { k: null, compact: false };
+const compactFor = (room, k) => { if (decided.k !== k) decided = { k, compact: seenCombo(room) }; return decided.compact; };
+
+// Startphase: ganzer Bildschirm, jeder bestätigt; Moderator/Host kann vorher starten. Haben alle bestätigt,
+// steht kurz „Alle bereit“, dann kommt die erste Frage (siehe INTRO_OUT_MS in app.js).
 export function introView(s, me) {
   const room = s.room, g = room.game || {};
   const ps = activePlayers(room).filter(p => !p.local);
-  const ok = ps.filter(p => room.players?.[p.uid]?.introOk === (g.startedAt || 0));
+  const isOk = p => room.players?.[p.uid]?.introOk === (g.startedAt || 0);
+  const wait = ps.filter(p => !isOk(p));
+  const K = `intro:${room.meta?.createdAt || 0}:${g.startedAt || 0}`;
   const isMod = me.role === "moderator";
+  if (ps.length && !wait.length) return `<div class="screen intro-go"><div class="body center"><div class="go an-go"${an(K + ":go")}><div class="go-ic">✓</div>
+    <h1 class="intro-h">${ps.length > 1 ? "Alle bereit" : "Los geht's"}</h1><div class="muted">${isDuel(room) ? "Gleich seht ihr das Brett" : `Frage 1 von ${qCount(room) || 15} kommt`}</div></div></div></div>`;
   const steers = isMod || (isFree(room) && hostUid(room) === s.uid && me.role === "player");
-  const mineOk = room.players?.[s.uid]?.introOk === (g.startedAt || 0);
-  const compact = seenCombo(room) && !s.local.howtoFull;
-  const btn = me.role === "player" && !mineOk ? `<button class="btn btn-primary" data-act="ackIntro">Verstanden</button>` : "";
-  const startBtn = steers ? `<button class="btn ${btn ? "btn-ghost" : "btn-primary"}" data-act="endIntro">${ok.length >= ps.length ? "Los geht's" : `Starten (${ok.length}/${ps.length})`}</button>` : "";
-  const note = !ps.length ? "" : ok.length >= ps.length ? "Alle bereit – gleich geht's los" : `${ok.length} von ${ps.length} haben gelesen${mineOk ? " · du bist bereit ✓" : ""}`;
+  const mine = me.role === "player" && isOk({ uid: s.uid });
+  const compact = compactFor(room, K) && s.local.howtoFull !== K;
+  const names = wait.map(p => esc(p.name)).join(", ");
+  const btn = me.role === "player" && !mine ? `<button class="btn btn-primary" data-act="ackIntro">Verstanden</button>`
+    : steers ? `<button class="btn ${ps.length ? "btn-ghost" : "btn-primary"}" data-act="endIntro">${ps.length ? (wait.length > 1 ? "Nicht länger warten" : `Ohne ${names} starten`) : "Los geht's"}</button>` : "";
+  const note = !ps.length ? "" : mine || me.role !== "player" ? `Warte auf ${names}` : "Es geht los, wenn alle „Verstanden“ getippt haben";
   return `<div class="screen intro">
     <div class="body">
-      <div class="intro-head an-qin"><div class="intro-kicker">Gleich geht's los</div><h1 class="intro-h">So läuft's: ${MODE_NAME(room)}</h1>
+      <div class="intro-in an-up"${an(K)}>
+      <div class="intro-head"><div class="intro-kicker">Gleich geht's los</div><h1 class="intro-h">So läuft's: ${MODE_NAME(room)}</h1>
         <div class="muted small">${esc(room.settings?.packName || "")}</div></div>
-      <div class="card howto an-up">${listHtml(howToItems(room), compact, true)}
-        ${compact ? `<button class="btn-text small" data-act="howtoFull">Alle Regeln anzeigen</button>` : ""}</div>
+      <div class="card howto">${listHtml(howToItems(room), compact, true)}
+        ${compact ? `<button class="howto-link" data-act="howtoFull" data-arg="${K}">Alle Regeln anzeigen</button>` : ""}</div></div>
       <div class="spacer"></div>
     </div>
-    <div class="actions fixed"><div class="foot-note ok">${note}</div><div class="fslot"><div class="actions-row">${startBtn}${btn}</div></div></div>
+    <div class="actions fixed"><div class="foot-note${mine ? " ok" : ""}">${note}</div><div class="fslot">${btn}</div></div>
   </div>`;
 }
 

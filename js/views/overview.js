@@ -1,14 +1,17 @@
 // Raumübersicht (Startseite ohne ?room): offene Räume, Beitreten per Code, neue Partie
 import { VERSION } from "../version.js";
-import { esc } from "../model.js";
+import { esc, roomState } from "../model.js";
 import { topBar, ICON } from "./common.js";
 
-const VISIBLE_MS = 30 * 60 * 1000; // Räume ohne Änderung seit 30 min gelten als verwaist und werden nicht gezeigt
 
+const lastRoom = () => { try { return localStorage.getItem("quiz.v4.lastRoom"); } catch { return null; } };
 export function openRooms(rooms, now) {
+  const mine = lastRoom();
   return Object.entries(rooms || {})
     .map(([id, r]) => ({ id, ...r }))
-    .filter(r => (r.status === "lobby" || r.status === "running") && now - (r.updatedAt || 0) < VISIBLE_MS)
+    // „resume“: für andere schon geschlossen, wer zuletzt drin war, kommt noch zurück
+    .map(r => ({ ...r, st: roomState(r, now), mine: r.id === mine }))
+    .filter(r => r.st === "live" || (r.st === "resume" && r.mine))
     .sort((a, b) => (a.status === "lobby" ? 0 : 1) - (b.status === "lobby" ? 0 : 1) || (b.updatedAt || 0) - (a.updatedAt || 0));
 }
 
@@ -21,7 +24,7 @@ export function overviewView(s, now) {
     const mode = r.mode === "players" ? "ohne Moderator" : r.moderator ? `Moderation: ${esc(r.moderator)}` : "mit Moderator";
     return `<button class="room-row" data-act="openRoom" data-arg="${esc(r.id)}">
       <span class="room-code">${esc(r.id.slice(0, 4))}</span>
-      <span class="pack-txt"><span class="pack-name">${r.test ? `<span class="test-tag">Test</span> ` : ""}${st}${r.packName ? ` · ${esc(r.packName)}` : ""}</span>
+      <span class="pack-txt"><span class="pack-name">${r.test ? `<span class="test-tag">Test</span> ` : ""}${r.st === "resume" ? "Weiterspielen · " : ""}${st}${r.packName ? ` · ${esc(r.packName)}` : ""}</span>
         <span class="pack-sub">${who} · ${mode}</span></span>${ICON.chev(20)}</button>`;
   }).join("") : `<div class="muted small" style="padding:6px 2px">Gerade ist kein Raum offen. Eröffne unten einen neuen Raum.</div>`;
 

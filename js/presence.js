@@ -1,6 +1,6 @@
 // Online-Status: nur wer im Raum eingetragen ist, meldet Präsenz.
 // Bei jedem (Wieder-)Verbinden wird sie neu gesetzt, beim Trennen setzt der Server sie auf offline.
-import { roomRef, set, onDisconnect, serverTimestamp } from "./firebase.js";
+import { db, ref, ROOM_ID, roomRef, set, update, onDisconnect, serverTimestamp } from "./firebase.js";
 import { DBG } from "./debug.js";
 
 let registeredFor = null; // "uid@roomCreatedAt" der aktuellen Verbindung
@@ -20,6 +20,8 @@ export function syncPresence(store) {
   const pRef = roomRef(`presence/${uid}`);
   onDisconnect(pRef).set({ online: false, lastSeen: serverTimestamp() })
     .then(() => set(pRef, { online: true, lastSeen: serverTimestamp() }))
+    // dieselbe Angabe klein in der Raumliste, damit die Übersicht verlassene Räume selbst erkennt
+    .then(() => { const ix = ref(db, `roomIndex/${ROOM_ID}`); return onDisconnect(ix).update({ [`on/${uid}`]: null, offAt: serverTimestamp() }).then(() => update(ix, { [`on/${uid}`]: true })); })
     .then(() => DBG.log("Präsenz gesetzt"))
     .catch(e => { registeredFor = null; DBG.log("Präsenz-Fehler", e.message); })
     .finally(() => { inFlight = false; });

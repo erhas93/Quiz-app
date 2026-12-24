@@ -1,7 +1,7 @@
 // Spieler- und Zuschaueransicht während der Partie
 import { hintLevel, HINT_MAX, hintReqOf, hintWaiting, betsOn, betsLeft, unjudgedCount, esc, activePlayers, answersFor, answerOf, answeredCount, isOpenType, judgmentOf, resultFor, moderatorOf, moderatorAway, hiddenFor, verdictOf, estimateByDistance, isFree, hostUid, judgeOf, jokerOf, nextOf, waitingForNext, qCount, isDuel, playOrder, isHints, hintPoints } from "../model.js";
 import { duelStakeLine, duelOutcome } from "./duel.js";
-import { unclearBtn, hintsBlock, gameHeader, questionCard, factPanel, L, shortName, formatValue, resultSlot, standing, ICON } from "./common.js";
+import { rateRail, factButton, shortAnswers, hintsBlock, gameHeader, questionCard, factPanel, L, shortName, formatValue, resultSlot, standing, ICON } from "./common.js";
 import { an, animKey, hk } from "./anim.js";
 
 export function playerGameView(s, me) {
@@ -36,13 +36,16 @@ export function playerGameView(s, me) {
   // Hinweis-Modus ohne Moderator: Hinweis anfordern (kommt, wenn alle Wartenden angefordert haben)
   const hintFree = isHints(room) && free && phase === "answering" && !mine && !spectator && hintLevel(room) < HINT_MAX;
   const reqOn = hintFree && hintReqOf(room, s.uid);
-  const hintBtn = hintFree ? `<button class="btn-sq hreq${reqOn ? " on" : ""}" data-act="requestHint" aria-pressed="${reqOn}" aria-label="Nächsten Hinweis anfordern"><span class="bet-ico">💡</span><span class="bet-n">${reqOn ? "angefragt" : "Hinweis"}</span></button>` : "";
+  const wanted = hintFree && !reqOn && hintWaiting(room).some(p => p.uid !== s.uid && hintReqOf(room, p.uid));
+  const hintBtn = hintFree ? `<button class="btn-sq hreq${reqOn ? " on" : wanted ? " want" : ""}" data-act="requestHint" aria-pressed="${reqOn}" aria-label="Nächsten Hinweis anfordern"><span class="bet-ico">💡</span><span class="bet-n">${reqOn ? "angefragt" : "Hinweis"}</span></button>` : "";
   const betBtn = left ? `<button class="btn-sq bet${betOn ? " on" : ""}" data-act="bet" aria-pressed="${betOn}" aria-label="Sicher-Einsatz setzen, noch ${left}"><span class="bet-ico">🎯</span><span class="bet-n">${betOn ? "gesetzt" : `${left}×`}</span></button>` : "";
   const hostName = esc(room.players?.[hostUid(room)]?.name || "Der Host");
   // „warte auf Chris“ statt Zähler, wenn nur noch einer fehlt
   const missing = players.filter(p => !answers[p.uid]);
+  const names = l => l.map(p => esc(p.name)).join(" und ");
+  const allAway = missing.length > 0 && missing.every(p => !p.online);
   const urge = phase === "answering" && !mine && !spectator && total > 1 && done === total - 1;
-  const waitTxt = missing.length === 1 ? `warte auf ${esc(missing[0].name)}` : `warte auf die anderen (${done}/${total})`;
+  const waitTxt = allAway ? `${names(missing)} ${missing.length === 1 ? "ist" : "sind"} gerade weg` : missing.length === 1 ? `warte auf ${esc(missing[0].name)}` : `warte auf die anderen (${done}/${total})`;
   // Im Einzelspiel bewertet die App selbst – keine Bewerten-Knöpfe
   const canJudge = targetUid => free && !solo && !spectator && phase === "shown" && !!answers[targetUid] && !estimateByDistance(room, q)
     && (judgeOf(room, targetUid) === s.uid || (iAmHost && !online(judgeOf(room, targetUid))));
@@ -54,9 +57,9 @@ export function playerGameView(s, me) {
 
   // Feste Reihenfolge, nichts kommt beim Auflösen oberhalb dazu: (Einsatz) · Frage · (Hinweise) · Antworten
   if (duel) body += duelStakeLine(room, qi, spectator ? null : s.uid);
-  body += questionCard(q, { room, factOn: revealed });
+  const live = s.local.rate?.qi === qi ? s.local.rate.v : null;
+  body += questionCard(q, { room, rate: spectator ? "" : rateRail(room, qi, s.uid, live) });
   body += hintsBlock(room, q, { local: s.local });
-  if (!spectator) body += unclearBtn(room, qi, s.uid);
 
   // Ergebnis der Frage: im Fußbereich statt über der Frage
   let res = "";
@@ -79,7 +82,7 @@ export function playerGameView(s, me) {
     const canPick = !spectator && phase === "answering" && !mine;
     const hidden = spectator || revealed ? [] : hiddenFor(room, qi, s.uid);
     if (hidden.length && !mine && phase === "answering") { note = "50:50-Joker: zwei falsche Antworten sind weg"; noteCls = "gold"; }
-    body += `<div class="answers">${q.a.map((txt, i) => {
+    body += `<div class="spacer"></div><div class="answers${shortAnswers(q) ? " two" : ""}">${q.a.map((txt, i) => {
       if (hidden.includes(i)) return `<button class="ans gone" disabled><span class="ans-l">${L(i)}</span><span class="ans-txt">${esc(txt)}</span></button>`;
       // Jede Antwort behält Platz und Größe; beim Auflösen ändern sich nur Farbe und Effekt
       const cls = ["ans"];
@@ -159,11 +162,12 @@ export function playerGameView(s, me) {
   } else if (phase === "locked" && !mine) note = "Zeit abgelaufen – keine Antwort";
   else if ((phase === "answering" || phase === "locked") && isHints(room)) {
     note = `Getippt bei ${hintPoints(mine?.h)} ${hintPoints(mine?.h) === 1 ? "Punkt" : "Punkten"} ✓ · ${done < total ? waitTxt : free ? "die Antworten erscheinen" : "der Moderator löst auf"}`; noteCls = "ok";
+    if (steerFree && done < total && allAway) actions = `<button class="btn btn-ghost" data-act="showAnswers">Ohne ${names(missing)} weiter</button>`;
   }
   else if ((phase === "answering" || phase === "locked") && steerFree) {
     // Host: Sobald alle eingeloggt haben, erscheinen die Antworten von selbst; vorher kann er sie vorzeitig zeigen
     note = done < total ? `Eingeloggt ✓ · ${waitTxt}` : "Alle haben eingeloggt – die Antworten erscheinen"; noteCls = "ok";
-    actions = done < total && !isHints(room) ? `<button class="btn btn-ghost" data-act="showAnswers">Antworten jetzt zeigen (${done}/${total})</button>` : "";
+    actions = done < total && !isHints(room) ? `<button class="btn btn-ghost" data-act="showAnswers">${missing.every(p => !p.online) ? `Ohne ${names(missing)} weiter` : `Antworten jetzt zeigen (${done}/${total})`}</button>` : "";
   }
   else if ((phase === "answering" || phase === "locked") && mine?.b && !steerFree) { note = `Eingeloggt mit 🎯 Einsatz · ${done < total ? waitTxt : free && !solo ? "die Antworten erscheinen" : "gleich wird aufgelöst"}`; noteCls = "ok"; }
   else if (phase === "answering" || phase === "locked") { note = done < total ? `Eingeloggt ✓ · ${waitTxt}` : free && !solo ? "Eingeloggt ✓ · die Antworten erscheinen" : "Eingeloggt ✓ · gleich wird aufgelöst"; noteCls = "ok"; }
@@ -187,7 +191,7 @@ export function playerGameView(s, me) {
     // ohne Moderator schaltet einer weiter: der Host (fällt er aus, übernimmt automatisch der Nächste)
     const last = duel ? playOrder(room).length >= qCount(room) : qi + 1 >= qCount(room);
     const label = last ? "Zum Ergebnis" : duel ? "Zurück zum Brett" : "Nächste Frage";
-    if (hostUid(room) === s.uid) actions = res ? `<button class="btn btn-primary btn-in" data-act="next">${last ? "Ergebnis" : duel ? "Zum Brett" : "Weiter"}</button>` : `<button class="btn btn-primary" data-act="next">${label}</button>`;
+    if (hostUid(room) === s.uid) actions = res ? `<button class="btn btn-primary btn-next" data-act="next">${last ? "Ergebnis" : duel ? "Brett" : "Weiter"}</button>` : `<button class="btn btn-primary" data-act="next">${label}</button>`;
     else {
       const hn = esc(room.players?.[hostUid(room)]?.name || "Der Host");
       note = room.presence?.[hostUid(room)]?.online === false ? `${hn} ist gerade offline – die Steuerung geht gleich an den Nächsten` : `${hn} schaltet weiter`;
@@ -197,21 +201,26 @@ export function playerGameView(s, me) {
 
   if (spectator) {
     actions = (moderatorAway(room, Date.now()) ? `<button class="btn btn-gold" data-act="takeover">Moderation übernehmen</button>` : "")
-      + `<button class="btn btn-text" data-act="leave">Zuschauen beenden</button>`;
+      + `<div class="actions-row">${revealed ? factButton(q) : ""}<button class="btn btn-text" data-act="leave">Zuschauen beenden</button></div>`;
   }
 
   if (hintFree && !urge) {
-    const w = hintWaiting(room), rq = w.filter(p => hintReqOf(room, p.uid)).length;
-    note = rq ? `${rq} von ${w.length} wollen den nächsten Hinweis` : "Tippen oder 💡 nächsten Hinweis anfordern"; noteCls = rq ? "gold" : "";
+    const w = hintWaiting(room), rq = w.filter(p => hintReqOf(room, p.uid)), rest = w.filter(p => !hintReqOf(room, p.uid));
+    if (reqOn && rest.length) { note = `Hinweis angefragt · ${rest.every(p => !p.online) ? `${names(rest)} ${rest.length === 1 ? "ist" : "sind"} gerade weg` : `warte auf ${names(rest)}`}`; noteCls = "gold"; }
+    else if (rq.length) { note = `${names(rq)} ${rq.length === 1 ? "möchte" : "möchten"} einen Hinweis – tippe auf 💡`; noteCls = "urgent"; }
+    else { note = "Antworten oder 💡 Hinweis anfordern"; noteCls = ""; }
+    // Nur noch Offline-Spieler fehlen beim Anfordern: der Host kann den Hinweis trotzdem holen
+    if (steerFree && reqOn && rest.length && rest.every(p => !p.online)) actions += `<button class="btn btn-ghost" data-act="nextHint">Hinweis ohne ${names(rest)}</button>`;
   }
   if (spectator && revealed) note = duel ? (duelOutcome(room, qi, null)?.big || "Aufgelöst") : `Aufgelöst · ${standing(room, null)}`;
   // Moderator weg: Hinweis unten statt oben (sonst rutscht alles nach unten)
   if (mod && !mod.online) { note = `Moderator ${esc(mod.name)} ist offline – warte …`; noteCls = "warn"; }
   // Fußbereich mit fester Höhe: Hinweiszeile + ein Platz (Knopf ODER Ergebnis, beim Host mit Weiter-Knopf)
-  const slot = res ? resultSlot(res.kind, res.big, res.sub, K + ":res", actions) : actions ? `<div class="slot-in an-up"${an(K + ":slot:" + phase + ":" + (mine ? 1 : 0))}>${actions}</div>` : "";
+  const fb = revealed ? factButton(q) : "";
+  const slot = res ? resultSlot(res.kind, res.big, res.sub, K + ":res", fb + actions) : actions ? `<div class="slot-in an-up"${an(K + ":slot:" + phase + ":" + (mine ? 1 : 0))}>${actions}</div>` : "";
   return `<div class="screen">
     ${gameHeader(s, spectator ? "spec" : "player")}
-    <div class="body">${body}<div class="spacer"></div></div>
+    <div class="body">${body}${isOpenType(q) ? `<div class="spacer"></div>` : ""}</div>
     <div class="actions fixed"><div class="foot-note ${noteCls} an-note"${an(K + ":n:" + hk(note))}>${note}</div><div class="fslot${spectator ? " spec" : ""}">${slot}</div></div>
     ${fact}
   </div>`;

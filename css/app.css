@@ -13,7 +13,7 @@
   /* höhenabhängige Größen: kleine Handys werden dichter, große luftiger */
   --ans-h: clamp(44px, 6.3vh, 56px);
   --ans-fs: clamp(15px, 2vh, 17px);
-  --q-fs: clamp(16px, 2.35vh, 20px);
+  --q-fs: clamp(17px, 2.5vh, 21px);
   --gap: clamp(6px, 1.1vh, 10px);
   --btn-h: clamp(48px, 6.4vh, 56px);
   /* Ränder der Android-App (Edge-to-Edge) */
@@ -546,3 +546,108 @@ button{cursor:pointer}
 .btn.urge:disabled{box-shadow:0 0 0 2px var(--c3)}
 @keyframes urgeBtn{0%,100%{box-shadow:0 0 0 0 rgba(233,196,106,.7)}50%{box-shadow:0 0 0 7px rgba(233,196,106,0)}}
 @media (prefers-reduced-motion:reduce){.foot-note.urgent,.btn.urge{animation:none}}
+
+/* ══ v4.20: eine Frage, ein Bildschirm ══ */
+/* Kopfzeile: Fragenzähler, Spielerkarten mit Balken, Menü – darunter die Fragenleiste als dünne Linie */
+.gh{flex-shrink:0;display:flex;align-items:stretch;gap:8px;padding:8px 12px 6px 14px}
+.gh-n{min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex-shrink:0}
+.gh-n b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.gh-sub{font-size:10.5px;color:var(--text3);display:flex;align-items:center;gap:2px;line-height:1.1}
+.gh .timer-chip{height:auto;padding:0}
+.gh .t-num{font-size:16px;min-width:0;line-height:1.1}
+.gh .icon-btn{width:40px;height:auto;min-height:42px;border-radius:11px}
+.gh .chips{flex:1;min-width:0;display:grid;gap:6px;padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gh .chips.n1{grid-template-columns:minmax(0,1fr)}
+.gh .chips.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gh .chips.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gh .chip{height:42px;padding:0 9px 5px;gap:6px;border-radius:11px;overflow:hidden}
+.gh .chip-name{font-size:14px}
+.gh .chip-r{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.gh .chip-pts{font-size:18px}
+.gh .chip.away,.gh .chip2.away{opacity:.5;border-style:dashed}
+.chip-bar{position:absolute;left:8px;right:8px;bottom:4px;height:3px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden}
+.chip-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--blue);transition:width .6s}
+.c1 .chip-bar i{background:var(--c4)}.c2 .chip-bar i{background:var(--c2)}.c3 .chip-bar i{background:#c77dff}
+.gh .chips.n3 .chip,.gh .chips.n4 .chip{flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:2px 7px 8px}
+.gh .chips.n3 .chip-name,.gh .chips.n4 .chip-name{flex:none;font-size:11.5px;line-height:1.2;color:var(--text2)}
+.gh .chips.n3 .chip-r,.gh .chips.n4 .chip-r{justify-content:space-between;flex-direction:row-reverse}
+.gh .chips.n3 .chip-pts,.gh .chips.n4 .chip-pts{font-size:16px;line-height:1.1}
+.gh .chip-st svg{width:14px;height:14px}
+.gh .pts-float{right:28px;top:0}
+.gh .chips.n3 .pts-float,.gh .chips.n4 .pts-float{right:auto;left:26px;top:12px}
+.gh.mod .chips.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gh .chip2{gap:0;padding:4px 8px 9px 9px;border-radius:11px;flex:none;overflow:hidden}
+.gh .chip2-r{height:22px;gap:5px}
+.gh .chip2-sub{font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.gh .mini-btn{height:22px;padding:0 6px;font-size:11px;border-radius:7px}
+.gh-line{flex-shrink:0;padding:0 16px 8px}
+.gh-line .segs{height:4px}
+/* Fragekarte mit Regler rechts */
+.q-card{display:flex;align-items:stretch;gap:10px;padding:12px 8px 12px 16px}
+.q-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.q-cat{min-height:0;justify-content:flex-start;flex-wrap:wrap;margin-bottom:4px}
+.rail{position:relative;width:46px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:-8px 0;padding:6px 0;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;outline-offset:-2px;--rv:var(--text3)}
+.rail i{width:26px;flex:1 1 13px;max-height:18px;min-height:10px;border-radius:5px;background:rgba(127,127,127,.24);transition:background .12s}
+.rail i.on{background:var(--rv)}
+.rail.v1{--rv:var(--c2)}.rail.v2{--rv:#8ab17d}.rail.v3{--rv:var(--c3)}.rail.v4{--rv:var(--c4)}.rail.v5{--rv:var(--c5)}
+.rail-l{font-size:10px;line-height:1.2;color:var(--text3)}
+.rail-tip{display:none;position:absolute;right:46px;top:50%;transform:translateY(-50%);padding:6px 12px;border-radius:99px;background:var(--rv);color:#132028;font-size:14px;font-weight:800;white-space:nowrap;pointer-events:none;z-index:5;box-shadow:var(--shadow)}
+.rail.drag .rail-tip{display:block}
+/* Hinweisfeld: ohne Hinweis nur eine Zeile */
+.hintbox{padding:7px 12px 9px;gap:4px}
+.hintbox.empty{padding:6px 12px}
+.hb-top{min-height:26px}
+.hb-tab{width:26px;height:26px}
+.hb-text{min-height:0;font-size:16px;line-height:1.35}
+/* Antworten: kurze zu zweit nebeneinander, immer unten in Daumennähe */
+.answers.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.answers.two .ans{min-height:clamp(56px,8.4vh,72px);gap:9px;padding:6px 10px}
+.answers.two .ans-txt{min-width:0;overflow-wrap:break-word;line-height:1.2}
+.answers.two .ans-l{width:28px;height:28px}
+.answers.two .mkrs{right:6px;max-width:92%}
+.answers{padding-top:6px}
+/* Fußbereich */
+.actions.fixed .result.slim{flex:1;min-width:0}
+.btn-sq.factb{flex-direction:column;gap:0;width:calc(var(--btn-h) + 6px);font-size:11px;font-weight:800;color:var(--c3);border-color:var(--gold-line);background:var(--gold-bg)}
+.btn.btn-next{width:auto;flex-shrink:0;padding:0 16px;font-size:16px}
+.btn-sq.hreq.want{border-color:var(--c3);color:var(--c3);animation:urgeBtn 1.2s ease-in-out infinite}
+.actions-row .btn{min-width:0}
+/* Menü: Frage melden */
+.sheet-lab{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);padding:4px 12px 0}
+.mi-box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--text3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mi-box.on{background:var(--c4);border-color:var(--c4)}.sheet-item .mi-box svg{color:#132028}
+.sheet{max-height:92%;overflow-y:auto}.sheet-item{flex-shrink:0}
+/* Regeln und Übergang zu Frage 1 */
+.intro-in{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.howto-link{margin:2px auto 0;padding:8px 14px}
+.lobby-howto .howto-link{padding:6px 12px 6px 6px}
+.go{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.go-ic{width:64px;height:64px;border-radius:50%;background:var(--c2);color:#fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.an-go{animation:goIn .45s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes goIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+/* Viel Platz: Frage, Bild, Hinweis und Antworten größer */
+.roomy{--q-fs:clamp(19px,2.95vh,25px);--ans-fs:clamp(16px,2.2vh,19px)}
+.roomy .q-card{padding-top:16px;padding-bottom:16px}
+.roomy .hb-text{font-size:17.5px}
+.roomy .ans{min-height:clamp(46px,7vh,62px)}
+.roomy .answers.two .ans{min-height:clamp(60px,9.6vh,84px)}
+.roomy .q-withpic:not(.row){display:block}
+.roomy .q-withpic:not(.row) .q-pic{height:clamp(100px,19vh,170px);margin:2px 0 12px}
+/* Wird es eng: erst Abstände, dann Schrift, dann alles kompakt */
+.fit1 .body{gap:6px;padding-bottom:6px}
+.fit1 .q-card{padding-top:9px;padding-bottom:9px}
+.fit1 .ans{min-height:44px;padding-top:4px;padding-bottom:4px}
+.fit1 .answers{gap:6px}
+.fit1 .answers.two .ans{min-height:50px}
+.fit1 .hintbox{padding-top:4px;padding-bottom:6px;gap:2px}
+.fit2{--q-fs:16px;--ans-fs:15px}
+.fit2 .hb-text{font-size:14.5px;line-height:1.3}
+.fit2 .q-text{line-height:1.28}
+.fit2 .ans-txt{line-height:1.2}
+.fit3{--q-fs:15px;--ans-fs:14.5px;--btn-h:46px}
+.fit3 .ans{min-height:40px;gap:9px}.fit3 .ans-l{width:26px;height:26px;font-size:13px}
+.fit3 .answers.two .ans{min-height:44px}
+.fit3 .q-pic,.fit3 .q-withpic.row .q-pic{height:62px}
+.fit3 .hb-text{font-size:13.5px}
+.fit3 .prow{min-height:42px}.fit3 .judge{height:36px}
+.gh-sub.test{padding:0 5px;border-radius:5px;background:var(--c4);color:#132028;font-weight:800}

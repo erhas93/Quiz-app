@@ -4,7 +4,7 @@ import { db, ref, roomRef, roomPath, ROOM_ID, set, update, remove, runTransactio
 import { store, rerender } from "./store.js";
 import { DBG } from "./debug.js";
 import { loadPack } from "./packs.js";
-import { autoJudge, jokerOf, isHints, MAX_PLAYERS, activePlayers, computeResult, qCount, summary, moderatorOf, ranking, isDuel, duelOf, pickOf, isStartQ, opponentOf, nextPicker, DUEL_MAX, playOrder, freeCells, questionKey, statLabel, statCorrect, isFavFor, answerOf, betsOn, betsLeft, isYearQ } from "./model.js";
+import { autoJudge, jokerOf, isHints, MAX_PLAYERS, activePlayers, computeResult, qCount, summary, moderatorOf, ranking, isDuel, duelOf, pickOf, isStartQ, opponentOf, nextPicker, DUEL_MAX, playOrder, freeCells, questionKey, statLabel, roomState, statCorrect, isFavFor, answerOf, betsOn, betsLeft, isYearQ } from "./model.js";
 
 // Alle Aktionen hängen an einem Kontext (Identität, Datenbank, Raum). Die App nutzt den Hauptkontext,
 // die Test-Bots je einen eigenen mit eigener Anmeldung – so laufen sie über exakt dieselben Wege.
@@ -120,6 +120,7 @@ export function createActions(ctx) {
   async function leaveRoom() {
     try {
       await update(ctx.roomRef(), { [`players/${uid()}`]: null, [`presence/${uid()}`]: null });
+      update(ctx.ref(`roomIndex/${ctx.roomId}`), { [`on/${uid()}`]: null }).catch(() => {});
       DBG.log("leaveRoom");
     } catch (e) { fail("Verlassen fehlgeschlagen", e); }
   }
@@ -240,7 +241,7 @@ export function createActions(ctx) {
       if (!room.meta?.test) game.intro = true;
       const reset = {};
       for (const p of activePlayers(room)) Object.assign(reset, { [`players/${p.uid}/favCats`]: null, [`players/${p.uid}/favDone`]: p.local ? true : null, [`players/${p.uid}/pick`]: null });
-    for (const u of Object.keys(room.players || {})) reset[`players/${u}/unclear`] = null;
+      for (const u of Object.keys(room.players || {})) for (const k of ["unclear", "bad", "fb", "hintReq"]) reset[`players/${u}/${k}`] = null;
       await update(ctx.roomRef(), {
         ...reset,
         questions,
@@ -372,7 +373,19 @@ export function createActions(ctx) {
     } catch (e) { fail("Markierung nicht gespeichert", e); }
   }
 
-  // Feedback des Moderators: zu leicht / passt / zu schwer / fehlerhaft (umentscheiden möglich)
+  // „Enthält einen Fehler“: umschaltbar, zählt in fb/pfb.bad (wie die frühere Auswahl „Fehler“)
+  async function toggleBad(qi) {
+    const room = ctx.room(), me = room?.players?.[uid()];
+    const on = !!me?.bad?.["q" + qi], field = me?.role === "moderator" ? "fb" : "pfb";
+    try {
+      await set(ctx.roomRef(`players/${uid()}/bad/q${qi}`), on ? null : true);
+      const r = room?.meta?.test ? null : statRef(room, qi);
+      if (r) await runTransaction(r, cur => { const c = cur || { q: statLabel(room.questions[qi]) }; c[field] = c[field] || {}; c[field].bad = Math.max(0, (c[field].bad || 0) + (on ? -1 : 1)); return c; });
+      DBG.log("Fehler gemeldet", { qi, on: !on });
+    } catch (e) { fail("Meldung nicht gespeichert", e); }
+  }
+
+  // Schwierigkeit: easy / d2 / ok / d4 / hard = Stufen 1–5 des Reglers (umentscheiden und zurücknehmen möglich)
   // Moderator: room.feedback/{qi} → Statistik „fb“; Spieler: players/{uid}/fb/q{qi} → Statistik „pfb“
   async function giveFeedback(kind) {
     const room = ctx.room(), qi = room?.game?.qIndex;
@@ -450,7 +463,7 @@ export function createActions(ctx) {
       [`players/${p.uid}/ready`]: p.uid === ctx.room()?.meta?.hostUid && ctx.room()?.meta?.mode === "players",
       [`players/${p.uid}/favCats`]: null, [`players/${p.uid}/favDone`]: p.local ? true : null, [`players/${p.uid}/pick`]: null
     });
-    for (const u of Object.keys(ctx.room()?.players || {})) patch[`players/${u}/unclear`] = null;
+    for (const u of Object.keys(ctx.room()?.players || {})) for (const k of ["unclear", "bad", "fb", "hintReq"]) patch[`players/${u}/${k}`] = null;
     try { await update(ctx.roomRef(), patch); DBG.log("newRound"); } catch (e) { fail("Neue Runde fehlgeschlagen", e); }
   }
 
@@ -687,7 +700,7 @@ export function createActions(ctx) {
     const key = JSON.stringify(s);
     if (key === lastIndex) return;
     lastIndex = key;
-    set(ctx.ref(`roomIndex/${ctx.roomId}`), { ...s, updatedAt: serverTimestamp() }).catch(() => {});
+    update(ctx.ref(`roomIndex/${ctx.roomId}`), { ...s, updatedAt: serverTimestamp() }).catch(() => {});   // update: „on“/„offAt“ der Präsenz bleiben stehen
   }
 
   // Alte Räume aufräumen (ohne Server-Funktionen): beendete/abgebrochene nach 1 Tag löschen.
@@ -700,18 +713,20 @@ export function createActions(ctx) {
     const now = serverNow(), DAY = 864e5;
     for (const [id, r] of Object.entries(rooms)) {
       const age = now - (r?.updatedAt || 0);
+      // Rest eines gelöschten Raums (nur noch Präsenzangaben)
+      if (!r?.status) { if (!r?.on && now - (r?.offAt || 0) > DAY) remove(ctx.ref(`roomIndex/${id}`)).catch(() => {}); continue; }
       const done = r?.status === "finished" || r?.status === "abandoned" || r?.status === "none";
       if (done && age > DAY) {
         remove(ctx.ref(`rooms/${id}`)).then(() => remove(ctx.ref(`roomIndex/${id}`)))
           .then(() => DBG.log("Alter Raum gelöscht", id)).catch(e => DBG.log("Aufräumen verweigert", { id, e: e.message }));
-      } else if (!done && age > 7 * DAY) {
+      } else if (!done && (age > 7 * DAY || (r.offAt && roomState(r, now) === "gone"))) {
         update(ctx.ref(`rooms/${id}/meta`), { status: "abandoned", abandonedAt: now })
           .then(() => update(ctx.ref(`roomIndex/${id}`), { status: "abandoned", updatedAt: now })).catch(() => {});
       }
     }
   }
 
-  return { ackIntro, endIntro, requestHint, addLocalPlayer, removeLocalPlayer, modAnswer, setBets, toggleUnclear, nextHint, setDuelRule, setVersion, duelPickedDone, createRoom, joinAsPlayer, joinAsSpectator, joinAsModerator, markAbandoned, leaveRoom, setName, setReady, choosePack, setGameMode, setPickTimer, setFav, toggleFavCat, confirmFavs, startGame, reveal, giveFeedback, nextQuestion, newRound, judge, duelDraw, duelDrawDone, pickCell, requestPick, setPackPref, setTimer, grantJoker, setBonus, submitAnswer, autoJudgeAnswer, overrideJudgment, markNext, claimHost, resetRoom, syncIndex, cleanupRooms, lockAnswers, showAnswers, timerExpired, timerStart, timerPause, timerReset, useJoker };
+  return { ackIntro, endIntro, requestHint, addLocalPlayer, removeLocalPlayer, modAnswer, setBets, toggleUnclear, toggleBad, nextHint, setDuelRule, setVersion, duelPickedDone, createRoom, joinAsPlayer, joinAsSpectator, joinAsModerator, markAbandoned, leaveRoom, setName, setReady, choosePack, setGameMode, setPickTimer, setFav, toggleFavCat, confirmFavs, startGame, reveal, giveFeedback, nextQuestion, newRound, judge, duelDraw, duelDrawDone, pickCell, requestPick, setPackPref, setTimer, grantJoker, setBonus, submitAnswer, autoJudgeAnswer, overrideJudgment, markNext, claimHost, resetRoom, syncIndex, cleanupRooms, lockAnswers, showAnswers, timerExpired, timerStart, timerPause, timerReset, useJoker };
 }
 
 const main = createActions({
@@ -731,4 +746,4 @@ const main = createActions({
     store.local.name = name;
   }
 });
-export const { ackIntro, endIntro, requestHint, addLocalPlayer, removeLocalPlayer, modAnswer, setBets, toggleUnclear, nextHint, setDuelRule, setVersion, duelPickedDone, createRoom, joinAsPlayer, joinAsSpectator, joinAsModerator, markAbandoned, leaveRoom, setName, setReady, choosePack, setGameMode, setPickTimer, setFav, toggleFavCat, confirmFavs, startGame, reveal, giveFeedback, nextQuestion, newRound, judge, duelDraw, duelDrawDone, pickCell, requestPick, setPackPref, setTimer, grantJoker, setBonus, submitAnswer, autoJudgeAnswer, overrideJudgment, markNext, claimHost, resetRoom, syncIndex, cleanupRooms, lockAnswers, showAnswers, timerExpired, timerStart, timerPause, timerReset, useJoker } = main;
+export const { ackIntro, endIntro, requestHint, addLocalPlayer, removeLocalPlayer, modAnswer, setBets, toggleUnclear, toggleBad, nextHint, setDuelRule, setVersion, duelPickedDone, createRoom, joinAsPlayer, joinAsSpectator, joinAsModerator, markAbandoned, leaveRoom, setName, setReady, choosePack, setGameMode, setPickTimer, setFav, toggleFavCat, confirmFavs, startGame, reveal, giveFeedback, nextQuestion, newRound, judge, duelDraw, duelDrawDone, pickCell, requestPick, setPackPref, setTimer, grantJoker, setBonus, submitAnswer, autoJudgeAnswer, overrideJudgment, markNext, claimHost, resetRoom, syncIndex, cleanupRooms, lockAnswers, showAnswers, timerExpired, timerStart, timerPause, timerReset, useJoker } = main;

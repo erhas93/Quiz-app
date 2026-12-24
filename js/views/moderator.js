@@ -1,6 +1,6 @@
 // Moderatoransicht während der Partie
 import { isSingle, betsOn, betsLeft, hiddenFor, fmtNum, isYearQ, esc, activePlayers, answersFor, answeredCount, isOpenType, judgmentOf, unjudgedCount, qCount, fmtMs, verdictOf, estimateByDistance, isDuel, playOrder, isHints, hintLevel, hintPoints, HINT_MAX } from "../model.js";
-import { unclearBtn, hintsBlock, gameHeader, questionCard, factPanel, L, shortName, formatValue, standing, ICON } from "./common.js";
+import { rateRail, factButton, shortAnswers, hintsBlock, gameHeader, questionCard, factPanel, L, shortName, formatValue, standing, ICON } from "./common.js";
 import { an, animKey, hk } from "./anim.js";
 import { duelStakeLine, duelOutcome } from "./duel.js";
 
@@ -51,15 +51,14 @@ export function modGameView(s, me) {
   let body = "";
   // Feste Reihenfolge wie beim Spieler; das Duell-Ergebnis steht unten in der Hinweiszeile
   if (duel) body += duelStakeLine(room, qi, null);
-  body += questionCard(q, { room, factOn: phase === "shown" || revealed, picRow: true });
+  body += questionCard(q, { room, picRow: true, rate: rateRail(room, qi, s.uid, s.local.rate?.qi === qi ? s.local.rate.v : null) });
   body += hintsBlock(room, q, { all: true, local: s.local });
-  body += unclearBtn(room, qi, s.uid);
 
   const entry = isSingle(room) && (phase === "answering" || phase === "locked");
   if (entry && !isOpenType(q)) body += entryCard(s, room, q, qi);
   if (!isOpenType(q)) {
     // Markierungen zeigen live, wer was gewählt hat
-    body += `<div class="answers">${q.a.map((txt, i) => {
+    body += `<div class="spacer"></div><div class="answers${shortAnswers(q) ? " two" : ""}">${q.a.map((txt, i) => {
       const who = players.filter(p => answers[p.uid]?.value === i);
       const cls = ["ans", i === q.r ? "correct" : who.length ? "wrong" : "", "an-ain"];
       const mk = who.length ? `<span class="mkrs">${who.map(p => `<span class="mkr an-chk"${an(K + ":mk:" + p.uid)}>${shortName(p.name)}${revealed && answers[p.uid]?.b ? " 🎯" : ""}</span>`).join("")}</span>` : "";
@@ -121,11 +120,12 @@ export function modGameView(s, me) {
         + (t.pauseLeft != null ? `<button class="btn-sq" data-act="timerReset" aria-label="Timer zurücksetzen">${ICON.reset()}</button>` : "");
   }
 
-  // Feedback-Zeile unten im Inhalt (nicht im Fußbereich, der hat eine feste Höhe)
+  const unc = Object.values(room.players || {}).filter(p => p?.role !== "moderator" && p?.unclear?.["q" + qi]).length;
+  if (unc) note = `❓ Für ${unc === 1 ? "einen Spieler" : unc + " Spieler"} unverständlich${note ? " · " + note : ""}`;
   return `<div class="screen">
     ${gameHeader(s, "mod")}
-    <div class="body">${body}<div class="spacer"></div></div>
-    <div class="actions fixed"><div class="foot-note an-note"${an(K + ":n:" + hk(note))}>${note}</div><div class="fslot"><div class="actions-row an-up"${an(K + ":slot:" + phase)}>${timerBtns}${action}</div></div></div>
+    <div class="body">${body}${isOpenType(q) ? `<div class="spacer"></div>` : ""}</div>
+    <div class="actions fixed"><div class="foot-note an-note"${an(K + ":n:" + hk(note))}>${note}</div><div class="fslot"><div class="actions-row an-up"${an(K + ":slot:" + phase)}>${timerBtns}${phase === "shown" || revealed ? factButton(q) : ""}${action}</div></div></div>
     ${fact}
   </div>`;
 }

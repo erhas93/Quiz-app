@@ -16,7 +16,9 @@ export const activePlayers = room => playersOf(room).filter(p => p.role === "pla
 export const spectatorsOf = room => playersOf(room).filter(p => p.role === "spectator");
 
 // Zeitgrenzen
-export const ABANDON_MS = 10 * 60 * 1000;   // alle offline → Partie gilt als abgebrochen
+export const HIDE_SOLO_MS = 3 * 60 * 1000;  // Einzelspieler offline → Raum verschwindet aus der Übersicht
+export const HIDE_MS = 5 * 60 * 1000;       // mehrere, alle offline → dito
+export const ABANDON_MS = 30 * 60 * 1000;   // so lange kann man noch zurückkommen, danach gilt die Partie als abgebrochen
 export const MOD_AWAY_MS = 60 * 1000;       // Moderator offline → Übernahme möglich
 
 // Letzte bekannte Aktivität im Raum
@@ -26,6 +28,17 @@ export function lastActivity(room) {
   return t;
 }
 export const anyoneOnline = room => Object.values(room?.presence || {}).some(p => p?.online);
+
+// Raumliste: on = { uid: true } der gerade verbundenen Geräte, offAt = zuletzt hat jemand die Verbindung verloren.
+// Einer online genügt, damit der Raum offen bleibt. Räume älterer App-Versionen haben diese Angaben nicht (30 min seit der letzten Änderung).
+export function roomState(r, now) {
+  const open = r?.status === "lobby" || r?.status === "running";
+  if (!open) return "closed";
+  if (r.on && Object.keys(r.on).length) return now - (r.updatedAt || 0) < 6 * 3600e3 ? "live" : "gone";
+  const away = now - (r.offAt || r.updatedAt || 0);
+  if (!r.offAt) return away < ABANDON_MS ? "live" : "gone";
+  return away < ((r.playerNames || []).length <= 1 ? HIDE_SOLO_MS : HIDE_MS) ? "live" : away < ABANDON_MS ? "resume" : "gone";
+}
 
 // Laufende oder offene Partie, in der seit ABANDON_MS niemand mehr online war
 export function isStale(room, now) {

@@ -16,7 +16,7 @@ import { tick as botTick, startBotClock, createTestRoom, botModActions, ownerSte
 // Lobby-Steuerung: im Testraum „Ich spiele“ laufen die Einstellungen über den Bot-Moderator
 const C = () => botModActions() || A;
 import { overviewView } from "./views/overview.js";
-import { ICON } from "./views/common.js";
+import { ICON, RATE, RATE_TXT, myRating, reportItems } from "./views/common.js";
 import { vibrate, keepAwake, share, initNative, isApp, setBarStyle } from "./native.js";
 import { homeView } from "./views/home.js";
 import { modLobbyView, playerLobbyView, spectatorLobbyView } from "./views/lobby.js";
@@ -124,7 +124,7 @@ function render(s) {
 function banners(s) {
   let h = "";
   if (s.loaded && !s.connected) h += `<div class="banner warn">Verbindung getrennt – verbinde neu …</div>`;
-  if (ROOM_ID && testOf(s.room)) h += `<div class="test-badge">Testraum</div>`;
+  if (ROOM_ID && testOf(s.room) && !(s.room?.meta?.status === "running" && ["answering", "locked", "shown", "revealed"].includes(s.room.game?.phase))) h += `<div class="test-badge">Testraum</div>`;
   if (s.local.update) h += `<div class="banner warn"><span>Neue Version ${esc(s.local.update)} verfügbar</span><button data-act="reload">Neu laden</button></div>`;
   else if (ROOM_ID && s.room?.players) {
     const odd = Object.entries(s.room.players).filter(([u, p]) => p?.v && p.v !== VERSION && p.role !== "spectator" && !p.left).map(([, p]) => `${esc(p.name)} (${esc(p.v)})`);
@@ -139,6 +139,8 @@ function menuSheet(s) {
   const light = document.documentElement.getAttribute("data-theme") === "light";
   return `<div class="sheet-bg" data-act="closeMenu"><div class="sheet" role="dialog" aria-label="Menü">
     <div class="sheet-grip"></div>
+    ${reportItems(s.room, s.room?.game?.qIndex, s.uid)}
+    ${s.room?.game && s.room?.meta?.status === "running" ? `<button class="sheet-item" data-act="howto">${ICON.bulb(22)}So läuft's – Regeln</button>` : ""}
     <button class="sheet-item" data-act="theme">${ICON.theme()}${light ? "Dunkles Design" : "Helles Design"}</button>
     <button class="sheet-item browser-only" data-act="fullscreen">${ICON.full()}Vollbild</button>
     <button class="sheet-item" data-act="stats">${ICON.search()}Statistik</button>
@@ -155,6 +157,7 @@ const once = new Set();   // Automatik-Schritte nur einmal je Schlüssel auslös
 // Schlüssel pro Runde: nach „Neue Runde“ im selben Raum gibt es dieselben Fragenummern wieder
 const roundKey = room => `${room?.meta?.createdAt}:${room?.meta?.startedAt || 0}`;
 
+const INTRO_OUT_MS = 1600;   // so lange steht „Alle bereit“, bevor die erste Frage kommt
 function doOnce(key, fn, delay = 0) {
   if (once.has(key)) return;
   once.add(key);
@@ -162,6 +165,7 @@ function doOnce(key, fn, delay = 0) {
 }
 function afterRender(s, key) {
   runAnims($("app"));
+  fitScreen(s);
   requestAnimationFrame(updateMore);
   if (key !== "loading") hideSplash();
   // eigene App-Version im Raum vermerken
@@ -221,7 +225,7 @@ function afterRender(s, key) {
 
   // Automatisch sperren, sobald alle eingeloggt haben (Moderator bzw. Host)
   // automatisch sperren, sobald alle eingeloggt sind – nicht im Hinweis-Modus (dort entscheidet der Moderator)
-  if (steers && room.meta?.status === "running" && g?.phase === "answering" && room.settings?.game !== "hints" && allAnswered(room, free)) {
+  if (steers && room.meta?.status === "running" && g?.phase === "answering" && room.settings?.game !== "hints" && allAnswered(room)) {
     const k = `${roundKey(room)}:${g.qIndex}`;
     if (lockRequested !== k) { lockRequested = k; A.lockAnswers(g.qIndex); }
   }
@@ -234,7 +238,8 @@ function afterRender(s, key) {
   // Kurzanleitung: wenn alle Spieler mit eigenem Gerät „Verstanden“ gedrückt haben, startet die Steuerung die Partie
   if (steers && room.meta?.status === "running" && g?.intro) {
     const ps = activePlayers(room).filter(p => !p.local);
-    if (ps.every(p => room.players?.[p.uid]?.introOk === (g.startedAt || 0))) doOnce(`intro:${roundKey(room)}`, () => A.endIntro(), 700);
+    // „Nur ein Gerät“: niemand bestätigt selbst, der Moderator startet per Knopf
+    if (ps.length && ps.every(p => room.players?.[p.uid]?.introOk === (g.startedAt || 0))) doOnce(`intro:${roundKey(room)}`, () => A.endIntro(), INTRO_OUT_MS);
   }
   // Hinweis-Modus ohne Moderator: neuer Hinweis, sobald alle Wartenden ihn angefordert haben
   if (isHost && room.meta?.status === "running" && g?.phase === "answering" && isHints(room) && isFree(room) && (g.hint || 0) < HINT_MAX) {
@@ -246,6 +251,13 @@ function afterRender(s, key) {
     const qi = g.qIndex, all = activePlayers(room).every(p => answerOf(room, qi, p.uid));
     if (g.phase === "locked" || (g.phase === "answering" && all && !g.intro)) doOnce(`show:${roundKey(room)}:${qi}`, () => A.showAnswers(qi), 600);
   }
+  // Mitspieler möchte einen Hinweis und wartet auf mich: kurz vibrieren
+  if (free && g?.phase === "answering" && !g.intro && isHints(room) && (g.hint || 0) < HINT_MAX && me?.role === "player") {
+    const w = hintWaiting(room);
+    if (w.some(p => p.uid === s.uid) && !hintReqOf(room, s.uid) && w.some(p => hintReqOf(room, p.uid))) doOnce(`want:${roundKey(room)}:${g.qIndex}:${g.hint || 0}`, () => vibrate([40, 60, 40]));
+  }
+  // Raum merken: aus der Übersicht kann dieses Gerät 30 Minuten lang zurück
+  if (me && ["lobby", "running"].includes(room?.meta?.status)) doOnce("last:" + ROOM_ID, () => { try { localStorage.setItem("quiz.v4.lastRoom", ROOM_ID); } catch {} });
   // Letzter ohne Antwort: kurz vibrieren
   if (g?.phase === "answering" && !g.intro && room.players?.[s.uid]?.role === "player" && !answerOf(room, g.qIndex, s.uid)) {
     const ps = activePlayers(room);
@@ -347,6 +359,71 @@ function duelTick(s, room, g) {
   }
 }
 
+// ── Eine Frage, ein Bildschirm: passt der Inhalt nicht, erst Abstände (fit1), dann Schrift (fit2), dann Bild und Knöpfe (fit3) verkleinern.
+// Ist viel Platz, wird umgekehrt alles etwas größer (roomy). Innerhalb einer Frage wird es nie wieder größer, damit nichts hin und her springt.
+let fitKey = "", fitLvl = 0;
+function fitScreen(s) {
+  const scr = document.querySelector("#app .screen"), body = scr?.querySelector(".body");
+  if (!body || !scr.querySelector(".q-card")) { fitKey = ""; return; }
+  const k = `${roundKey(s.room)}:${s.room?.game?.qIndex}:${innerWidth}x${innerHeight}`;
+  if (k !== fitKey) { fitKey = k; fitLvl = -1; }
+  const set = l => { scr.classList.toggle("roomy", l < 0); for (let i = 1; i <= 3; i++) scr.classList.toggle("fit" + i, l >= i); };
+  set(fitLvl);
+  // Viel Platz (-1): größere Schrift und Bilder – aber nur, wenn auch noch Hinweise bzw. die Antworten der anderen darunter passen
+  if (fitLvl < 0) {
+    const free = body.querySelector(".spacer")?.offsetHeight ?? 0;
+    const open = isOpenType(s.room?.questions?.[s.room?.game?.qIndex]);
+    const need = (isHints(s.room) && (s.room.game?.hint || 0) < HINT_MAX && s.room.game?.phase === "answering" ? 70 : 0) + (open && !body.querySelector(".prow") ? 62 * activePlayers(s.room).length : 0) + 8;
+    if (body.scrollHeight > body.clientHeight + 1 || free < need) set(fitLvl = 0);
+  }
+  while (fitLvl < 3 && body.scrollHeight > body.clientHeight + 1) set(++fitLvl);
+}
+window.addEventListener("resize", () => requestAnimationFrame(() => fitScreen(store)));
+
+// ── Schwierigkeits-Regler: ziehen oder tippen ──
+let railDrag = null;
+const railLevel = (el, y) => { const d = [...el.querySelectorAll("i")], a = d[0].getBoundingClientRect().top, z = d[4].getBoundingClientRect().bottom; return Math.max(1, Math.min(5, 5 - Math.floor((y - a) / ((z - a) / 5)))); };
+function railShow(v, tip) {
+  const el = document.querySelector("#app .rail"); if (!el) return;
+  el.className = `rail v${v}${tip ? " drag" : ""}`;
+  el.querySelectorAll("i").forEach((d, i) => d.classList.toggle("on", 5 - i <= v));
+  el.querySelector(".rail-tip").textContent = RATE_TXT[v];
+}
+function railSave(v) {
+  const qi = store.room?.game?.qIndex, cur = myRating(store.room, qi, store.uid);
+  if (v === cur) return;
+  store.local.rate = { qi, v };
+  A.giveFeedback(RATE[v || cur]).finally(() => { if (store.local.rate?.qi === qi) store.local.rate = null; rerender(); });
+}
+document.addEventListener("pointerdown", e => {
+  const el = e.target.closest?.(".rail"); if (!el) return;
+  e.preventDefault();
+  const qi = store.room?.game?.qIndex, v = railLevel(el, e.clientY);
+  railDrag = { qi, id: e.pointerId, start: myRating(store.room, qi, store.uid), first: v, v, moved: false };
+  store.local.rate = { qi, v };
+  railShow(v, true); vibrate(8);
+});
+document.addEventListener("pointermove", e => {
+  if (!railDrag || e.pointerId !== railDrag.id) return;
+  const el = document.querySelector("#app .rail"); if (!el) return;
+  const v = railLevel(el, e.clientY);
+  if (v !== railDrag.v) { railDrag.v = v; railDrag.moved = true; store.local.rate = { qi: railDrag.qi, v }; railShow(v, true); vibrate(8); }
+});
+for (const t of ["pointerup", "pointercancel"]) document.addEventListener(t, e => {
+  if (!railDrag || e.pointerId !== railDrag.id) return;
+  const d = railDrag; railDrag = null; store.local.rate = null;
+  if (t === "pointercancel" || d.qi !== store.room?.game?.qIndex) return rerender();
+  const v = !d.moved && d.first === d.start ? 0 : d.v;   // auf die eigene Stufe tippen = zurücknehmen
+  railShow(v, false);
+  railSave(v); rerender();
+});
+document.addEventListener("keydown", e => {
+  if (!e.target.classList?.contains("rail") || !["ArrowUp", "ArrowDown"].includes(e.key)) return;
+  e.preventDefault();
+  const cur = myRating(store.room, store.room?.game?.qIndex, store.uid);
+  railSave(Math.max(1, Math.min(5, (cur || 3) + (e.key === "ArrowUp" ? 1 : -1))));
+});
+
 // ── Scroll-Hinweis: farbiger Verlauf + Pfeil am unteren Rand, solange unten noch etwas kommt ──
 function updateMore() {
   document.querySelectorAll("#app .body").forEach(el => {
@@ -445,7 +522,7 @@ const handlers = {
   requestHint: () => { A.requestHint(); vibrate(15); },
   ackIntro: () => { markCombo(store.room); A.ackIntro(); vibrate(15); },
   endIntro: () => { markCombo(store.room); C().endIntro(); },
-  howtoFull: () => setLocal({ howtoFull: true }),
+  howtoFull: (el) => setLocal({ howtoFull: el.dataset.arg }),
   howto: () => setLocal({ howto: !store.local.howto, menu: false }),
   howtoBg: (el, e) => { if (e.target === el) setLocal({ howto: false }); },
   // Nur ein Gerät
@@ -533,7 +610,7 @@ const handlers = {
   confirmFavs: () => A.confirmFavs(true),
   unconfirmFavs: () => A.confirmFavs(false),
   duelDraw: (el) => { el.disabled = true; A.duelDraw(); },
-  feedback: (el) => A.giveFeedback(el.dataset.arg),
+  badQ: () => A.toggleBad(store.room.game.qIndex),
   unclear: () => A.toggleUnclear(store.room.game.qIndex),
   nextHint: (el) => { el.disabled = true; A.nextHint(store.room.game.qIndex); },
   releaseQ: (el) => { el.disabled = true; A.duelPickedDone(); },
