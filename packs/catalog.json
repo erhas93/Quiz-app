@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T14:08:19.441Z",
+  "generated": "2026-12-30T14:09:02.384Z",
   "packs": [
     {
       "id": "allgemeinwissen-vi",
@@ -65,7 +65,7 @@
         "open": 1
       },
       "hash": "150f96ac4e",
-      "updated": null,
+      "updated": "2026-12-30T15:08:32+01:00",
       "warnings": 0
     },
     {
@@ -231,7 +231,7 @@
         "open": 2
       },
       "hash": "fa90554d19",
-      "updated": null,
+      "updated": "2026-12-30T15:08:32+01:00",
       "warnings": 0
     },
     {
@@ -278,7 +278,7 @@
         "open": 2
       },
       "hash": "747c0907f4",
-      "updated": null,
+      "updated": "2026-12-30T15:08:32+01:00",
       "warnings": 0
     },
     {
@@ -370,7 +370,7 @@
         "open": 1
       },
       "hash": "126b72a394",
-      "updated": "2026-11-14T11:55:12+01:00",
+      "updated": "2026-07-14T13:03:08+02:00",
       "warnings": 0
     },
     {
