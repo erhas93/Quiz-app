@@ -1,0 +1,198 @@
+{
+  "name": "Glaube, Götter & große Fragen",
+  "emoji": "🕊️",
+  "questions": [
+    {
+      "q": "In welcher Stadt steht die Kaaba, zu der Muslime aus aller Welt pilgern?",
+      "answer": "Mekka",
+      "alt": [
+        "Mecca",
+        "Makkah",
+        "Mekkah",
+        "Meka"
+      ],
+      "type": "open",
+      "fact": "Wer gesund ist und es sich leisten kann, soll einmal im Leben nach Mekka reisen. Alle Pilger tragen dort schlichte Kleidung, die Männer zwei weiße Tücher. So sieht man nicht, wer reich und wer arm ist. Wo im Alltag sind wir wirklich einmal alle gleich?",
+      "cat": "Religionen"
+    },
+    {
+      "q": "Welches Tier gilt vielen Hindus als heilig?",
+      "a": [
+        "Das Kamel",
+        "Die Ziege",
+        "Die Kuh",
+        "Die Katze"
+      ],
+      "type": "mc",
+      "fact": "Die Kuh steht für Leben und Fürsorge, weil sie Milch gibt und auf dem Feld hilft. In vielen indischen Bundesstaaten ist das Schlachten verboten oder stark eingeschränkt. Bei uns sind Hunde tabu und Schweine nicht. Wer legt eigentlich fest, welche Tiere man isst?",
+      "cat": "Religionen",
+      "r": 2
+    },
+    {
+      "q": "Welches Sprichwort drückt die „Goldene Regel“ aus?",
+      "a": [
+        "Was du nicht willst, das man dir tu",
+        "Wer zuerst kommt, mahlt zuerst",
+        "Der Zweck heiligt die Mittel",
+        "Jeder ist sich selbst der Nächste"
+      ],
+      "type": "mc",
+      "fact": "Fast dieselbe Regel findet sich im Christentum, im Judentum, im Islam, im Buddhismus und bei Konfuzius. Einen Haken hat sie: Vielleicht möchte der andere ja etwas ganz anderes als du. Reicht die Regel trotzdem, um gut zu leben?",
+      "cat": "Ethik",
+      "r": 0
+    },
+    {
+      "q": "Welche drei Religionen berufen sich alle auf Abraham?",
+      "a": [
+        "Christentum, Islam, Hinduismus",
+        "Judentum, Hinduismus, Islam",
+        "Buddhismus, Christentum, Islam",
+        "Judentum, Christentum, Islam"
+      ],
+      "type": "mc",
+      "fact": "Abraham heißt im Islam Ibrahim. Alle drei Religionen kennen auch Mose und Noah, und Jesus gilt im Islam als wichtiger Prophet. Warum fallen uns trotzdem meist zuerst die Unterschiede ein?",
+      "cat": "Religionen",
+      "r": 3
+    },
+    {
+      "q": "Von wem soll der Satz „Ich weiß, dass ich nichts weiß“ stammen?",
+      "a": [
+        "Julius Cäsar",
+        "Sokrates",
+        "Archimedes",
+        "Homer"
+      ],
+      "type": "mc",
+      "fact": "Sokrates hat nichts aufgeschrieben, wir kennen ihn vor allem durch seinen Schüler Platon. Wörtlich steht der Satz auch dort nicht. Gemeint ist: Wer seine Lücken kennt, ist klüger als jemand, der sich für allwissend hält. Bei welchem Thema merkst du das selbst?",
+      "cat": "Philosophie",
+      "r": 1
+    },
+    {
+      "q": "Welche beiden Lebensmittel dürfen nach den jüdischen Speiseregeln nicht zusammen gegessen werden?",
+      "a": [
+        "Fleisch und Milch",
+        "Fisch und Brot",
+        "Käse und Wein",
+        "Eier und Honig"
+      ],
+      "type": "mc",
+      "fact": "Ein Cheeseburger mit echtem Fleisch und echtem Käse ist deshalb nicht koscher. Viele fromme Familien haben sogar getrenntes Geschirr. Grundlage ist ein Satz der Bibel über das Böcklein und die Milch seiner Mutter. Können feste Regeln den Alltag auch leichter machen?",
+      "cat": "Religionen",
+      "r": 0
+    },
+    {
+      "q": "Warum fällt der Fastenmonat Ramadan mal in den Sommer und mal in den Winter?",
+      "a": [
+        "Er richtet sich nach der Ernte",
+        "Er wird jedes Jahr ausgelost",
+        "Er wechselt mit dem Wetter",
+        "Er folgt dem Mondkalender"
+      ],
+      "type": "mc",
+      "fact": "Das Mondjahr ist rund elf Tage kürzer als unser Sonnenjahr. So wandert der Ramadan in etwa 33 Jahren einmal durch alle Jahreszeiten. Gefastet wird von der Morgendämmerung bis zum Sonnenuntergang – im Sommer sind das im Norden sehr lange Tage.",
+      "cat": "Religionen",
+      "r": 3
+    },
+    {
+      "q": "Aus welchen Verhältnissen kam Buddha der Überlieferung nach?",
+      "a": [
+        "Er war ein Bettlerkind",
+        "Er war ein Bauernsohn",
+        "Er war ein Fürstensohn",
+        "Er war ein Seemann"
+      ],
+      "type": "mc",
+      "fact": "Siddhartha Gautama soll im Luxus aufgewachsen sein. Als er zum ersten Mal Alter, Krankheit und Tod sah, ließ er alles zurück. Später lehrte er einen mittleren Weg zwischen Überfluss und Verzicht. Wie viel Besitz macht zufrieden – und ab wann belastet er?",
+      "cat": "Religionen",
+      "r": 2
+    },
+    {
+      "q": "Der Mathematiker Blaise Pascal empfahl eine Wette, bei der man kaum verlieren, aber alles gewinnen könne. Worauf?",
+      "a": [
+        "Dass die Erde rund ist",
+        "Dass Gott existiert",
+        "Dass jeder sterben muss",
+        "Dass Geld glücklich macht"
+      ],
+      "type": "mc",
+      "fact": "Pascals Gedanke (Pascal's Wager): Gibt es Gott, gewinnt der Gläubige unendlich viel. Gibt es ihn nicht, hat er wenig verloren. Kritiker fragen: Welchen Gott soll man wählen? Und kann man sich überhaupt entscheiden, etwas zu glauben?",
+      "cat": "Philosophie",
+      "r": 1
+    },
+    {
+      "q": "Welches Küchengerät trägt der Österreicher Niko Alm auf seinem Führerscheinfoto von 2011 auf dem Kopf?",
+      "answer": "Nudelsieb",
+      "alt": [
+        "Sieb",
+        "Ein Nudelsieb",
+        "Küchensieb",
+        "Abtropfsieb",
+        "Seiher",
+        "Nudelseiher"
+      ],
+      "type": "open",
+      "fact": "Alm berief sich auf die „Kirche des Fliegenden Spaghettimonsters“ (Flying Spaghetti Monster), eine Religionsparodie von 2005. Die Polizei erklärte allerdings, für das Foto zähle nur, dass das ganze Gesicht erkennbar ist. Ab wann ist eine Religion eigentlich eine Religion?",
+      "cat": "Bräuche"
+    },
+    {
+      "q": "Im Jahr 2020 waren rund 29 Prozent der Menschheit Christen. Wie viel Prozent gehörten gar keiner Religion an?",
+      "answer": 24,
+      "tol": 4,
+      "type": "estimate",
+      "fact": "Das US-Institut Pew Research Center kam auf gut 24 Prozent. Das ist die drittgrößte Gruppe nach Christen und Muslimen, und rund zwei Drittel dieser Menschen leben in China. Keiner Religion anzugehören heißt aber nicht unbedingt, an gar nichts zu glauben.",
+      "cat": "Religionen"
+    },
+    {
+      "q": "Der Philosoph Epikur meinte, der Tod gehe uns nichts an. Warum?",
+      "a": [
+        "Weil die Seele weiterlebt",
+        "Weil die Götter gnädig sind",
+        "Weil wir wiedergeboren werden",
+        "Weil wir ihn nicht erleben"
+      ],
+      "type": "mc",
+      "fact": "Epikurs Gedanke: Solange wir da sind, ist der Tod nicht da, und wenn er da ist, sind wir es nicht mehr. Er lebte um 300 v. Chr. und empfahl Freundschaft und einfache Freuden. Beruhigt dich das Argument – oder fehlt darin etwas?",
+      "cat": "Philosophie",
+      "r": 3
+    },
+    {
+      "q": "Bertrand Russell sagte: Niemand kann widerlegen, dass zwischen Erde und Mars eine winzige Teekanne kreist. Was wollte er damit zeigen?",
+      "a": [
+        "Wer behauptet, muss belegen",
+        "Im All ist alles möglich",
+        "Teleskope sind zu schwach",
+        "Jeder Glaube ist wahr"
+      ],
+      "type": "mc",
+      "fact": "„Russells Teekanne“ (Russell's teapot) dreht die Beweislast um: Dass etwas nicht widerlegt ist, macht es noch nicht wahr. Russell zielte damit auf die Religion. Gläubige halten dagegen, dass Glaube gar kein Beweis sein will. Wo endet Wissen, und wo beginnt Vertrauen?",
+      "cat": "Philosophie",
+      "r": 0
+    },
+    {
+      "q": "Wenn Gott gut und allmächtig ist, warum gibt es dann Leid? Wie nennt man diese alte Streitfrage?",
+      "a": [
+        "Theokratie",
+        "Theodizee",
+        "Ökumene",
+        "Askese"
+      ],
+      "type": "mc",
+      "fact": "Den Begriff prägte Gottfried Wilhelm Leibniz 1710. Er hielt unsere Welt für die beste aller möglichen. Nach dem Erdbeben von Lissabon 1755 verspottete Voltaire diese Idee. Manche antworten: Ohne die Möglichkeit zum Bösen gäbe es keinen freien Willen. Überzeugt dich das?",
+      "cat": "Philosophie",
+      "r": 1
+    },
+    {
+      "q": "Der Philosoph John Rawls wollte gerechte Regeln für eine Gesellschaft finden. Was dürften die Menschen beim Aushandeln nicht wissen?",
+      "a": [
+        "Welche Sprache man spricht",
+        "Wie viele daran mitwirken",
+        "Welchen Platz sie darin haben",
+        "Wann die Regeln gelten"
+      ],
+      "type": "mc",
+      "fact": "Rawls nannte das 1971 den „Schleier des Nichtwissens“ (Veil of Ignorance). Wer nicht weiß, ob er reich oder arm, gesund oder krank sein wird, denkt an alle. Welche Steuern oder welche Krankenversicherung würdest du hinter diesem Schleier wählen?",
+      "cat": "Ethik",
+      "r": 2
+    }
+  ]
+}

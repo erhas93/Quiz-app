@@ -1,0 +1,255 @@
+{
+  "name": "Hinweise: Glaube & große Fragen",
+  "emoji": "🕯️",
+  "mode": "hints",
+  "questions": [
+    {
+      "q": "Welches Fest feiern Hindus mit unzähligen kleinen Öllampen als Sieg des Lichts über die Dunkelheit?",
+      "a": [
+        "Holi",
+        "Diwali",
+        "Kumbh Mela",
+        "Pongal"
+      ],
+      "type": "mc",
+      "fact": "Diwali dauert meist fünf Tage, mit Lampen, Süßigkeiten und Feuerwerk. Lichterfeste in der dunklen Jahreszeit gibt es auch anderswo, etwa Chanukka im Judentum oder den Advent. Warum brauchen Menschen offenbar überall Licht, wenn die Tage kurz werden?",
+      "hints": [
+        "Auch Sikhs und Jains feiern an diesen Tagen.",
+        "Es liegt im Oktober oder November.",
+        "Der Name kommt aus dem Sanskrit und bedeutet etwa „Lichterreihe“."
+      ],
+      "r": 1
+    },
+    {
+      "q": "Wonach richtet sich, an welchem Sonntag Ostern gefeiert wird?",
+      "a": [
+        "Nach dem Wetter",
+        "Nach dem Papst",
+        "Nach dem 1. April",
+        "Nach dem Mond"
+      ],
+      "type": "mc",
+      "fact": "Ostern ist der erste Sonntag nach dem ersten Vollmond im Frühling und liegt zwischen dem 22. März und dem 25. April. Die Kirche rechnet dabei mit einer festen Formel, nicht mit dem Blick zum Himmel. Auch das jüdische Pessachfest hängt an diesem Vollmond.",
+      "hints": [
+        "Der Termin kann um rund fünf Wochen schwanken.",
+        "Man kann ihn für viele Jahre im Voraus berechnen.",
+        "Entscheidend ist eine besonders helle Nacht nach dem Frühlingsanfang."
+      ],
+      "r": 3
+    },
+    {
+      "q": "Welcher Wochentag ist im Englischen nach dem Gott Wodan (Odin) benannt, im Deutschen aber nicht mehr?",
+      "a": [
+        "Mittwoch",
+        "Dienstag",
+        "Donnerstag",
+        "Samstag"
+      ],
+      "type": "mc",
+      "fact": "Wednesday ist „Wodans Tag“. Im Deutschen setzte sich das neutrale Wort „Mittwoch“ durch, vermutlich auch, weil der Name des Gottes der Kirche nicht gefiel. Donnerstag erinnert dagegen bis heute an Donar, also Thor. Alte Götter stecken noch in unserem Kalender.",
+      "hints": [
+        "Bei den Römern gehörte der Tag dem Gott Merkur.",
+        "Im englischen Namen steckt ein Buchstabe, den man nicht spricht.",
+        "Der deutsche Name beschreibt nur, wo der Tag in der Woche liegt."
+      ],
+      "r": 0
+    },
+    {
+      "q": "In Platons Höhlengleichnis sind Menschen ihr Leben lang in einer Höhle gefesselt. Was halten sie für die ganze Wirklichkeit?",
+      "a": [
+        "Stimmen aus der Tiefe",
+        "Bilder aus ihren Träumen",
+        "Schatten an der Wand",
+        "Zeichen auf dem Boden"
+      ],
+      "type": "mc",
+      "fact": "Einer kommt frei, sieht die Sonne und erzählt davon – doch die anderen glauben ihm nicht. Der Film „Matrix“ (The Matrix) spielt mit derselben Idee. Woher wissen wir, dass wir nicht selbst in so einer Höhle sitzen? Und was wären heute die Schatten: Nachrichten, Videos, Algorithmen?",
+      "hints": [
+        "Sie können den Kopf nicht drehen und sehen nur nach vorn.",
+        "Hinter ihnen brennt ein Feuer.",
+        "Im Kino schaut man auf etwas ganz Ähnliches."
+      ],
+      "r": 2
+    },
+    {
+      "q": "Was wird in einem antiken Gedankenspiel Stück für Stück erneuert, bis kein altes Teil mehr übrig ist – und die Frage bleibt, ob es noch dasselbe ist?",
+      "a": [
+        "Ein Tempel",
+        "Ein Wagen",
+        "Ein Schwert",
+        "Ein Schiff"
+      ],
+      "type": "mc",
+      "fact": "Das „Schiff des Theseus“ (Ship of Theseus) beschreibt schon der antike Autor Plutarch. Die Frage passt auch auf Oldtimer, Fachwerkhäuser oder Bands ohne Gründungsmitglied. Auch viele unserer Körperzellen werden ständig ersetzt. Was macht dich also zu derselben Person wie vor 20 Jahren?",
+      "hints": [
+        "Es gehörte einem griechischen Helden.",
+        "Die Athener sollen es sehr lange aufbewahrt haben.",
+        "Ausgetauscht wurden seine morschen Planken."
+      ],
+      "r": 3
+    },
+    {
+      "q": "Der Hirte Gyges findet in einer alten Geschichte einen Ring. Platon prüft damit, ob Menschen wirklich anständig sind. Was bewirkt der Ring?",
+      "a": [
+        "Er macht unsterblich",
+        "Er macht unsichtbar",
+        "Er erfüllt Wünsche",
+        "Er liest Gedanken"
+      ],
+      "type": "mc",
+      "fact": "Gyges nutzt den Ring, um den König zu töten und selbst zu herrschen. Platon lässt fragen: Sind wir nur ehrlich, weil wir erwischt werden könnten? Eine moderne Variante ist das anonyme Internet. Was würdest du tun, wenn es garantiert niemand merkt?",
+      "hints": [
+        "Gyges wird mit seiner Hilfe selbst König.",
+        "Es geht darum, was man tut, wenn man nicht erwischt werden kann.",
+        "Ein Hobbit besitzt einen Ring mit derselben Wirkung."
+      ],
+      "r": 1
+    },
+    {
+      "q": "Immanuel Kant suchte einen einfachen Test für richtiges Handeln. Welche Frage kommt seinem „kategorischen Imperativ“ am nächsten?",
+      "a": [
+        "Was, wenn das alle täten?",
+        "Wem nützt das am meisten?",
+        "Kann mich jemand sehen?",
+        "Was steht in der Bibel?"
+      ],
+      "type": "mc",
+      "fact": "Kant schrieb das 1785: Handle nur nach Regeln, von denen du wollen kannst, dass sie für alle gelten. Lügen fällt damit durch, denn wenn alle lügen, glaubt niemand mehr etwas. Kant blieb hart: Nicht einmal Notlügen seien erlaubt. Gehst du da mit?",
+      "hints": [
+        "Auf den Nutzen im Einzelfall kommt es dabei nicht an.",
+        "Ausnahmen nur für sich selbst sind nicht erlaubt.",
+        "Eltern sagen so etwas gern, wenn ein Kind Müll auf den Boden wirft."
+      ],
+      "r": 0
+    },
+    {
+      "q": "Warum fegen manche Mönche der indischen Religion der Jains den Boden vor ihren Füßen?",
+      "a": [
+        "Um Geister zu vertreiben",
+        "Um Spuren zu verwischen",
+        "Um kein Tier zu verletzen",
+        "Um Demut zu zeigen"
+      ],
+      "type": "mc",
+      "fact": "Gewaltlosigkeit gegenüber allen Lebewesen (Ahimsa) ist für Jains das wichtigste Gebot. Viele essen nicht einmal Wurzelgemüse, weil beim Ernten die Pflanze und Kleinstlebewesen sterben. Der Gedanke beeinflusste auch Gandhi. Wo ziehst du die Grenze: Hund, Huhn, Mücke?",
+      "hints": [
+        "Manche tragen auch ein Tuch vor dem Mund.",
+        "Es hat mit dem Gebot der Gewaltlosigkeit zu tun.",
+        "Auch eine Ameise zählt."
+      ],
+      "r": 2
+    },
+    {
+      "q": "Was bekommt in den Tempeln der Sikhs jeder Besucher kostenlos, egal woran er glaubt?",
+      "a": [
+        "Eine warme Mahlzeit",
+        "Einen neuen Namen",
+        "Ein heiliges Buch",
+        "Einen bunten Turban"
+      ],
+      "type": "mc",
+      "fact": "Die Gemeinschaftsküche heißt Langar. Im Goldenen Tempel im indischen Amritsar werden dort jeden Tag Zehntausende versorgt. Alle sitzen nebeneinander auf dem Boden, damit niemand höher sitzt als der andere. Könnte so etwas bei uns funktionieren?",
+      "hints": [
+        "Im Goldenen Tempel von Amritsar nehmen das täglich Zehntausende an.",
+        "Alle sitzen dafür nebeneinander auf dem Boden.",
+        "Freiwillige schneiden Gemüse und spülen ab."
+      ],
+      "r": 0
+    },
+    {
+      "q": "Womit weisen Familien in Mexiko am „Tag der Toten“ (Día de los Muertos) den Verstorbenen den Weg nach Hause?",
+      "a": [
+        "Mit Muschelschalen",
+        "Mit Kakaobohnen",
+        "Mit Kieselsteinen",
+        "Mit Blütenblättern"
+      ],
+      "type": "mc",
+      "fact": "Man glaubt, dass Farbe und Duft der Studentenblumen (Cempasúchil) die Toten zum geschmückten Altar führen. Dort stehen ihre Fotos und ihr Lieblingsessen. Gefeiert wird fröhlich, mit Musik und Zuckerschädeln. Was könnte unser Umgang mit dem Tod davon lernen?",
+      "hints": [
+        "Auch der Duft spielt eine Rolle.",
+        "Im Animationsfilm „Coco“ leuchten sie orange.",
+        "Man pflückt sie von einer Pflanze."
+      ],
+      "r": 3
+    },
+    {
+      "q": "Wie heißt im Hinduismus und Buddhismus das Prinzip, dass jede Tat irgendwann auf dich zurückwirkt?",
+      "answer": "Karma",
+      "alt": [
+        "Das Karma",
+        "Kharma",
+        "Carma"
+      ],
+      "type": "open",
+      "fact": "Im Alltag klingt Karma oft nach schneller Strafe: Der Drängler steht an der nächsten Ampel. Ursprünglich geht es um Folgen über viele Leben hinweg. Ein schwieriger Punkt: Wäre dann jeder an seinem Unglück selbst schuld?",
+      "hints": [
+        "Das Wort bedeutet im Sanskrit schlicht „Tat“.",
+        "Es soll auch bestimmen, wie man wiedergeboren wird.",
+        "Auf der Plattform Reddit sammelt man Punkte mit diesem Namen."
+      ]
+    },
+    {
+      "q": "Wie heißt im Buddhismus das Ziel, bei dem Gier, Leid und der Kreislauf der Wiedergeburten enden?",
+      "answer": "Nirwana",
+      "alt": [
+        "Nirvana",
+        "Das Nirwana",
+        "Nirwahna"
+      ],
+      "type": "open",
+      "fact": "Das Nirwana ist kein Paradies und kein Ort, sondern eher ein Zustand, in dem alles Verlangen aufhört. Kurt Cobain mochte das Wort, weil es schön klang. Wäre ein Leben ganz ohne Wünsche für dich ein Traum oder eher langweilig?",
+      "hints": [
+        "Wörtlich bedeutet es etwa „Verlöschen“, wie bei einer Kerze.",
+        "Buddha soll es unter einem Feigenbaum erfahren haben.",
+        "Eine berühmte Grunge-Band aus den USA heißt genauso."
+      ]
+    },
+    {
+      "q": "1633 verurteilte die Kirche Galileo Galilei. In welchem Jahr schloss ein Papst den Fall ab und räumte Irrtümer ein?",
+      "answer": 1992,
+      "tol": 3,
+      "type": "estimate",
+      "fact": "Galilei hatte gesagt, die Erde kreise um die Sonne. Johannes Paul II. sprach am 31. Oktober 1992 über den Fall, nach mehr als zehn Jahren Untersuchung. Galileis Bücher waren schon im 19. Jahrhundert wieder erlaubt. Warum fällt es großen Organisationen so schwer, Fehler zuzugeben?",
+      "hints": [
+        "Menschen waren da schon auf dem Mond gewesen.",
+        "Der Papst war Johannes Paul II., im Amt von 1978 bis 2005.",
+        "Deutschland war erst seit kurzer Zeit wiedervereinigt."
+      ]
+    },
+    {
+      "q": "Der Name Halloween kommt von „All Hallows' Eve“, dem Abend vor einem christlichen Feiertag. Vor welchem?",
+      "a": [
+        "Reformationstag",
+        "Buß- und Bettag",
+        "Allerheiligen",
+        "Martinstag"
+      ],
+      "type": "mc",
+      "fact": "Oft heißt es, Halloween sei ein altes keltisches Fest namens Samhain. Wie viel davon wirklich übrig ist, ist unter Forschern umstritten. Nach Amerika kam der Brauch vor allem mit irischen Einwanderern, von dort zurück zu uns. Wem gehört ein Brauch eigentlich?",
+      "hints": [
+        "Der Feiertag liegt im November.",
+        "In Bayern und Nordrhein-Westfalen ist er arbeitsfrei.",
+        "Viele Menschen besuchen an diesem Tag die Gräber ihrer Familie."
+      ],
+      "r": 2
+    },
+    {
+      "q": "Tibetische Mönche streuen tagelang ein kunstvolles Bild aus buntem Sand, ein Mandala. Was passiert danach?",
+      "a": [
+        "Sie versiegeln es mit Lack",
+        "Sie fegen es zusammen",
+        "Sie verkaufen es für Spenden",
+        "Sie vergraben es im Tempel"
+      ],
+      "type": "mc",
+      "fact": "Das Auffegen gehört zum Ritual und erinnert daran, dass nichts von Dauer ist. Der Sand wird oft in einen Fluss gestreut. Wir fotografieren und speichern dagegen fast alles. Ist etwas weniger wert, wenn es nicht bleibt – oder gerade mehr?",
+      "hints": [
+        "Das gehört von Anfang an zum Plan.",
+        "Es soll an die Vergänglichkeit erinnern.",
+        "Der Sand landet am Ende oft in einem Fluss."
+      ],
+      "r": 1
+    }
+  ]
+}

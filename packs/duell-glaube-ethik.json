@@ -1,0 +1,210 @@
+{
+  "name": "Duell: Glaube & Gewissen",
+  "emoji": "⚖️",
+  "mode": "duel",
+  "questions": [
+    {
+      "q": "Wie heißt das heilige Buch des Islam?",
+      "a": [
+        "Talmud",
+        "Tora",
+        "Koran",
+        "Veda"
+      ],
+      "type": "mc",
+      "fact": "Der Koran hat 114 Abschnitte, die Suren. Für Muslime gilt nur der arabische Text als das eigentliche Wort Gottes, Übersetzungen sind Erklärungen. Viele lernen ihn komplett auswendig. Geht bei Übersetzungen immer etwas verloren?",
+      "cat": "Weltreligionen",
+      "diff": 1,
+      "r": 2
+    },
+    {
+      "q": "Wann beginnt der jüdische Ruhetag, der Sabbat?",
+      "a": [
+        "Am Freitagabend",
+        "Am Samstagmittag",
+        "Am Sonntagmorgen",
+        "Am Donnerstagabend"
+      ],
+      "type": "mc",
+      "fact": "Im jüdischen Kalender beginnt der neue Tag am Abend. Strenggläubige Juden arbeiten am Sabbat nicht, fahren kein Auto und schalten kein Licht ein. Ein ganzer Tag ohne Handy: Zwang oder Befreiung?",
+      "cat": "Weltreligionen",
+      "diff": 2,
+      "r": 0
+    },
+    {
+      "q": "Aus welcher sehr alten Religion stammte die Familie von Freddie Mercury, dem Sänger von Queen?",
+      "a": [
+        "Schintoismus",
+        "Taoismus",
+        "Voodoo",
+        "Zoroastrismus"
+      ],
+      "type": "mc",
+      "fact": "Der Zoroastrismus entstand im alten Persien und kennt den Kampf zwischen Gut und Böse. Das heilige Feuer in den Tempeln darf nie ausgehen. Mercurys Trauerfeier leitete 1991 ein Priester dieser Religion. Ihr Leitsatz: gute Gedanken, gute Worte, gute Taten.",
+      "cat": "Weltreligionen",
+      "diff": 3,
+      "r": 3
+    },
+    {
+      "q": "An welchen Heiligen erinnern die Laternenumzüge der Kinder im November?",
+      "a": [
+        "Sankt Nikolaus",
+        "Sankt Martin",
+        "Sankt Valentin",
+        "Sankt Christophorus"
+      ],
+      "type": "mc",
+      "fact": "Martin war römischer Soldat und soll seinen Mantel mit einem frierenden Bettler geteilt haben. Er gab aber nur die Hälfte ab. Wie viel sollte man geben, wenn man selbst genug hat?",
+      "cat": "Feste & Bräuche",
+      "diff": 1,
+      "r": 1
+    },
+    {
+      "q": "Was zertritt der Bräutigam traditionell bei einer jüdischen Hochzeit?",
+      "a": [
+        "Ein Ei",
+        "Eine Nuss",
+        "Eine Kerze",
+        "Ein Glas"
+      ],
+      "type": "mc",
+      "fact": "Danach rufen die Gäste „Masel tov!“. Das Glas erinnert an die Zerstörung des Tempels in Jerusalem: Auch im größten Glück soll man das Leid nicht vergessen. Bei uns zerschlägt man am Polterabend Porzellan, allerdings damit es Glück bringt.",
+      "cat": "Feste & Bräuche",
+      "diff": 2,
+      "r": 3
+    },
+    {
+      "q": "Welche Farbe trägt man in Indien traditionell bei einer Trauerfeier?",
+      "a": [
+        "Weiß",
+        "Gelb",
+        "Grün",
+        "Violett"
+      ],
+      "type": "mc",
+      "fact": "Weiß steht bei Hindus für Reinheit, auch in China und Korea war es lange die Farbe der Trauer. Indische Bräute tragen dagegen oft Rot. Farben haben also keine feste Bedeutung. Was halten wir noch für selbstverständlich, was woanders genau umgekehrt ist?",
+      "cat": "Feste & Bräuche",
+      "diff": 3,
+      "r": 0
+    },
+    {
+      "q": "Wie heißt der oberste Gott der alten Griechen, der Blitze schleudert?",
+      "answer": "Zeus",
+      "alt": [
+        "Göttervater Zeus",
+        "Zeuß"
+      ],
+      "type": "open",
+      "fact": "Zeus herrschte vom Olymp aus, war aber alles andere als ein Vorbild: Er log, betrog und war oft eifersüchtig. Die griechischen Götter waren mächtig, aber nicht moralisch besser als die Menschen. Muss ein Gott eigentlich gut sein?",
+      "cat": "Götter & Mythen",
+      "diff": 1
+    },
+    {
+      "q": "Der Hindu-Gott Ganesha hat einen Tierkopf. Von welchem Tier?",
+      "a": [
+        "Tiger",
+        "Affe",
+        "Elefant",
+        "Pferd"
+      ],
+      "type": "mc",
+      "fact": "Der Sage nach schlug ihm sein Vater Shiva im Zorn den Kopf ab, ohne ihn zu erkennen, und ersetzte ihn durch den eines Elefanten. Ganesha räumt Hindernisse aus dem Weg. Viele bitten ihn deshalb vor Prüfungen, Reisen oder einer Firmengründung um Hilfe.",
+      "cat": "Götter & Mythen",
+      "diff": 2,
+      "r": 2
+    },
+    {
+      "q": "Im alten Ägypten wurde nach dem Tod das Herz gewogen. Was lag auf der anderen Waagschale?",
+      "a": [
+        "Ein Goldstück",
+        "Eine Feder",
+        "Ein Brotlaib",
+        "Ein Schädel"
+      ],
+      "type": "mc",
+      "fact": "Es war die Feder der Maat, der Göttin für Wahrheit und Ordnung. War das Herz durch schlechte Taten zu schwer, fraß es ein Mischwesen aus Krokodil, Löwe und Nilpferd. Die Idee einer Abrechnung nach dem Tod gibt es in vielen Religionen. Macht sie Menschen besser?",
+      "cat": "Götter & Mythen",
+      "diff": 3,
+      "r": 1
+    },
+    {
+      "q": "Wie geht der berühmte Satz von René Descartes weiter: „Ich denke, also …“?",
+      "a": [
+        "bin ich",
+        "irre ich",
+        "weiß ich",
+        "darf ich"
+      ],
+      "type": "mc",
+      "fact": "Descartes zweifelte an allem, sogar an seinen Sinnen. Nur eines blieb sicher: Wer zweifelt, der denkt, und wer denkt, den muss es geben. Gilt das auch für eine künstliche Intelligenz, die sagt, sie denke?",
+      "cat": "Philosophie",
+      "diff": 1,
+      "r": 0
+    },
+    {
+      "q": "Worin soll der griechische Philosoph Diogenes gewohnt haben?",
+      "a": [
+        "In einem Baumhaus",
+        "In einer Höhle",
+        "In einem Boot",
+        "In einer Tonne"
+      ],
+      "type": "mc",
+      "fact": "Es war wohl ein großer Tonkrug für Vorräte. Als Alexander der Große ihm einen Wunsch erfüllen wollte, soll er nur gesagt haben: „Geh mir aus der Sonne.“ Diogenes besaß fast nichts und fühlte sich frei. War er weise oder einfach nur schwierig?",
+      "cat": "Philosophie",
+      "diff": 2,
+      "r": 3
+    },
+    {
+      "q": "Der chinesische Philosoph Zhuangzi träumte, er sei ein Tier. Danach fragte er sich, ob nun das Tier träume, es sei Zhuangzi. Welches Tier war es?",
+      "a": [
+        "Ein Kranich",
+        "Ein Schmetterling",
+        "Ein Karpfen",
+        "Ein Drache"
+      ],
+      "type": "mc",
+      "fact": "Der „Schmetterlingstraum“ ist mehr als 2.000 Jahre alt. Heute stellt man dieselbe Frage mit Computern: Könnten wir in einer Simulation leben? Und würde es für dein Leben einen Unterschied machen, wenn du es wüsstest?",
+      "cat": "Philosophie",
+      "diff": 3,
+      "r": 1
+    },
+    {
+      "q": "Welches dieser Verbote steht in den Zehn Geboten?",
+      "a": [
+        "Du sollst nicht trinken",
+        "Du sollst nicht spielen",
+        "Du sollst nicht stehlen",
+        "Du sollst nicht faulenzen"
+      ],
+      "type": "mc",
+      "fact": "Die Zehn Gebote stehen gleich zweimal in der Bibel, und die Kirchen zählen sie unterschiedlich. Nur wenige davon sind heute auch Gesetz, etwa die Verbote von Mord und Diebstahl. Welches elfte Gebot würdest du ergänzen?",
+      "cat": "Gut & Böse",
+      "diff": 1,
+      "r": 2
+    },
+    {
+      "q": "Was darf ein selbstfahrendes Auto bei einem unvermeidbaren Unfall laut der deutschen Ethikkommission von 2017 nicht berücksichtigen?",
+      "a": [
+        "Das Alter der Menschen",
+        "Den Zustand der Straße",
+        "Die Länge des Bremswegs",
+        "Die Höhe des Sachschadens"
+      ],
+      "type": "mc",
+      "fact": "Die Kommission legte fest: Menschen dürfen nicht nach Alter, Geschlecht oder anderen Merkmalen sortiert werden, und Menschenleben gehen vor Sachschaden. In einer weltweiten Online-Umfrage wollten viele aber eher Kinder als Alte retten. Wer soll so etwas entscheiden?",
+      "cat": "Gut & Böse",
+      "diff": 2,
+      "r": 0
+    },
+    {
+      "q": "Die Vereinten Nationen (United Nations) wurden 1945 gegründet. In welchem Jahr verkündeten sie die Allgemeine Erklärung der Menschenrechte?",
+      "answer": 1948,
+      "tol": 1,
+      "type": "estimate",
+      "fact": "Am 10. Dezember 1948 stimmten 48 Staaten dafür, keiner dagegen, 8 enthielten sich. Die Erklärung ist rechtlich nicht bindend, wurde aber zum Vorbild für viele Verfassungen. Gelten Menschenrechte, weil wir sie beschlossen haben – oder gab es sie schon vorher?",
+      "cat": "Gut & Böse",
+      "diff": 3
+    }
+  ]
+}

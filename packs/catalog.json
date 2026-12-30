@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T15:22:39.231Z",
+  "generated": "2026-12-30T14:08:19.441Z",
   "packs": [
     {
       "id": "allgemeinwissen-vi",
@@ -44,6 +44,28 @@
       },
       "hash": "24a1367be3",
       "updated": "2026-11-19T20:13:37+01:00",
+      "warnings": 0
+    },
+    {
+      "id": "duell-glaube-ethik",
+      "name": "Duell: Glaube & Gewissen",
+      "emoji": "⚖️",
+      "count": 15,
+      "mode": "duel",
+      "cats": [
+        "Weltreligionen",
+        "Feste & Bräuche",
+        "Götter & Mythen",
+        "Philosophie",
+        "Gut & Böse"
+      ],
+      "types": {
+        "mc": 13,
+        "estimate": 1,
+        "open": 1
+      },
+      "hash": "150f96ac4e",
+      "updated": null,
       "warnings": 0
     },
     {
@@ -199,6 +221,20 @@
       "warnings": 2
     },
     {
+      "id": "glaube-ethik",
+      "name": "Glaube, Götter & große Fragen",
+      "emoji": "🕊️",
+      "count": 15,
+      "types": {
+        "mc": 12,
+        "estimate": 1,
+        "open": 2
+      },
+      "hash": "fa90554d19",
+      "updated": null,
+      "warnings": 0
+    },
+    {
       "id": "hauptstadte-der-welt",
       "name": "Hauptstädte der Welt",
       "emoji": "🌍",
@@ -227,6 +263,22 @@
       },
       "hash": "264d6853b8",
       "updated": "2026-11-22T14:43:38+01:00",
+      "warnings": 0
+    },
+    {
+      "id": "hinweise-glaube-ethik",
+      "name": "Hinweise: Glaube & große Fragen",
+      "emoji": "🕯️",
+      "count": 15,
+      "mode": "hints",
+      "cats": null,
+      "types": {
+        "mc": 12,
+        "estimate": 1,
+        "open": 2
+      },
+      "hash": "747c0907f4",
+      "updated": null,
       "warnings": 0
     },
     {
@@ -318,7 +370,7 @@
         "open": 1
       },
       "hash": "126b72a394",
-      "updated": "2026-07-14T13:03:08+02:00",
+      "updated": "2026-11-14T11:55:12+01:00",
       "warnings": 0
     },
     {
