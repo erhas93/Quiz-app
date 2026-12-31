@@ -6,7 +6,7 @@ import { syncPresence, watchVisibility } from "./presence.js";
 import { DBG } from "./debug.js";
 import * as A from "./actions.js";
 import { loadPackList } from "./packs.js";
-import { questionImg, meIn, allAnswered, resultFor, esc, isStale, moderatorAway, timerLeft, isFree, hostUid, hostSuccessor, unjudgedCount, waitingForNext, nextOf, isOpenType, activePlayers, isSoloFree, autoJudge, answerOf, judgmentOf, isDuel, duelOf, freeCells, PICK_SEC, DRAW_MS, PICKED_MS, HOST_AWAY_MS, isYearQ, isHints, HINT_MAX, hintWaiting, hintReqOf } from "./model.js";
+import { skipAt, questionImg, meIn, allAnswered, resultFor, esc, isStale, moderatorAway, timerLeft, isFree, hostUid, hostSuccessor, unjudgedCount, waitingForNext, nextOf, isOpenType, activePlayers, isSoloFree, autoJudge, answerOf, judgmentOf, isDuel, duelOf, freeCells, PICK_SEC, DRAW_MS, PICKED_MS, HOST_AWAY_MS, isYearQ, isHints, HINT_MAX, hintWaiting, hintReqOf } from "./model.js";
 import { duelBoardView, drawFrame } from "./views/duel.js";
 import { introView, howtoSheet, markCombo } from "./views/howto.js";
 import { testSetupView } from "./views/overview.js";
@@ -165,6 +165,7 @@ function doOnce(key, fn, delay = 0) {
 }
 function afterRender(s, key) {
   runAnims($("app"));
+  noteFresh();
   fitScreen(s);
   requestAnimationFrame(updateMore);
   if (key !== "loading") hideSplash();
@@ -250,6 +251,11 @@ function afterRender(s, key) {
   if (isHost && room.meta?.status === "running" && g && isFree(room) && !isSoloFree(room) && ["answering", "locked"].includes(g.phase)) {
     const qi = g.qIndex, all = activePlayers(room).every(p => answerOf(room, qi, p.uid));
     if (g.phase === "locked" || (g.phase === "answering" && all && !g.intro)) doOnce(`show:${roundKey(room)}:${qi}`, () => A.showAnswers(qi), 600);
+  }
+  // „Ohne … weiter“ genau dann anbieten, wenn die Wartezeit abläuft
+  if (isHost && room.meta?.status === "running" && g?.phase === "answering" && !g.intro && answerOf(room, g.qIndex, s.uid)) {
+    const ts = skipAt(room);
+    if (ts != null && ts > now) doOnce(`skip:${roundKey(room)}:${g.qIndex}:${ts}`, () => rerender(), ts - now + 200);
   }
   // Mitspieler möchte einen Hinweis und wartet auf mich: kurz vibrieren
   if (free && g?.phase === "answering" && !g.intro && isHints(room) && (g.hint || 0) < HINT_MAX && me?.role === "player") {
@@ -631,9 +637,24 @@ const handlers = {
   }
 };
 
+// Schutz vor Doppeltipps: Knöpfe, die für alle weiterschalten, reagieren erst kurz nachdem sie erschienen sind.
+// „Weiter“ etwas länger, damit die Lösung nicht versehentlich übersprungen wird.
+const FRESH_MS = { showAnswers: 450, reveal: 450, nextHint: 450, next: 700 };
+const shownSince = {};
+function noteFresh() {
+  const g = store.room?.game;
+  for (const act in FRESH_MS) {
+    const key = `${g?.qIndex}:${g?.phase}:${g?.hint || 0}`;
+    if (!document.querySelector(`#app .actions [data-act="${act}"]:not(:disabled)`)) delete shownSince[act];
+    else if (shownSince[act]?.key !== key) shownSince[act] = { key, t: performance.now() };
+  }
+}
+
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-act]");
   if (!el || el.disabled) return;
+  const fresh = shownSince[el.dataset.act];
+  if (fresh && el.closest(".actions") && performance.now() - fresh.t < FRESH_MS[el.dataset.act]) return DBG.log("Klick zu früh, ignoriert", el.dataset.act);
   const h = handlers[el.dataset.act];
   if (h) { DBG.log("Klick", el.dataset.act); h(el, e); }
 });

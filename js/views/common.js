@@ -1,7 +1,7 @@
 // Gemeinsame Bausteine der Ansichten (Design A · Kompakt)
 import { serverNow } from "../firebase.js";
 import { an, animKey } from "./anim.js";
-import { questionImg, isHints, hintLevel, hintPoints, HINT_MAX, esc, activePlayers, spectatorsOf, scoreOf, answersFor, qCount, isOpenType, timerLeft, speedLead, fmtMs, jokerOf, resultFor, ranking, isDuel, playOrder, isStartQ, pickOf, DUEL_TURNS, DIFF_LABEL, pointsOf, fmtNum, isYearQ } from "../model.js";
+import { isFree, hintReqOf, questionImg, isHints, hintLevel, hintPoints, HINT_MAX, esc, activePlayers, spectatorsOf, scoreOf, answersFor, qCount, isOpenType, timerLeft, speedLead, fmtMs, jokerOf, resultFor, ranking, isDuel, playOrder, isStartQ, pickOf, DUEL_TURNS, DIFF_LABEL, pointsOf, fmtNum, isYearQ } from "../model.js";
 
 export const L = i => String.fromCharCode(65 + i);
 
@@ -116,6 +116,14 @@ function maxPoints(room) {
 }
 const chipBar = (room, p, max) => `<span class="chip-bar"><i data-bar="cb.${p.uid}" style="width:${Math.max(0, Math.min(100, scoreOf(room, p.uid) / (max || 1) * 100))}%"></i></span>`;
 
+// Stand eines Spielers bei offener Frage: eingeloggt, möchte einen Hinweis oder überlegt noch
+function answerState(room, p, a) {
+  if (a) return "in";
+  if (room.game?.phase !== "answering") return "none";
+  return isHints(room) && isFree(room) && hintLevel(room) < HINT_MAX && hintReqOf(room, p.uid) ? "want" : "think";
+}
+const STATE_TXT = { in: "hat eingeloggt", want: "möchte einen Hinweis", think: "überlegt noch", none: "keine Antwort" };
+
 function playerChips(room, uid) {
   const g = room.game || {};
   const qi = g.qIndex ?? 0;
@@ -126,10 +134,11 @@ function playerChips(room, uid) {
   const ps = activePlayers(room), max = maxPoints(room);
   return `<div class="chips n${ps.length}">${ps.map((p, pi) => {
     let st = "";
+    const state = open ? answerState(room, p, answers[p.uid]) : "";
     // Haken = hat getippt. Hinweis-Modus: bei wie vielen Punkten, sehen die Mitspieler nicht
-    if (open) st = answers[p.uid] ? `<span class="chip-st ok an-chk" aria-label="hat getippt"${an(K + ":chk:" + p.uid)}>${ICON.check(16)}</span>` : `<span class="chip-st">…</span>`;
+    if (open) st = `<span class="chip-st st-${state}${state === "in" || state === "want" ? " an-chk" : ""}" role="img" aria-label="${STATE_TXT[state]}"${state === "in" || state === "want" ? an(K + ":chk:" + p.uid + state + (state === "want" ? hintLevel(room) : "")) : ""}>${state === "in" ? ICON.check(16) : state === "want" ? "💡" : state === "think" ? "⏳" : "–"}</span>`;
     if (open && jokerOf(room, p.uid)?.q === qi) st = `<span class="chip-st gold">50:50</span>` + st;
-    return `<div class="chip c${pi}${p.uid === uid ? " me" : ""}${p.online ? "" : " away"}">
+    return `<div class="chip c${pi}${state ? " is-" + state : ""}${p.uid === uid ? " me" : ""}${p.online ? "" : " away"}">
       <span class="chip-name">${esc(p.name)}${lead === p.uid ? " ⚡" : ""}</span><span class="chip-r">${st}${ptsHtml(room, p.uid)}</span>${chipBar(room, p, max)}</div>`;
   }).join("")}</div>`;
 }

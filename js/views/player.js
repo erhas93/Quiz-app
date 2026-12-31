@@ -1,5 +1,6 @@
 // Spieler- und Zuschaueransicht während der Partie
-import { hintLevel, HINT_MAX, hintReqOf, hintWaiting, betsOn, betsLeft, unjudgedCount, esc, activePlayers, answersFor, answerOf, answeredCount, isOpenType, judgmentOf, resultFor, moderatorOf, moderatorAway, hiddenFor, verdictOf, estimateByDistance, isFree, hostUid, judgeOf, jokerOf, nextOf, waitingForNext, qCount, isDuel, playOrder, isHints, hintPoints } from "../model.js";
+import { skipAt, hintLevel, HINT_MAX, hintReqOf, hintWaiting, betsOn, betsLeft, unjudgedCount, esc, activePlayers, answersFor, answerOf, answeredCount, isOpenType, judgmentOf, resultFor, moderatorOf, moderatorAway, hiddenFor, verdictOf, estimateByDistance, isFree, hostUid, judgeOf, jokerOf, nextOf, waitingForNext, qCount, isDuel, playOrder, isHints, hintPoints } from "../model.js";
+import { serverNow } from "../firebase.js";
 import { duelStakeLine, duelOutcome } from "./duel.js";
 import { rateRail, factButton, shortAnswers, hintsBlock, gameHeader, questionCard, factPanel, L, shortName, formatValue, resultSlot, standing, ICON } from "./common.js";
 import { an, animKey, hk } from "./anim.js";
@@ -44,6 +45,9 @@ export function playerGameView(s, me) {
   const missing = players.filter(p => !answers[p.uid]);
   const names = l => l.map(p => esc(p.name)).join(" und ");
   const allAway = missing.length > 0 && missing.every(p => !p.online);
+  // Host: Weiter ohne die Fehlenden erst nach einer Wartezeit – solange jemand überlegt, gibt es keinen Knopf
+  const skipTs = steerFree && mine ? skipAt(room) : null;
+  const skipBtn = skipTs != null && serverNow() >= skipTs ? `<button class="btn btn-ghost" data-act="showAnswers">Ohne ${names(missing)} weiter</button>` : "";
   const urge = phase === "answering" && !mine && !spectator && total > 1 && done === total - 1;
   const waitTxt = allAway ? `${names(missing)} ${missing.length === 1 ? "ist" : "sind"} gerade weg` : missing.length === 1 ? `warte auf ${esc(missing[0].name)}` : `warte auf die anderen (${done}/${total})`;
   // Im Einzelspiel bewertet die App selbst – keine Bewerten-Knöpfe
@@ -80,7 +84,9 @@ export function playerGameView(s, me) {
   if (!isOpenType(q)) {
     // ── Multiple Choice ──
     const canPick = !spectator && phase === "answering" && !mine;
-    const hidden = spectator || revealed ? [] : hiddenFor(room, qi, s.uid);
+    // Sobald die Tipps aller zu sehen sind, erscheinen auch die vom Joker entfernten Antworten wieder (Text blass, Namen normal)
+    const jokered = spectator ? [] : hiddenFor(room, qi, s.uid);
+    const hidden = showOthers ? [] : jokered;
     if (hidden.length && !mine && phase === "answering") { note = "50:50-Joker: zwei falsche Antworten sind weg"; noteCls = "gold"; }
     body += `<div class="spacer"></div><div class="answers${shortAnswers(q) ? " two" : ""}">${q.a.map((txt, i) => {
       if (hidden.includes(i)) return `<button class="ans gone" disabled><span class="ans-l">${L(i)}</span><span class="ans-txt">${esc(txt)}</span></button>`;
@@ -88,6 +94,7 @@ export function playerGameView(s, me) {
       const cls = ["ans"];
       let a = an(K + ":a" + i, 120 + i * 60), ac = "an-ain";
       if (canPick) cls.push("pick");
+      if (phase === "shown" && jokered.includes(i)) cls.push("jk");
       if (revealed) {
         cls.push(i === q.r ? "correct" : mine?.value === i ? "wrong" : "faded");
         ac = i === q.r ? "an-correct" : mine?.value === i ? "an-wrong" : "an-fade";
@@ -162,12 +169,12 @@ export function playerGameView(s, me) {
   } else if (phase === "locked" && !mine) note = "Zeit abgelaufen – keine Antwort";
   else if ((phase === "answering" || phase === "locked") && isHints(room)) {
     note = `Getippt bei ${hintPoints(mine?.h)} ${hintPoints(mine?.h) === 1 ? "Punkt" : "Punkten"} ✓ · ${done < total ? waitTxt : free ? "die Antworten erscheinen" : "der Moderator löst auf"}`; noteCls = "ok";
-    if (steerFree && done < total && allAway) actions = `<button class="btn btn-ghost" data-act="showAnswers">Ohne ${names(missing)} weiter</button>`;
+    actions = skipBtn;
   }
   else if ((phase === "answering" || phase === "locked") && steerFree) {
-    // Host: Sobald alle eingeloggt haben, erscheinen die Antworten von selbst; vorher kann er sie vorzeitig zeigen
+    // Host: Sobald alle eingeloggt haben, erscheinen die Antworten von selbst
     note = done < total ? `Eingeloggt ✓ · ${waitTxt}` : "Alle haben eingeloggt – die Antworten erscheinen"; noteCls = "ok";
-    actions = done < total && !isHints(room) ? `<button class="btn btn-ghost" data-act="showAnswers">${missing.every(p => !p.online) ? `Ohne ${names(missing)} weiter` : `Antworten jetzt zeigen (${done}/${total})`}</button>` : "";
+    actions = skipBtn;
   }
   else if ((phase === "answering" || phase === "locked") && mine?.b && !steerFree) { note = `Eingeloggt mit 🎯 Einsatz · ${done < total ? waitTxt : free && !solo ? "die Antworten erscheinen" : "gleich wird aufgelöst"}`; noteCls = "ok"; }
   else if (phase === "answering" || phase === "locked") { note = done < total ? `Eingeloggt ✓ · ${waitTxt}` : free && !solo ? "Eingeloggt ✓ · die Antworten erscheinen" : "Eingeloggt ✓ · gleich wird aufgelöst"; noteCls = "ok"; }

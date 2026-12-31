@@ -4,7 +4,7 @@ import { db, ref, roomRef, roomPath, ROOM_ID, set, update, remove, runTransactio
 import { store, rerender } from "./store.js";
 import { DBG } from "./debug.js";
 import { loadPack } from "./packs.js";
-import { autoJudge, jokerOf, isHints, MAX_PLAYERS, activePlayers, computeResult, qCount, summary, moderatorOf, ranking, isDuel, duelOf, pickOf, isStartQ, opponentOf, nextPicker, DUEL_MAX, playOrder, freeCells, questionKey, statLabel, roomState, statCorrect, isFavFor, answerOf, betsOn, betsLeft, isYearQ } from "./model.js";
+import { isFree, skipAt, autoJudge, jokerOf, isHints, MAX_PLAYERS, activePlayers, computeResult, qCount, summary, moderatorOf, ranking, isDuel, duelOf, pickOf, isStartQ, opponentOf, nextPicker, DUEL_MAX, playOrder, freeCells, questionKey, statLabel, roomState, statCorrect, isFavFor, answerOf, betsOn, betsLeft, isYearQ } from "./model.js";
 
 // Alle Aktionen hängen an einem Kontext (Identität, Datenbank, Raum). Die App nutzt den Hauptkontext,
 // die Test-Bots je einen eigenen mit eigener Anmeldung – so laufen sie über exakt dieselben Wege.
@@ -277,7 +277,12 @@ export function createActions(ctx) {
 
   const STOPPED = { running: false, pauseLeft: 0 };
   const lockAnswers = qi => transition(["answering"], qi, { phase: "locked", timer: STOPPED }, "gesperrt");
-  const showAnswers = qi => transition(["answering", "locked"], qi, { phase: "shown", timer: STOPPED }, "gezeigt");
+  const showAnswers = qi => {
+    // Ohne Moderator nie vorzeitig: erst wenn alle geantwortet haben oder die Wartezeit für Fehlende um ist
+    const room = ctx.room(), ts = isFree(room) ? skipAt(room) : null;
+    if (ts != null && serverNow() < ts) { DBG.log("Zeigen abgelehnt: es fehlen noch Antworten", { q: qi }); return Promise.resolve(false); }
+    return transition(["answering", "locked"], qi, { phase: "shown", timer: STOPPED }, "gezeigt");
+  };
   const timerExpired = qi => transition(["answering"], qi, { phase: "locked", timer: STOPPED }, "Zeit abgelaufen");
 
   async function reveal(qi) {

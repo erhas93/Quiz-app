@@ -75,6 +75,19 @@ export function allAnswered(room, onlineOnly = false) {
   const ps = activePlayers(room).filter(p => !onlineOnly || p.online);
   return ps.length > 0 && ps.every(p => answersFor(room, qi)[p.uid]);
 }
+// Ohne Moderator: Ab wann darf der Host ohne die weitermachen, die noch nicht geantwortet haben? (Zeitpunkt in ms, sonst null)
+// Offline: 30 s nach dem Verbindungsabbruch. Online, aber ohne Antwort: 2 min, nachdem zuletzt etwas passiert ist.
+export const SKIP_OFFLINE_MS = 30 * 1000;
+export const SKIP_IDLE_MS = 2 * 60 * 1000;
+export function skipAt(room) {
+  const g = room?.game;
+  if (g?.phase !== "answering") return null;
+  const ans = answersFor(room, g.qIndex ?? 0);
+  const missing = activePlayers(room).filter(p => !ans[p.uid]);
+  if (!missing.length) return null;
+  const last = Math.max(g.questionStartAt || 0, g.phaseAt || 0, g.hintAt || 0, ...Object.values(ans).map(a => a?.at || 0));
+  return Math.max(...missing.map(p => p.online ? last + SKIP_IDLE_MS : Math.min(last + SKIP_IDLE_MS, (p.lastSeen || 0) + SKIP_OFFLINE_MS)));
+}
 export function answeredCount(room) {
   const qi = room?.game?.qIndex ?? 0;
   return activePlayers(room).filter(p => answersFor(room, qi)[p.uid]).length;

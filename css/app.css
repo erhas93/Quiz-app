@@ -659,3 +659,20 @@ button{cursor:pointer}
 .q-withpic.row .q-text{flex:1;overflow-wrap:anywhere}
 @media(max-height:759px){.q-withpic .q-text{flex:1;overflow-wrap:anywhere}.q-withpic{gap:12px}.q-withpic .q-pic img{max-width:100px}}
 .roomy .q-withpic:not(.row) .q-pic img{max-width:100%}
+
+/* Stand je Spieler bei offener Frage: überlegt (grau) · möchte Hinweis (gelb) · eingeloggt (grün) */
+.gh .chip-st[class*="st-"]{width:22px;height:22px;min-width:22px;border-radius:50%;font-size:12px;line-height:1;background:rgba(127,127,127,.2)}
+.gh .chip-st.st-think{filter:grayscale(1);opacity:.75}
+.gh .chip-st.st-want{background:var(--c3)}
+.gh .chip-st.st-in{background:var(--c2);color:#10231a}
+.gh .chip-st.st-in svg{stroke-width:3.5}
+.gh .chip.is-want{background:color-mix(in srgb,var(--c3) 20%,var(--bg2));border-color:var(--c3)}
+.gh .chip.is-in{background:color-mix(in srgb,var(--c2) 18%,var(--bg2));border-color:var(--c2)}
+.gh .chip.me .chip-name{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:2px}
+/* Vom 50:50-Joker entfernte Antworten: Text blass, Namen der Mitspieler gut lesbar */
+.ans.jk{border-style:dashed}
+.ans.jk .ans-l,.ans.jk .ans-txt{opacity:.4}
+.gh .chips.n3 .chip-st[class*="st-"],.gh .chips.n4 .chip-st[class*="st-"]{width:18px;height:18px;min-width:18px;font-size:10px}
+.gh .chips.n3 .chip-st svg,.gh .chips.n4 .chip-st svg{width:12px;height:12px}
+.gh .chips.n3 .chip-r,.gh .chips.n4 .chip-r{height:18px}
+.gh .chips.n3 .chip.me .chip-name,.gh .chips.n4 .chip.me .chip-name{text-decoration:none;color:var(--text)}
